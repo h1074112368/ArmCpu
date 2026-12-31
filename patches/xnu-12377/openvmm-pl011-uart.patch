@@ -1,0 +1,15 @@
+Enable the XNU PL011 UART driver in the BCM2837 machine configuration so a
+virtual board exposing an ARM PL011 (OpenVMM PL011 at 0xEFFEC000) can use
+serial=3 with a /defaults/serial-device phandle pointing at an arm,pl011 node.
+
+diff --git a/pexpert/pexpert/arm64/BCM2837.h b/pexpert/pexpert/arm64/BCM2837.h
+--- a/pexpert/pexpert/arm64/BCM2837.h
++++ b/pexpert/pexpert/arm64/BCM2837.h
+@@ -42,6 +42,7 @@
+ #endif
+
+ #ifndef ASSEMBLER
++#define PL011_UART
+ #define PLATFORM_PANIC_LOG_DISABLED
+ /* Apple CPMU registers are implementation defined; counters stay off and
+  * this only sizes the per-CPU counter state. */
