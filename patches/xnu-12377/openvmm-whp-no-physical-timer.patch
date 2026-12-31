@@ -1,0 +1,22 @@
+Skip the physical timer (CNTP_CTL_EL0) write in the arm64 timer setup.
+
+Windows Hypervisor Platform's ARM64 vCPU implements the virtual timer
+(CNTV_CTL_EL0/CVAL/TVAL) and CNTKCTL_EL1, but not the EL1 physical timer
+control register: writing CNTP_CTL_EL0 raises an undefined-instruction trap
+at fiq_context_init() on OpenVMM. XNU only needs the virtual timer; keep the
+virtual timer enable and skip the precautionary physical timer disables.
+
+diff --git a/osfmk/arm64/machine_routines.c b/osfmk/arm64/machine_routines.c
+--- a/osfmk/arm64/machine_routines.c
++++ b/osfmk/arm64/machine_routines.c
+@@ -3015,10 +3015,5 @@
+
+ 	__builtin_arm_wsr64(KERNEL_CNTV_CTL_EL0, cntvctl);
+-	/* disable the physical timer as a precaution, as its registers reset to architecturally unknown values */
+-	__builtin_arm_wsr64("CNTP_CTL_EL0", CNTP_CTL_EL0_IMASKED);
+-#if HAS_APPLE_GENERIC_TIMER
+-	__builtin_arm_wsr64("S3_1_C15_C13_4", CNTP_CTL_EL0_IMASKED);
+-#endif
+ }
+
+ void
