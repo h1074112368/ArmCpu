@@ -28,3 +28,4 @@ sheng-cpu-sched-ccidx.patch
 sheng-tmp-dyld-initial-page-workaround.patch
 zzzg-linux-clang-ptrauth-null-arg.patch
 openvmm-pl011-uart.patch
+openvmm-zero-dram-base.patch

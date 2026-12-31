@@ -1,0 +1,20 @@
+Allow a zero DRAM base physical address in the arm pmap boundary check.
+
+OpenVMM's aarch64 UEFI loader places guest RAM starting at GPA 0, and an Apple
+device tree may report /chosen dram-base = 0 for that layout. gDramBase is
+initialized from /chosen dram-base, so reject only an uninitialized size here;
+all address arithmetic (is_dram_addr, pmap_first_pnum) handles a zero base.
+
+diff --git a/osfmk/arm/pmap/pmap.c b/osfmk/arm/pmap/pmap.c
+--- a/osfmk/arm/pmap/pmap.c
++++ b/osfmk/arm/pmap/pmap.c
+@@ -2016,7 +2016,8 @@
+ 		panic("%s: end 0x%lx is not page aligned", __func__, end);
+ 	}
+
+-	if (__improbable(!gDramBase || !gDramSize)) {
++	/* OpenVMM UEFI places DRAM at physical address 0; a zero base is valid. */
++	if (__improbable(!gDramSize)) {
+ 		panic("%s: gDramBase/gDramSize not initialized", __func__);
+ 	}
+
