@@ -1300,4 +1300,31 @@ unsigned native_ufs_store_gpt_check (void)
   if (blocks > 4 || hostRead4k (0, gStoreGeometry.entriesLba, blocks, entries) != kIOReturnSuccess) return 4;
   return rootCrc32 (entries, gStoreGeometry.entryCount * 128) == gStoreGeometry.entriesCrc ? 0 : 5;
 }
+
+// UFS controller-private services some display/board probes still reference. There is no UFS host
+// behind the virtio transport, so they report absence instead of touching SM8550 MMIO.
+int native_ufs_query_desc (uint8_t, uint8_t, void *, uint32_t, uint32_t *actual)
+{
+  if (actual) *actual = 0;
+  return -1;
+}
+int native_ufs_rpmb_scsi (const uint8_t *, uint32_t, int, void *, uint32_t, uint32_t *scsiStatus)
+{
+  if (scsiStatus) *scsiStatus = 0;
+  return -1;
+}
+int native_ufs_rpmb_info (uint32_t *sectors512, uint32_t *relWrCount)
+{
+  if (sectors512) *sectors512 = 0;
+  if (relWrCount) *relWrCount = 0;
+  return -1;
+}
+int native_ufs_rpmb_transfer (int, void *, uint32_t) { return -1; }
+volatile uint32_t native_ufs_readv_enabled = 1;
+volatile uint32_t native_ufs_extra_stream = 0;
+uint8_t *native_ufs_extra_va = nullptr;
+volatile uint32_t native_ufs_extra_uncached = 0;
+volatile uint32_t native_ufs_extra_iova = 0, native_ufs_extra_bytes = 0;
+volatile uint32_t native_ufs_extra_atos[8] = {};
+uint32_t native_ufs_dpu_map (unsigned, const uint64_t *, unsigned) { return 0; }
 }
