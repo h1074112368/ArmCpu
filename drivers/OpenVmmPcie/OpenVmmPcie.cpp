@@ -45,6 +45,8 @@ extern "C" IOReturn armcpu_spi_attach(uint32_t intid, bool edge, void (*handler)
                                       uint32_t *readback, uint64_t *router);
 extern "C" IOReturn armcpu_spi_mask(uint32_t intid, bool masked);
 extern "C" uint64_t armcpu_spi_count(uint32_t intid);
+// The macOS 27.3 kernel patch macos-console-redirect.patch: hand the console's video to another framebuffer.
+extern "C" int PE_set_console_video(const PE_Video *info) __attribute__((weak_import));
 
 // Where the start-up got to, for the serial log and the debugger.
 volatile uint32_t openvmm_pcie_stage;
@@ -1218,7 +1220,8 @@ void native_openvmm_pcie_start(IOService *platform)
     openvmm_pcie_stage = 4;
     // openvmm-gop=1: the firmware's framebuffer moves into the device's scanout room, where the legacy display's
     // frames then land for the host to show. It happens here, ahead of the display's probes, needing nothing from
-    // the bus; the probe has the device scan the room once the bus is up.
+    // the bus; the probe has the device scan the room once the bus is up. PE_state is read-only after lockdown,
+    // so the console's video is handed over through the redirect the macOS 27.3 kernel patch adds.
     unsigned redirect = 0;
     if (PE_parse_boot_argn("openvmm-gop", &redirect, sizeof(redirect)) && redirect == 1 && openvmmReimsEnabled()) {
         const IOPhysicalAddress room = scanoutRoom(pcie);
@@ -1226,11 +1229,17 @@ void native_openvmm_pcie_start(IOService *platform)
         if (room != 0 && !PE_current_console(&video) && video.v_baseAddr != 0 && video.v_width != 0 &&
             video.v_height != 0 && video.v_depth == 32 && video.v_rotate == 0 && video.v_rowBytes >= video.v_width * 4 &&
             (video.v_rowBytes & 3) == 0 && video.v_rowBytes <= kRgfxScanoutSpan / video.v_height) {
-            IOLog("OpenVmmPcie: framebuffer 0x%llx, %lu x %lu, row %llu: it is now the scanout at 0x%llx\n",
-                  (unsigned long long)video.v_baseAddr, (unsigned long)video.v_width, (unsigned long)video.v_height,
-                  (unsigned long long)video.v_rowBytes, (unsigned long long)room);
-            PE_state.video.v_baseAddr = room;
-            gScanout = room;
+            if (&PE_set_console_video != nullptr) {
+                const IOPhysicalAddress old = video.v_baseAddr;
+                video.v_baseAddr = room;
+                PE_set_console_video(&video);
+                gScanout = room;
+                IOLog("OpenVmmPcie: framebuffer 0x%llx, %lu x %lu, row %llu: it is now the scanout at 0x%llx\n",
+                      (unsigned long long)old, (unsigned long)video.v_width, (unsigned long)video.v_height,
+                      (unsigned long long)video.v_rowBytes, (unsigned long long)room);
+            } else {
+                IOLog("OpenVmmPcie: openvmm-gop=1, but this kernel has no PE_set_console_video\n");
+            }
         } else {
             IOLog("OpenVmmPcie: openvmm-gop=1, but the scanout room is 0x%llx and the framebuffer 0x%llx, %lu x %lu x %lu, "
                   "row %llu, rotated %lu\n", (unsigned long long)room, (unsigned long long)video.v_baseAddr,
