@@ -47,6 +47,9 @@ extern "C" IOReturn armcpu_spi_mask(uint32_t intid, bool masked);
 extern "C" uint64_t armcpu_spi_count(uint32_t intid);
 // The macOS 27.3 kernel patch macos-console-redirect.patch: hand the console's video to another framebuffer.
 extern "C" int PE_set_console_video(const PE_Video *info) __attribute__((weak_import));
+// drivers/OpenVmmRgfx (native_openvmm_rgfx_start): takes the reims device with the full control-ring core and the Metal
+// accelerator when built in; false (or absent) leaves the device to OpenVmmReimsProbe.
+extern "C" bool native_openvmm_rgfx_start(IOPCIDevice *reims) __attribute__((weak_import));
 
 // Where the start-up got to, for the serial log and the debugger.
 volatile uint32_t openvmm_pcie_stage;
@@ -1342,6 +1345,11 @@ static void openvmmPcieReport(void *context, wait_result_t)
     if (reims == nullptr) {
         IOLog("OpenVmmPcie: no reims-graphics device on the bus (%u functions)\n", seen);
     } else if (openvmmReimsEnabled()) {
+        bool took = false;
+        if (&native_openvmm_rgfx_start != nullptr) {
+            took = native_openvmm_rgfx_start(reims);
+        }
+        if (!took) {
         OpenVmmReimsProbe *probe = OSTypeAlloc(OpenVmmReimsProbe);
         const char *step = (probe == nullptr || !probe->init()) ? "init" : !probe->attach(reims) ? "attach" : !probe->start(reims) ? "start" : nullptr;
         if (step != nullptr) {
@@ -1352,6 +1360,7 @@ static void openvmmPcieReport(void *context, wait_result_t)
             }
         } else {
             gReimsProbe = probe;
+        }
         }
     }
     IOSleep(1500);

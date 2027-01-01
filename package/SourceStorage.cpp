@@ -21,6 +21,8 @@ extern "C" IOService *native_ufs_source_create(void);
 // platform expert.
 extern "C" void native_openvmm_pcie_register(void) __attribute__((weak_import));
 extern "C" void native_openvmm_pcie_start(IOService *platform) __attribute__((weak_import));
+// The reims-graphics Metal accelerator (drivers/OpenVmmRgfx) registers its classes with theirs.
+extern "C" void native_openvmm_rgfx_register(void) __attribute__((weak_import));
 extern "C" bool native_source_root_policies_load(void);
 // NativeUfs records how far root start got and the last soft-failure reason.
 extern "C" volatile uint32_t native_ufs_root_step;
@@ -327,6 +329,7 @@ extern "C" void native_source_storage_start(void)
     if (status != kOSReturnSuccess)
         panic("SourceStorage: class registration failed %x", status);
     if (&native_openvmm_pcie_register) native_openvmm_pcie_register();
+    if (&native_openvmm_rgfx_register) native_openvmm_rgfx_register();
 
     startup_mark("platform-provider");
     OSDictionary *matching = IOService::serviceMatching("IOPlatformExpertDevice");
