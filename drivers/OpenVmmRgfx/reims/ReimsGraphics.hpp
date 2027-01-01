@@ -226,6 +226,7 @@ private:
 	UInt32 displayCount = 1;
 	UInt32 modeCount = 0;
 	UInt32 firstWidth = 0, firstHeight = 0, firstRefreshMhz = 0;
+	bool displayScaleTaken = false;
 	UInt32 scanoutStatus = 0xffffffff;
 	UInt64 scanoutSeqno = 0;
 	UInt64 vblankSeqno = 0;

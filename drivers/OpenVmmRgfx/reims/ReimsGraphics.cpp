@@ -721,6 +721,9 @@ void ReimsGraphics::handleEvent(UInt32 type, UInt64 seqno, const volatile UInt8 
 				for (UInt32 k = 0; k < 4; k++)
 					entry[k] = field32(at, 4 * k);
 				at += 16;
+				// With RGFX_FEATURE_DISPLAY_SCALE (taken), each entry is followed by its 8-byte RgfxDisplayScale.
+				if (displayScaleTaken && at + 8 <= end)
+					at += 8;
 				UInt32 mode[3] = {0, 0, 0};
 				if (entry[3] && at + 12 <= end) {
 					for (UInt32 k = 0; k < 3; k++)
@@ -834,11 +837,14 @@ bool ReimsGraphics::setupDisplay()
 
 IOReturn ReimsGraphics::setupScanout()
 {
-	RgfxSetVblank vblank = {{RGFX_CMD_SET_VBLANK, sizeof(vblank), vblankSeqno = nextSeqno++}, displayId, 1};
-	post(RGFX_CMD_SET_VBLANK, &vblank, sizeof(vblank));
+	// The seqnos come from post() (writeLocked stamps the header and *seqno together before publishing), so the
+	// COMPLETE answers match; the header fields here are placeholders.
 	scanoutStatus = 0xffffffff;
 	vblankStatus = 0xffffffff;
-	RgfxSetScanout scanout = {{RGFX_CMD_SET_SCANOUT, sizeof(scanout), scanoutSeqno = nextSeqno++}, displayId,
+	RgfxSetVblank vblank = {{RGFX_CMD_SET_VBLANK, sizeof(vblank), 0}, displayId, 1};
+	if (post(RGFX_CMD_SET_VBLANK, &vblank, sizeof(vblank), &vblankSeqno) != kIOReturnSuccess)
+		vblankSeqno = 0;
+	RgfxSetScanout scanout = {{RGFX_CMD_SET_SCANOUT, sizeof(scanout), 0}, displayId,
 	                          kScanoutWidth, kScanoutHeight, kScanoutWidth * 4, RGFX_ALLOCATIONS_OFFSET};
 	// The console's video is the reims scanout room only when openvmm-gop=1 moved it there (the video's base then lies in BAR2).
 	PE_Video video = {};
@@ -863,7 +869,8 @@ IOReturn ReimsGraphics::setupScanout()
 		}
 	}
 	fullFence();
-	post(RGFX_CMD_SET_SCANOUT, &scanout, sizeof(scanout));
+	if (post(RGFX_CMD_SET_SCANOUT, &scanout, sizeof(scanout), &scanoutSeqno) != kIOReturnSuccess)
+		scanoutSeqno = 0;
 	for (unsigned i = 0; i < 300 && (scanoutStatus == 0xffffffff || vblankStatus == 0xffffffff); i++)
 		IOSleep(10);
 	IOLog("ReimsGraphics: scanout %ux%u, row %u, at 0x%x: status %u, vblank status %u, %llu vblanks, %llu events\n",
@@ -1027,10 +1034,13 @@ bool ReimsGraphics::start(IOService *provider)
 		const UInt32 wantedExt = offeredExt & kCarriedExt;
 		writeRegister(RGFX_REG_DRIVER_FEATURES_EXT, wantedExt);
 		const UInt32 tookExt = readRegister(RGFX_REG_DRIVER_FEATURES_EXT);
+		displayScaleTaken = (took & RGFX_FEATURE_DISPLAY_SCALE) != 0;
 		IOLog("ReimsGraphics: features 64 to 95 offered 0x%x, wanted 0x%x, taken 0x%x\n", offeredExt, wantedExt, tookExt);
 		setProperty("RgfxFeaturesExtOffered", offeredExt, 32);
 		setProperty("RgfxFeaturesExtTaken", tookExt, 32);
 	}
+	// The first seqno is 1: 0 is not a request (answer() and answerLifecycle() ignore it).
+	nextSeqno = 1;
 	produced = load64(ring(RGFX_CONTROL_SUBMIT_OFFSET) + kRingProducer);
 	consumed = load64(ring(RGFX_CONTROL_COMPLETE_OFFSET) + kRingConsumer);
 	passWords = {consumed, 0};
