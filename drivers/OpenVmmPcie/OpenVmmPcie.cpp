@@ -4,7 +4,9 @@
 // Four drivers in one kernel image: the interrupt controller of the hypervisor's GICv2m frame
 // (OpenVmmGicMsi), the message-interrupt controller IOPCIFamily asks for MSI addresses
 // (OpenVmmPcieMSI), the host bridge that enumerates the bus (OpenVmmPcie) and a probe of the
-// reims-graphics device up to its first scanout (OpenVmmReimsProbe). The IOPCIFamily
+// reims-graphics device up to its first scanout (OpenVmmReimsProbe). With openvmm-gop=1 the firmware's framebuffer
+// is moved into that device's scanout room before the display's probes run, so that the legacy display's frames
+// land where the host shows them. The IOPCIFamily
 // classes they derive from live in the collection kext; the declarations come from the private
 // copy of Apple's public IOPCIFamily headers in abi/, which build-openvmm-pcie.py checks against
 // the collection (same vtable entries, signed with the same diversities).
@@ -613,13 +615,38 @@ enum : uint32_t {
     kRgfxMsgPad = 0, kRgfxCmdGetDisplays = 1, kRgfxCmdSetScanout = 2, kRgfxCmdSetVblank = 5,
     kRgfxEvtComplete = 256, kRgfxEvtDisplays = 257, kRgfxEvtVblank = 259,
     kRgfxRingDataSize = 32768, kRgfxRingSpan = 0x10000, kRgfxCompleteOffset = 0x10000,
-    kRgfxAllocationsOffset = 0x400000,   // where display 0's scanout goes, 64 KiB aligned
+    kRgfxAllocationsOffset = 0x400000,   // where display 0's scanout room starts, 64 KiB aligned
+    kRgfxScanoutSpan = 0x8000000,        // and how long it is
     kRgfxScanoutWidth = 1024, kRgfxScanoutHeight = 768,
 };
 
 // Where the probe got to, and what it counted.
 volatile uint32_t openvmm_reims_stage, openvmm_reims_interrupts, openvmm_reims_messages, openvmm_reims_vblanks;
 volatile uint32_t openvmm_reims_displays, openvmm_reims_scanout_status, openvmm_reims_vblank_status;
+// Display 0's scanout room once the firmware's framebuffer was moved into it (openvmm-gop=1), else 0.
+static IOPhysicalAddress gScanout;
+
+// Display 0's scanout room as the tree tells it: the start of the 64-bit window of the pcie node, the device's BAR 2.
+static IOPhysicalAddress scanoutRoom(IOService *pcie)
+{
+    OSData *ranges = OSDynamicCast(OSData, pcie->getProperty("ranges"));
+    const uint8_t *bytes = ranges ? static_cast<const uint8_t *>(ranges->getBytesNoCopy()) : nullptr;
+    if (bytes == nullptr || ranges->getLength() % 28 != 0) {
+        return 0;
+    }
+    for (unsigned i = 0; i < ranges->getLength() / 28; i++) {
+        uint32_t flags = 0;
+        uint64_t pci = 0, size = 0;
+        memcpy(&flags, bytes + i * 28, 4);
+        memcpy(&pci, bytes + i * 28 + 4, 8);
+        memcpy(&size, bytes + i * 28 + 20, 8);
+        const bool prefetchable = (flags & 0x40000000) != 0 || ((flags >> 24) & 3) == 3;
+        if (prefetchable && size >= kRgfxAllocationsOffset + kRgfxScanoutSpan) {
+            return pci + kRgfxAllocationsOffset;
+        }
+    }
+    return 0;
+}
 
 static void count(volatile uint32_t &counter)
 {
@@ -816,30 +843,39 @@ bool OpenVmmReimsProbe::start(IOService *provider)
     openvmm_reims_vblank_status = 0xffffffff;
     const RgfxSetVblank vblank = {{kRgfxCmdSetVblank, sizeof(vblank), fVblankSeqno = ++fSeqno}, fDisplay, 1};
     post(&vblank, sizeof(vblank));
-    // A test pattern: colour bars that step in brightness down the screen.
-    for (uint32_t y = 0; y < kRgfxScanoutHeight; y++) {
-        uint8_t *row = fPixels + y * kRgfxScanoutWidth * 4;
-        for (uint32_t x = 0; x < kRgfxScanoutWidth; x++) {
-            const uint32_t bar = x * 8 / kRgfxScanoutWidth;
-            const uint8_t level = static_cast<uint8_t>(0x40 + (y * 0xbf / kRgfxScanoutHeight));
-            const uint8_t red = (bar & 1) ? level : 0, green = (bar & 2) ? level : 0, blue = (bar & 4) ? level : 0;
-            row[x * 4 + 0] = blue;
-            row[x * 4 + 1] = green;
-            row[x * 4 + 2] = red;
-            row[x * 4 + 3] = 0xff;
+    // The scanout is the firmware's framebuffer where that was moved into the room (the host scans the room at
+    // its refresh, frame after frame, with nothing to send for it); else a test pattern: colour bars that step
+    // in brightness down the screen.
+    RgfxSetScanout scanout = {{kRgfxCmdSetScanout, sizeof(scanout), fScanoutSeqno = ++fSeqno}, fDisplay,
+                              kRgfxScanoutWidth, kRgfxScanoutHeight, kRgfxScanoutWidth * 4, kRgfxAllocationsOffset};
+    PE_Video video = {};
+    if (gScanout != 0 && !PE_current_console(&video)) {
+        scanout.width = static_cast<uint32_t>(video.v_width);
+        scanout.height = static_cast<uint32_t>(video.v_height);
+        scanout.stride = static_cast<uint32_t>(video.v_rowBytes);
+    } else {
+        for (uint32_t y = 0; y < kRgfxScanoutHeight; y++) {
+            uint8_t *row = fPixels + y * kRgfxScanoutWidth * 4;
+            for (uint32_t x = 0; x < kRgfxScanoutWidth; x++) {
+                const uint32_t bar = x * 8 / kRgfxScanoutWidth;
+                const uint8_t level = static_cast<uint8_t>(0x40 + (y * 0xbf / kRgfxScanoutHeight));
+                const uint8_t red = (bar & 1) ? level : 0, green = (bar & 2) ? level : 0, blue = (bar & 4) ? level : 0;
+                row[x * 4 + 0] = blue;
+                row[x * 4 + 1] = green;
+                row[x * 4 + 2] = red;
+                row[x * 4 + 3] = 0xff;
+            }
         }
     }
     __builtin_arm_dsb(0xf);
-    const RgfxSetScanout scanout = {{kRgfxCmdSetScanout, sizeof(scanout), fScanoutSeqno = ++fSeqno}, fDisplay,
-                                    kRgfxScanoutWidth, kRgfxScanoutHeight, kRgfxScanoutWidth * 4, kRgfxAllocationsOffset};
     post(&scanout, sizeof(scanout));
     for (unsigned i = 0; i < 100 && (openvmm_reims_scanout_status == 0xffffffff || openvmm_reims_vblank_status == 0xffffffff); i++) {
         IOSleep(10);
     }
     openvmm_reims_stage = 5;
-    IOLog("OpenVmmReimsProbe: scanout status %u, vblank status %u, %u vblanks, %u messages, %u interrupts\n",
-          openvmm_reims_scanout_status, openvmm_reims_vblank_status, openvmm_reims_vblanks, openvmm_reims_messages,
-          openvmm_reims_interrupts);
+    IOLog("OpenVmmReimsProbe: scanout %ux%u, row %u, at 0x%x: status %u, vblank status %u, %u vblanks, %u messages, %u interrupts\n",
+          scanout.width, scanout.height, scanout.stride, kRgfxAllocationsOffset, openvmm_reims_scanout_status,
+          openvmm_reims_vblank_status, openvmm_reims_vblanks, openvmm_reims_messages, openvmm_reims_interrupts);
     return true;
 }
 
@@ -1183,6 +1219,28 @@ void native_openvmm_pcie_start(IOService *platform)
         return;
     }
     openvmm_pcie_stage = 4;
+    // openvmm-gop=1: the firmware's framebuffer moves into the device's scanout room, where the legacy display's
+    // frames then land for the host to show. It happens here, ahead of the display's probes, needing nothing from
+    // the bus; the probe has the device scan the room once the bus is up.
+    unsigned redirect = 0;
+    if (PE_parse_boot_argn("openvmm-gop", &redirect, sizeof(redirect)) && redirect == 1 && openvmmReimsEnabled()) {
+        const IOPhysicalAddress room = scanoutRoom(pcie);
+        PE_Video video = {};
+        if (room != 0 && !PE_current_console(&video) && video.v_baseAddr != 0 && video.v_width != 0 &&
+            video.v_height != 0 && video.v_depth == 32 && video.v_rotate == 0 && video.v_rowBytes >= video.v_width * 4 &&
+            (video.v_rowBytes & 3) == 0 && video.v_rowBytes <= kRgfxScanoutSpan / video.v_height) {
+            IOLog("OpenVmmPcie: framebuffer 0x%llx, %lu x %lu, row %llu: it is now the scanout at 0x%llx\n",
+                  (unsigned long long)video.v_baseAddr, (unsigned long)video.v_width, (unsigned long)video.v_height,
+                  (unsigned long long)video.v_rowBytes, (unsigned long long)room);
+            PE_state.video.v_baseAddr = room;
+            gScanout = room;
+        } else {
+            IOLog("OpenVmmPcie: openvmm-gop=1, but the scanout room is 0x%llx and the framebuffer 0x%llx, %lu x %lu x %lu, "
+                  "row %llu, rotated %lu\n", (unsigned long long)room, (unsigned long long)video.v_baseAddr,
+                  (unsigned long)video.v_width, (unsigned long)video.v_height, (unsigned long)video.v_depth,
+                  (unsigned long long)video.v_rowBytes, (unsigned long)video.v_rotate);
+        }
+    }
     OpenVmmGicMsi *gic = OSTypeAlloc(OpenVmmGicMsi);
     const char *step = (gic == nullptr || !gic->init()) ? "init" : !gic->attach(mbi) ? "attach" : !gic->start(mbi) ? "start" : nullptr;
     if (step != nullptr) {
