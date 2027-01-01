@@ -698,6 +698,8 @@ class OpenVmmReimsProbe : public IOService {
     uint64_t fVblankSeqno = 0;
     uint64_t fScanoutSeqno = 0;
     uint32_t fDisplay = 0;
+    uint64_t fBadAt = ~0ull;
+    uint32_t fBadSize = 0;
     bool fTaken = false;
 
     uint32_t read(uint32_t offset) const;
@@ -906,13 +908,28 @@ void OpenVmmReimsProbe::takeCompletions()
     RgfxRing *ring = fComplete;
     uint64_t producer = __atomic_load_n(&ring->producer, __ATOMIC_ACQUIRE);
     while (fConsumer != producer) {
-        const uint8_t *body = ring->data + (fConsumer % kRgfxRingDataSize);
-        RgfxMessage header;
-        memcpy(&header, body, sizeof(header));
-        if (header.size < sizeof(header) || header.size > kRgfxRingDataSize || (header.size & 7)) {
-            IOLog("OpenVmmReimsProbe: bad message %u bytes at %llu\n", header.size, fConsumer);
+        const uint64_t offset = fConsumer % kRgfxRingDataSize;
+        const uint8_t *body = ring->data + offset;
+        // Type and size first: a PAD at the ring's end may be those 8 bytes alone (no seqno).
+        uint32_t type = 0, size = 0;
+        memcpy(&type, body, 4);
+        memcpy(&size, body + 4, 4);
+        const uint32_t least = type == kRgfxMsgPad ? 8 : sizeof(RgfxMessage);
+        if (size < least || (size & 7) != 0 || size > kRgfxRingDataSize - offset || size > producer - fConsumer) {
+            if (fBadAt != offset || fBadSize != size) {
+                fBadAt = offset;
+                fBadSize = size;
+                IOLog("OpenVmmReimsProbe: bad message type %u, %u bytes at %llu (producer %llu)\n", type, size, fConsumer,
+                      producer);
+            }
             break;
         }
+        if (type == kRgfxMsgPad) {
+            fConsumer += size;
+            continue;
+        }
+        RgfxMessage header;
+        memcpy(&header, body, sizeof(header));
         fConsumer += header.size;
         count(openvmm_reims_messages);
         if (header.type == kRgfxEvtDisplays && openvmm_reims_displays == 0) {
@@ -946,7 +963,7 @@ void OpenVmmReimsProbe::takeCompletions()
             IOLog("OpenVmmReimsProbe: command %llu complete, status %u\n", header.seqno, status);
         } else if (header.type == kRgfxEvtVblank) {
             count(openvmm_reims_vblanks);
-        } else if (header.type != kRgfxMsgPad) {
+        } else {
             IOLog("OpenVmmReimsProbe: event %u, %u bytes, seqno %llu\n", header.type, header.size, header.seqno);
         }
         producer = __atomic_load_n(&ring->producer, __ATOMIC_ACQUIRE);
