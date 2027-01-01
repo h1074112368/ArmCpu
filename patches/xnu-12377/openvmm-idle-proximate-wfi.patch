@@ -1,0 +1,57 @@
+Wait in WFI for a passed timer deadline instead of polling for its interrupt.
+
+On OpenVMM (Windows Hypervisor Platform) a timer interrupt that fires while the
+vCPU runs with IRQs masked is not kept pending, so cpu_idle's proximate path -
+polling ISR_EL1 with IRQs masked until the interrupt shows - never returned once
+the deadline had passed before the core reached idle. Every thread blocked on that
+timer stayed blocked; the boot stopped at the first polled I/O.
+
+With armcpu-idle-wfi=1 (the default) the deadline is re-armed and the core waits
+in WFI with IRQs unmasked, so the interrupt is taken as it arrives.
+
+--- a/osfmk/arm64/cpu.c	2027-01-01 16:57:16.543644461 +0800
++++ b/osfmk/arm64/cpu.c	2027-01-01 16:57:16.543997360 +0800
+@@ -537,6 +537,27 @@
+  *	Function:
+  */
+ extern bool sheng_sigp_recover(cpu_data_t *target_proc);
++
++/*
++ * OpenVMM runs the kernel under the Windows hypervisor, which does not keep a timer interrupt pending
++ * for a core that keeps running with IRQs masked: a deadline that expires in that state is dropped. The
++ * proximate path of cpu_idle polls ISR_EL1 for exactly such an interrupt, so a core whose deadline had
++ * passed before it reached idle waited forever and with it every thread blocked on that timer. Re-arm
++ * the deadline and wait in WFI with IRQs unmasked instead; the interrupt is taken as it arrives.
++ * armcpu-idle-wfi=0 restores the polling.
++ */
++static bool
++sheng_idle_proximate_wfi(void)
++{
++	static int cached = -1;
++
++	if (cached < 0) {
++		uint32_t value = 1;
++		PE_parse_boot_argn("armcpu-idle-wfi", &value, sizeof(value));
++		cached = value != 0;
++	}
++	return cached != 0;
++}
+ volatile uint32_t sheng_idle_sigp_cleared, sheng_idle_sigp_refused, sheng_idle_enter[8], sheng_idle_disallowed[8];
+ 
+ void __attribute__((noreturn))
+@@ -618,6 +639,15 @@
+ 	}
+ 
+ 	if (__improbable(cpu_proximate_timer())) {
++		if (sheng_idle_proximate_wfi()) {
++			cpu_data_ptr->cpu_active_thread = current_thread();
++			ClearIdlePop(FALSE);
++			(void)ml_set_interrupts_enabled(TRUE);
++			__builtin_arm_wfi();
++			(void)ml_set_interrupts_enabled(FALSE);
++			/* Back to machine_idle() */
++			Idle_load_context();
++		}
+ 		if (idle_proximate_timer_wfe == 1) {
+ 			/* Poll issuing WFEs until the expected
+ 			 * timer FIQ arrives.
