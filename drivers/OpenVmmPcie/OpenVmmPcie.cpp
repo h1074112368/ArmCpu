@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: BSD-2-Clause-Patent
-// OpenVmmPcie: the PCIe root bus of the OpenVMM guest.
+// OpenVmmPcie: the PCIe root bus of the OpenVMM guest, and the reims-graphics device on it.
 //
-// Three drivers in one kernel image: the interrupt controller of the hypervisor's GICv2m frame
+// Four drivers in one kernel image: the interrupt controller of the hypervisor's GICv2m frame
 // (OpenVmmGicMsi), the message-interrupt controller IOPCIFamily asks for MSI addresses
-// (OpenVmmPcieMSI) and the host bridge that enumerates the bus (OpenVmmPcie). The IOPCIFamily
+// (OpenVmmPcieMSI), the host bridge that enumerates the bus (OpenVmmPcie) and a probe of the
+// reims-graphics device up to its first scanout (OpenVmmReimsProbe). The IOPCIFamily
 // classes they derive from live in the collection kext; the declarations come from the private
 // copy of Apple's public IOPCIFamily headers in abi/, which build-openvmm-pcie.py checks against
 // the collection (same vtable entries, signed with the same diversities).
@@ -15,6 +16,10 @@
 #include <IOKit/pci/IOPCIPrivate.h>
 #include <IOKit/IODeviceMemory.h>
 #include <IOKit/IOPlatformExpert.h>
+#include <IOKit/IOFilterInterruptEventSource.h>
+#include <IOKit/IOInterruptController.h>
+#include <IOKit/IOInterruptEventSource.h>
+#include <IOKit/IOWorkLoop.h>
 #include <IOKit/IOLib.h>
 #include <IOKit/IOMessage.h>
 #include <libkern/OSDebug.h>
@@ -511,12 +516,16 @@ bool OpenVmmPcie::configure(IOService * provider)
     const uint8_t *bytes = static_cast<const uint8_t *>(ranges->getBytesNoCopy());
     unsigned entries = ranges->getLength() / 28;
     for (unsigned i = 0; i < entries; i++) {
-        uint64_t pci = 0, parent = 0, size = 0;
+        uint32_t flags = 0;
+        uint64_t pci = 0, size = 0;
+        memcpy(&flags, bytes + i * 28, 4);
         memcpy(&pci, bytes + i * 28 + 4, 8);
-        memcpy(&parent, bytes + i * 28 + 12, 8);
         memcpy(&size, bytes + i * 28 + 20, 8);
-        IOLog("OpenVmmPcie: window %u pci 0x%llx..0x%llx parent 0x%llx\n", i, pci, pci + size - 1, parent);
-        if (size == 0 || !addBridgeMemoryRange(pci, size, true)) {
+        // IOPCIFamily keeps prefetchable BARs in a list of their own: the 64-bit window goes there.
+        const bool prefetchable = (flags & 0x40000000) != 0 || ((flags >> 24) & 3) == 3;
+        IOLog("OpenVmmPcie: window %u pci 0x%llx..0x%llx%s\n", i, pci, pci + size - 1, prefetchable ? " prefetchable" : "");
+        if (size == 0 || !(prefetchable ? addBridgePrefetchableMemoryRange(pci, size)
+                                        : addBridgeMemoryRange(pci, size, true))) {
             IOLog("OpenVmmPcie: window %u refused\n", i);
             return false;
         }
@@ -584,10 +593,379 @@ void OpenVmmPcie::free()
 }
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+// The reims-graphics device (1234:5247) up to its first scanout: the wire's handshake, the display
+// listing, vblank notes and a test pattern. reims-vgpu's wire.rs and reims_graphics_wire.h define
+// the registers, rings and messages used here; the real driver comes after this probe.
+
+enum : uint32_t {
+    kRgfxMagic = 0x58464752, kRgfxVersion = 3,
+    kRgfxRegFeaturesLo = 0x008, kRgfxRegFeaturesHi = 0x00c, kRgfxRegStatus = 0x010,
+    kRgfxRegRegionSizeLo = 0x014, kRgfxRegRegionSizeHi = 0x018, kRgfxRegDoorbell = 0x020,
+    kRgfxRegDriverFeaturesLo = 0x024, kRgfxRegDriverFeaturesHi = 0x028,
+    kRgfxRegFeaturesExt = 0x058, kRgfxRegDriverFeaturesExt = 0x05c,
+    kRgfxStatusReset = 0, kRgfxStatusDriverReady = 1, kRgfxConsumerAsleep = 1,
+    kRgfxMsgPad = 0, kRgfxCmdGetDisplays = 1, kRgfxCmdSetScanout = 2, kRgfxCmdSetVblank = 5,
+    kRgfxEvtComplete = 256, kRgfxEvtDisplays = 257, kRgfxEvtVblank = 259,
+    kRgfxRingDataSize = 32768, kRgfxRingSpan = 0x10000, kRgfxCompleteOffset = 0x10000,
+    kRgfxAllocationsOffset = 0x400000,   // where display 0's scanout goes, 64 KiB aligned
+    kRgfxScanoutWidth = 1024, kRgfxScanoutHeight = 768,
+};
+
+// Where the probe got to, and what it counted.
+volatile uint32_t openvmm_reims_stage, openvmm_reims_interrupts, openvmm_reims_messages, openvmm_reims_vblanks;
+volatile uint32_t openvmm_reims_displays, openvmm_reims_scanout_status, openvmm_reims_vblank_status;
+
+static void count(volatile uint32_t &counter)
+{
+    __atomic_add_fetch(&counter, 1, __ATOMIC_RELAXED);
+}
+
+// A ring in BAR 2: 256 bytes of header, then 32 KiB of messages, in a 64 KiB span.
+struct RgfxRing {
+    uint64_t producer;            // the producer's free-running byte count
+    uint64_t completedSeqno;
+    uint32_t producerWaiting;
+    uint32_t reserved14;
+    int64_t guestClockOffset;
+    uint32_t guestClockBound;
+    uint8_t reserved24[28];
+    uint64_t consumer;            // the consumer's free-running byte count
+    uint8_t reserved48[56];
+    uint32_t consumerIdle;        // kRgfxConsumerAsleep while the consumer sleeps
+    uint32_t memoryRoom;
+    uint8_t reserved88[56];
+    uint32_t armed;               // 1 when the guest wants an interrupt on a completion ring
+    uint32_t raiseAll;
+    uint8_t reservedC8[56];
+    uint8_t data[kRgfxRingDataSize];
+};
+static_assert(sizeof(RgfxRing) == 256 + kRgfxRingDataSize, "ring layout");
+
+struct RgfxMessage { uint32_t type; uint32_t size; uint64_t seqno; };
+struct RgfxSetScanout { RgfxMessage header; uint32_t display; uint32_t width; uint32_t height; uint32_t stride; uint64_t offset; };
+struct RgfxSetVblank { RgfxMessage header; uint32_t display; uint32_t enabled; };
+
+class OpenVmmReimsProbe : public IOService {
+    OSDeclareDefaultStructors(OpenVmmReimsProbe)
+
+    IOMemoryMap *fRegisters = nullptr;
+    IOMemoryMap *fRings = nullptr;
+    IOMemoryMap *fScanout = nullptr;
+    volatile uint8_t *fReg = nullptr;
+    RgfxRing *fSubmit = nullptr;
+    RgfxRing *fComplete = nullptr;
+    uint8_t *fPixels = nullptr;
+    IOWorkLoop *fWorkLoop = nullptr;
+    IOFilterInterruptEventSource *fMsix = nullptr;
+    uint64_t fProducer = 0;
+    uint64_t fConsumer = 0;
+    uint64_t fSeqno = 0;
+    uint64_t fVblankSeqno = 0;
+    uint64_t fScanoutSeqno = 0;
+    uint32_t fDisplay = 0;
+    bool fTaken = false;
+
+    uint32_t read(uint32_t offset) const;
+    void write(uint32_t offset, uint32_t value) const;
+    void post(const void *message, uint32_t bytes);
+    void takeCompletions();
+    static bool filter(OSObject *owner, IOFilterInterruptEventSource *sender);
+    static void action(OSObject *owner, IOInterruptEventSource *sender, int count);
+
+public:
+    bool start(IOService *provider) override;
+    void stop(IOService *provider) override;
+    void free() override;
+};
+
+OSDefineMetaClassAndStructors(OpenVmmReimsProbe, IOService)
+
+// openvmm-reims=0 leaves the device to another driver.
+static bool openvmmReimsEnabled()
+{
+    uint32_t enabled = 1;
+    return PE_parse_boot_argn("openvmm-reims", &enabled, sizeof(enabled)) ? enabled != 0 : true;
+}
+
+uint32_t OpenVmmReimsProbe::read(uint32_t offset) const
+{
+    return OSReadLittleInt32(fReg, offset);
+}
+
+void OpenVmmReimsProbe::write(uint32_t offset, uint32_t value) const
+{
+    OSWriteLittleInt32(fReg, offset, value);
+}
+
+bool OpenVmmReimsProbe::start(IOService *provider)
+{
+    IOPCIDevice *pci = OSDynamicCast(IOPCIDevice, provider);
+    if (pci == nullptr || !IOService::start(provider)) {
+        return false;
+    }
+    openvmm_reims_stage = 1;
+    pci->setMemoryEnable(true);
+    pci->setBusMasterEnable(true);
+    fRegisters = pci->mapDeviceMemoryWithRegister(kIOPCIConfigBaseAddress0);
+    if (fRegisters == nullptr) {
+        IOLog("OpenVmmReimsProbe: BAR0 not mapped\n");
+        openvmm_reims_stage = 0x100;
+        return false;
+    }
+    fReg = reinterpret_cast<volatile uint8_t *>(fRegisters->getVirtualAddress());
+    const uint32_t magic = read(0), version = read(4);
+    const uint64_t features = (static_cast<uint64_t>(read(kRgfxRegFeaturesHi)) << 32) | read(kRgfxRegFeaturesLo);
+    const uint64_t regionSize = (static_cast<uint64_t>(read(kRgfxRegRegionSizeHi)) << 32) | read(kRgfxRegRegionSizeLo);
+    IOLog("OpenVmmReimsProbe: magic %08x version %u features %016llx ext %08x region 0x%llx status %u\n", magic, version,
+          features, read(kRgfxRegFeaturesExt), regionSize, read(kRgfxRegStatus));
+    if (magic != kRgfxMagic || version != kRgfxVersion) {
+        openvmm_reims_stage = 0x200;
+        return false;
+    }
+    openvmm_reims_stage = 2;
+    // The rings and display 0's scanout, mapped write-back like the RAM they are for the host.
+    IODeviceMemory *region = pci->getDeviceMemoryWithRegister(kIOPCIConfigBaseAddress2);
+    const IOPhysicalAddress base = region ? region->getPhysicalAddress() : 0;
+    const IOPhysicalLength length = region ? region->getLength() : 0;
+    const IOPhysicalLength pixels = kRgfxScanoutWidth * kRgfxScanoutHeight * 4;
+    if (base == 0 || length < kRgfxAllocationsOffset + pixels || regionSize > length) {
+        IOLog("OpenVmmReimsProbe: BAR2 is 0x%llx bytes at 0x%llx, the region 0x%llx\n", length, base, regionSize);
+        openvmm_reims_stage = 0x300;
+        return false;
+    }
+    IODeviceMemory *span = IODeviceMemory::withRange(base, 2 * kRgfxRingSpan);
+    fRings = span ? span->map(kIOMapAnywhere | kIOMapCopybackCache) : nullptr;
+    if (span != nullptr) {
+        span->release();
+    }
+    span = IODeviceMemory::withRange(base + kRgfxAllocationsOffset, pixels);
+    fScanout = span ? span->map(kIOMapAnywhere | kIOMapCopybackCache) : nullptr;
+    if (span != nullptr) {
+        span->release();
+    }
+    if (fRings == nullptr || fScanout == nullptr) {
+        IOLog("OpenVmmReimsProbe: BAR2 not mapped\n");
+        openvmm_reims_stage = 0x400;
+        return false;
+    }
+    fSubmit = reinterpret_cast<RgfxRing *>(fRings->getVirtualAddress());
+    fComplete = reinterpret_cast<RgfxRing *>(fRings->getVirtualAddress() + kRgfxCompleteOffset);
+    fPixels = reinterpret_cast<uint8_t *>(fScanout->getVirtualAddress());
+    // MSI-X vector 0 is the device's first message-signalled interrupt.
+    int msix = -1;
+    for (int i = 0;; i++) {
+        int type = 0;
+        if (pci->getInterruptType(i, &type) != kIOReturnSuccess) {
+            break;
+        }
+        if (type & (kIOInterruptTypePCIMessaged | kIOInterruptTypePCIMessagedX)) {
+            msix = i;
+            break;
+        }
+    }
+    if (msix >= 0 && (fWorkLoop = IOWorkLoop::workLoop()) != nullptr) {
+        fMsix = IOFilterInterruptEventSource::filterInterruptEventSource(this, action, filter, pci, msix);
+    }
+    if (fMsix == nullptr || fWorkLoop->addEventSource(fMsix) != kIOReturnSuccess) {
+        IOLog("OpenVmmReimsProbe: no messaged interrupt (index %d)\n", msix);
+        openvmm_reims_stage = 0x500;
+        return false;
+    }
+    openvmm_reims_stage = 3;
+    // From scratch: reset, take none of the optional features, take the rings' counters as they
+    // stand, arm the completion ring and say the driver is ready.
+    fTaken = true;
+    write(kRgfxRegStatus, kRgfxStatusReset);
+    write(kRgfxRegDriverFeaturesLo, 0);
+    write(kRgfxRegDriverFeaturesHi, 0);
+    __builtin_arm_dsb(0xf);
+    fProducer = __atomic_load_n(&fSubmit->producer, __ATOMIC_ACQUIRE);
+    fConsumer = __atomic_load_n(&fComplete->producer, __ATOMIC_ACQUIRE);
+    __atomic_store_n(&fComplete->consumer, fConsumer, __ATOMIC_RELEASE);
+    fComplete->armed = 1;
+    __builtin_arm_dsb(0xf);
+    (void)__atomic_load_n(&fComplete->producer, __ATOMIC_ACQUIRE);
+    write(kRgfxRegStatus, kRgfxStatusDriverReady);
+    fMsix->enable();
+    IOLog("OpenVmmReimsProbe: ready, driver features %016llx ext %x, ring 0 producer %llu consumer %llu idle %u, "
+          "completion producer %llu armed %u\n",
+          (static_cast<uint64_t>(read(kRgfxRegDriverFeaturesHi)) << 32) | read(kRgfxRegDriverFeaturesLo),
+          read(kRgfxRegDriverFeaturesExt), fProducer, __atomic_load_n(&fSubmit->consumer, __ATOMIC_ACQUIRE),
+          fSubmit->consumerIdle, fConsumer, fComplete->armed);
+    const RgfxMessage displays = {kRgfxCmdGetDisplays, sizeof(displays), ++fSeqno};
+    post(&displays, sizeof(displays));
+    // The answer comes on the work loop; this is the report thread.
+    for (unsigned i = 0; i < 300 && openvmm_reims_displays == 0; i++) {
+        IOSleep(10);
+    }
+    if (openvmm_reims_displays == 0) {
+        IOLog("OpenVmmReimsProbe: no display listing: messages %u interrupts %u, completion producer %llu consumer %llu\n",
+              openvmm_reims_messages, openvmm_reims_interrupts,
+              __atomic_load_n(&fComplete->producer, __ATOMIC_ACQUIRE), fConsumer);
+        openvmm_reims_stage = 0x600;
+        return true;
+    }
+    openvmm_reims_stage = 4;
+    openvmm_reims_scanout_status = 0xffffffff;
+    openvmm_reims_vblank_status = 0xffffffff;
+    const RgfxSetVblank vblank = {{kRgfxCmdSetVblank, sizeof(vblank), fVblankSeqno = ++fSeqno}, fDisplay, 1};
+    post(&vblank, sizeof(vblank));
+    // A test pattern: colour bars that step in brightness down the screen.
+    for (uint32_t y = 0; y < kRgfxScanoutHeight; y++) {
+        uint8_t *row = fPixels + y * kRgfxScanoutWidth * 4;
+        for (uint32_t x = 0; x < kRgfxScanoutWidth; x++) {
+            const uint32_t bar = x * 8 / kRgfxScanoutWidth;
+            const uint8_t level = static_cast<uint8_t>(0x40 + (y * 0xbf / kRgfxScanoutHeight));
+            const uint8_t red = (bar & 1) ? level : 0, green = (bar & 2) ? level : 0, blue = (bar & 4) ? level : 0;
+            row[x * 4 + 0] = blue;
+            row[x * 4 + 1] = green;
+            row[x * 4 + 2] = red;
+            row[x * 4 + 3] = 0xff;
+        }
+    }
+    __builtin_arm_dsb(0xf);
+    const RgfxSetScanout scanout = {{kRgfxCmdSetScanout, sizeof(scanout), fScanoutSeqno = ++fSeqno}, fDisplay,
+                                    kRgfxScanoutWidth, kRgfxScanoutHeight, kRgfxScanoutWidth * 4, kRgfxAllocationsOffset};
+    post(&scanout, sizeof(scanout));
+    for (unsigned i = 0; i < 100 && (openvmm_reims_scanout_status == 0xffffffff || openvmm_reims_vblank_status == 0xffffffff); i++) {
+        IOSleep(10);
+    }
+    openvmm_reims_stage = 5;
+    IOLog("OpenVmmReimsProbe: scanout status %u, vblank status %u, %u vblanks, %u messages, %u interrupts\n",
+          openvmm_reims_scanout_status, openvmm_reims_vblank_status, openvmm_reims_vblanks, openvmm_reims_messages,
+          openvmm_reims_interrupts);
+    return true;
+}
+
+// A message on the control submission ring; the doorbell wakes the host when it sleeps.
+void OpenVmmReimsProbe::post(const void *message, uint32_t bytes)
+{
+    uint32_t offset = static_cast<uint32_t>(fProducer % kRgfxRingDataSize);
+    if (kRgfxRingDataSize - offset < bytes) {
+        const RgfxMessage pad = {kRgfxMsgPad, kRgfxRingDataSize - offset, 0};   // to the ring's end
+        memcpy(fSubmit->data + offset, &pad, sizeof(pad));
+        fProducer += kRgfxRingDataSize - offset;
+        offset = 0;
+    }
+    memcpy(fSubmit->data + offset, message, bytes);
+    fProducer += bytes;
+    __atomic_store_n(&fSubmit->producer, fProducer, __ATOMIC_RELEASE);
+    __builtin_arm_dsb(0xf);
+    if (fSubmit->consumerIdle == kRgfxConsumerAsleep) {
+        write(kRgfxRegDoorbell, 0);
+    }
+}
+
+// On the work loop: what the host posted on the completion ring, then the ring is armed again.
+void OpenVmmReimsProbe::takeCompletions()
+{
+    RgfxRing *ring = fComplete;
+    uint64_t producer = __atomic_load_n(&ring->producer, __ATOMIC_ACQUIRE);
+    while (fConsumer != producer) {
+        const uint8_t *body = ring->data + (fConsumer % kRgfxRingDataSize);
+        RgfxMessage header;
+        memcpy(&header, body, sizeof(header));
+        if (header.size < sizeof(header) || header.size > kRgfxRingDataSize || (header.size & 7)) {
+            IOLog("OpenVmmReimsProbe: bad message %u bytes at %llu\n", header.size, fConsumer);
+            break;
+        }
+        fConsumer += header.size;
+        count(openvmm_reims_messages);
+        if (header.type == kRgfxEvtDisplays && openvmm_reims_displays == 0) {
+            uint32_t count = 0;
+            memcpy(&count, body + 16, 4);
+            openvmm_reims_displays = count;
+            const uint8_t *at = body + 20;
+            for (uint32_t i = 0; i < count && i < 8 && at + 16 <= body + header.size; i++) {
+                uint32_t entry[4];
+                memcpy(entry, at, 16);
+                at += 16;
+                uint32_t mode[3] = {0, 0, 0};
+                if (entry[3] != 0 && at + 12 <= body + header.size) {
+                    memcpy(mode, at, 12);
+                }
+                IOLog("OpenVmmReimsProbe: display %u %s, %u modes, first %ux%u at %u mHz\n", entry[0],
+                      entry[1] ? "connected" : "disconnected", entry[3], mode[0], mode[1], mode[2]);
+                at += 12ull * entry[3];
+                if (i == 0) {
+                    fDisplay = entry[0];
+                }
+            }
+        } else if (header.type == kRgfxEvtComplete) {
+            uint32_t status = 0xffffffff;
+            memcpy(&status, body + 16, 4);
+            if (header.seqno == fVblankSeqno) {
+                openvmm_reims_vblank_status = status;
+            } else if (header.seqno == fScanoutSeqno) {
+                openvmm_reims_scanout_status = status;
+            }
+            IOLog("OpenVmmReimsProbe: command %llu complete, status %u\n", header.seqno, status);
+        } else if (header.type == kRgfxEvtVblank) {
+            count(openvmm_reims_vblanks);
+        } else if (header.type != kRgfxMsgPad) {
+            IOLog("OpenVmmReimsProbe: event %u, %u bytes, seqno %llu\n", header.type, header.size, header.seqno);
+        }
+        producer = __atomic_load_n(&ring->producer, __ATOMIC_ACQUIRE);
+    }
+    __atomic_store_n(&ring->consumer, fConsumer, __ATOMIC_RELEASE);
+    __builtin_arm_dsb(0xf);
+    ring->armed = 1;
+    __builtin_arm_dsb(0xf);
+    (void)__atomic_load_n(&ring->producer, __ATOMIC_ACQUIRE);
+}
+
+bool OpenVmmReimsProbe::filter(OSObject *, IOFilterInterruptEventSource *)
+{
+    count(openvmm_reims_interrupts);
+    return true;
+}
+
+void OpenVmmReimsProbe::action(OSObject *owner, IOInterruptEventSource *, int)
+{
+    static_cast<OpenVmmReimsProbe *>(owner)->takeCompletions();
+}
+
+void OpenVmmReimsProbe::stop(IOService *provider)
+{
+    if (fTaken) {
+        fTaken = false;
+        fMsix->disable();
+        write(kRgfxRegStatus, kRgfxStatusReset);
+    }
+    IOService::stop(provider);
+}
+
+void OpenVmmReimsProbe::free()
+{
+    if (fMsix != nullptr) {
+        fWorkLoop->removeEventSource(fMsix);
+        fMsix->release();
+        fMsix = nullptr;
+    }
+    if (fWorkLoop != nullptr) {
+        fWorkLoop->release();
+        fWorkLoop = nullptr;
+    }
+    IOMemoryMap *maps[] = {fRings, fScanout, fRegisters};
+    for (unsigned i = 0; i < 3; i++) {
+        if (maps[i] != nullptr) {
+            maps[i]->release();
+        }
+    }
+    fRings = fScanout = fRegisters = nullptr;
+    IOService::free();
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 // Start-up: package/SourceStorage.cpp calls both. The classes once IOPCIFamily is loaded, with the
 // storage classes; the bus once the platform expert exists.
 
 extern void native_openvmm_pcie_static_init(void) __asm__("__GLOBAL__sub_I_OpenVmmPcie.cpp");
+
+// The started host bridge and probe, kept for good (the interrupt controller is kept the same way:
+// its allocation reference is never released).
+static IOService *gPcieBridge;
+static OpenVmmReimsProbe *gReimsProbe;
 
 static IOService *childNamed(IOService *parent, const char *name)
 {
@@ -624,16 +1002,47 @@ static void logFunctions(IOService *root, unsigned &seen)
         }
         IOPCIDevice *device = OSDynamicCast(IOPCIDevice, service);
         if (device != nullptr) {
-            IOLog("OpenVmmPcie: %02x:%02x.%x %04x:%04x class %06x rev %02x, driver %s\n", device->getBusNumber(),
+            IOLog("OpenVmmPcie: %02x:%02x.%x %04x:%04x class %06x rev %02x, driver %s, command %04x\n", device->getBusNumber(),
                   device->getDeviceNumber(), device->getFunctionNumber(), device->configRead16(kIOPCIConfigVendorID),
                   device->configRead16(kIOPCIConfigDeviceID), device->configRead32(kIOPCIConfigRevisionID) >> 8,
                   device->configRead8(kIOPCIConfigRevisionID),
-                  service->getClient() ? service->getClient()->getName() : "none");
+                  service->getClient() ? service->getClient()->getName() : "none",
+                  device->configRead16(kIOPCIConfigCommand));
             seen++;
         }
         logFunctions(service, seen);
     }
     iterator->release();
+}
+
+// The first PCI function below the bridge with the given identity, retained.
+static IOPCIDevice *findDevice(IOService *root, uint16_t vendor, uint16_t identity)
+{
+    OSIterator *iterator = root->getChildIterator(gIOServicePlane);
+    IOPCIDevice *found = nullptr;
+    if (iterator == nullptr) {
+        return nullptr;
+    }
+    OSObject *object;
+    while ((object = iterator->getNextObject()) != nullptr) {
+        IOService *service = OSDynamicCast(IOService, object);
+        if (service == nullptr) {
+            continue;
+        }
+        IOPCIDevice *device = OSDynamicCast(IOPCIDevice, service);
+        if (device != nullptr && device->configRead16(kIOPCIConfigVendorID) == vendor &&
+            device->configRead16(kIOPCIConfigDeviceID) == identity) {
+            found = device;
+            device->retain();
+            break;
+        }
+        found = findDevice(service, vendor, identity);
+        if (found != nullptr) {
+            break;
+        }
+    }
+    iterator->release();
+    return found;
 }
 
 static void openvmmPcieReport(void *context, wait_result_t);
@@ -746,9 +1155,11 @@ void native_openvmm_pcie_start(IOService *platform)
         OSSafeReleaseNULL(pcie);
         return;
     }
-    bridge->registerService();
+    // IOPCIBridge::start registered the bridge itself. The controllers stay up for good; the report
+    // thread takes its own reference to the bridge, so one is kept here for the kernel's lifetime.
+    gPcieBridge = bridge;
+    bridge->retain();
     openvmm_pcie_stage = 8;
-    // Report what the bus holds once IOPCIFamily has enumerated it; the caller must not wait for that.
     thread_t thread = nullptr;
     if (kernel_thread_start(openvmmPcieReport, bridge, &thread) == KERN_SUCCESS) {
         thread_deallocate(thread);
@@ -764,14 +1175,35 @@ void native_openvmm_pcie_start(IOService *platform)
 static void openvmmPcieReport(void *context, wait_result_t)
 {
     IOService *bridge = static_cast<IOService *>(context);
-    unsigned seen = 0;
-    for (unsigned round = 0; round < 10 && seen < 2; round++) {
-        IOSleep(500);
-        seen = 0;
-        logFunctions(bridge, seen);
+    IOPCIDevice *reims = nullptr;
+    for (unsigned round = 0; round < 60 && (reims = findDevice(bridge, 0x1234, 0x5247)) == nullptr; round++) {
+        IOSleep(250);
     }
-    IOLog("OpenVmmPcie: %u functions, SPI %u interrupts %llu, stage %u\n", seen, openvmm_pcie_spi_taken,
-          openvmm_pcie_spi_taken ? armcpu_spi_count(openvmm_pcie_spi_taken) : 0, openvmm_pcie_stage);
+    unsigned seen = 0;
+    logFunctions(bridge, seen);
+    if (reims == nullptr) {
+        IOLog("OpenVmmPcie: no reims-graphics device on the bus (%u functions)\n", seen);
+    } else if (openvmmReimsEnabled()) {
+        OpenVmmReimsProbe *probe = OSTypeAlloc(OpenVmmReimsProbe);
+        const char *step = (probe == nullptr || !probe->init()) ? "init" : !probe->attach(reims) ? "attach" : !probe->start(reims) ? "start" : nullptr;
+        if (step != nullptr) {
+            IOLog("OpenVmmReimsProbe: %s failed (stage %u)\n", step, openvmm_reims_stage);
+            if (probe != nullptr) {
+                probe->detach(reims);
+                probe->release();
+            }
+        } else {
+            gReimsProbe = probe;
+        }
+    }
+    IOSleep(1500);
+    seen = 0;
+    logFunctions(bridge, seen);
+    IOLog("OpenVmmPcie: %u functions, SPI %u interrupts %llu, stage %u; reims stage %u, %u messages, %u interrupts, "
+          "%u vblanks\n", seen, openvmm_pcie_spi_taken,
+          openvmm_pcie_spi_taken ? armcpu_spi_count(openvmm_pcie_spi_taken) : 0, openvmm_pcie_stage, openvmm_reims_stage,
+          openvmm_reims_messages, openvmm_reims_interrupts, openvmm_reims_vblanks);
+    OSSafeReleaseNULL(reims);
     bridge->release();
     openvmm_pcie_stage = 9;
 }
