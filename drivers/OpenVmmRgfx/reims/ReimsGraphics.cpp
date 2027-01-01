@@ -10,6 +10,7 @@
 #include "RgfxControlRing.hpp"
 #include "RgfxLifecycleAnswers.hpp"
 #include "RgfxRegionMapping.hpp"
+#include "RgfxIOSurfaceKPI.hpp"
 #include "RgfxSubmitGate.hpp"
 #include "RgfxUserClientABI.hpp"
 
@@ -894,6 +895,19 @@ ReimsGraphics *ReimsGraphics::copyDisplay(UInt32 display)
 		return nullptr;
 	retain();
 	return this;
+}
+
+// MARK: - Presenting a surface on the host display
+
+bool ReimsGraphics::presentSurface(OSObject *surface)
+{
+	if (!ready || !started || !surface)
+		return false;
+	const uint32_t surfaceId = rgfxIOSurfaceID(surface);
+	if (!surfaceId)
+		return false;
+	RgfxPresentSurface present = {{RGFX_CMD_PRESENT_SURFACE, sizeof(present), 0}, displayId, surfaceId, 0, 0};
+	return post(RGFX_CMD_PRESENT_SURFACE, &present, sizeof(present)) == kIOReturnSuccess;
 }
 
 void ReimsGraphics::nameAccelerator(const char *path)

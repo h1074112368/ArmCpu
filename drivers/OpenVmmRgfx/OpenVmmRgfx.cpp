@@ -119,3 +119,12 @@ bool native_openvmm_rgfx_start(IOPCIDevice *reims)
 	IOLog("OpenVmmRgfx: accelerator attached and started (stage %u)\n", openvmm_rgfx_stage);
 	return true;
 }
+
+// Presents an IOSurface's host device texture on the reims display (RGFX_CMD_PRESENT_SURFACE); NativeLegacyDisplay calls this for
+// wide-gamut swaps whose guest pages do not hold the GPU's pixels.
+extern "C" bool native_openvmm_rgfx_present_surface(OSObject *surface);
+
+bool native_openvmm_rgfx_present_surface(OSObject *surface)
+{
+	return gReimsDevice != nullptr && gReimsDevice->presentSurface(surface);
+}

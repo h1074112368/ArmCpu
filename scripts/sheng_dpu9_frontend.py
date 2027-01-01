@@ -5,14 +5,14 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-# GopFramebuffer fork h1074112368/GopFramebuffer 80564f77 (9c23b508 + the '&w4a' BGRA10_XR swap surface conversion); NativeDpuBackend.h is still the 9c23b508 file. Re-review both sides when changing the pin.
+# GopFramebuffer fork h1074112368/GopFramebuffer 02afe1d3 (9c23b508 + the '&w4a' BGRA10_XR swap surface conversion and its PRESENT_SURFACE); NativeDpuBackend.h is still the 9c23b508 file. Re-review both sides when changing the pin.
 INPUTS = {
     'NativeDpuBackend.h': 'c21c6e8642d2a8e20922363d818cc26f1e69acc84a5462383347d44b1d0abee8',
-    'NativeLegacyDisplay.cpp': '05c91d7685c7a2e51d3ed71b64df9835c46f459d8a8651b469c2cc1600fb89c5',
+    'NativeLegacyDisplay.cpp': '01f9a873f24adb5493002c36c942da311a58a337243487dd226fabcbba314e41',
 }
 OUTPUTS = {
     'NativeDpuBackend.h': 'b3aca771a29d7b314e35252cd18886cea7599eb58f38a3ed22f2ffc8520da221',
-    'NativeLegacyDisplay.cpp': '82a855cc4f1f49e60c7ca967553e93d2a36b8d099ca31afdcb5335e525b60670',
+    'NativeLegacyDisplay.cpp': '6084aa0f24b3734ef8e49e3e18f84999108dd76a54f304b066d42c0a9d837515',
 }
 INCLUDES = ('ShengDpu9Motion.h', 'ShengDpu9Layers.inc', 'ShengDpu9Video.inc', 'ShengDpu9Planes.inc')
 

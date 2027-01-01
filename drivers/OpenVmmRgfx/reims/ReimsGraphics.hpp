@@ -68,6 +68,8 @@ public:
 	bool answers() const { return __atomic_load_n(&ready, __ATOMIC_ACQUIRE); }
 	ReimsGraphics *copyDisplay(UInt32 display);
 	void nameAccelerator(const char *path);
+	// PRESENT_SURFACE: the host shows the device texture it made over `surface` in place of the scanout until the next present.
+	bool presentSurface(OSObject *surface);
 #if defined(__arm64e__)
 	static void windowServerOpened(int pid);
 #endif
