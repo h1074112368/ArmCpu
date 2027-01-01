@@ -13,6 +13,12 @@
 // root bus windows 0xDC000000..0xE0000000 and 0x80000000..0xC0000000, GICv2m frame 0xEFFE8000 with
 // SPI 864..991; an MSI is a 32-bit write of the SPI number to 0xEFFE8040. The device tree nodes are
 // /arm-io/gic-mbi and /arm-io/pcie (make_openvmm_adt.py --gic-msi --pcie).
+#include <Availability.h>
+// The family's public headers annotate declarations for platforms (bridgeos) that the kernel's bundled Availability.h has no table for; the
+// declarations are the same without the annotations, and the SDK's <os/availability.h> only adds Swift ones on top of the same macros.
+#define __OS_AVAILABILITY__
+#undef API_DEPRECATED_WITH_REPLACEMENT
+#define API_DEPRECATED_WITH_REPLACEMENT(...)
 #include <IOKit/pci/IOPCIPrivate.h>
 #include <IOKit/IODeviceMemory.h>
 #include <IOKit/IOPlatformExpert.h>
@@ -319,17 +325,17 @@ void OpenVmmPcieMSI::free()
 // The vectors are the parent controller's SPIs: base + the local number.
 void OpenVmmPcieMSI::initVector(IOInterruptVectorNumber number, IOInterruptVector *vector)
 {
-    fParent->initVector(fBase + number, vector);
+    fParent->initVector(static_cast<IOInterruptVectorNumber>(fBase) + number, vector);
 }
 
 void OpenVmmPcieMSI::enableVector(IOInterruptVectorNumber number, IOInterruptVector *vector)
 {
-    fParent->enableVector(fBase + number, vector);
+    fParent->enableVector(static_cast<IOInterruptVectorNumber>(fBase) + number, vector);
 }
 
 void OpenVmmPcieMSI::disableVectorHard(IOInterruptVectorNumber number, IOInterruptVector *vector)
 {
-    fParent->disableVectorHard(fBase + number, vector);
+    fParent->disableVectorHard(static_cast<IOInterruptVectorNumber>(fBase) + number, vector);
 }
 
 IOReturn OpenVmmPcieMSI::handleInterrupt(void *, IOService *, int)
