@@ -1,0 +1,5246 @@
+{
+ "abi": "macos",
+ "build": "26C5035r",
+ "kernelcache_sha256": "d1003b5143ffd88439b4d45b6017f587171cfe6855660bed05370a2ea5db9fe9",
+ "collection_slide": "0x1f000000000",
+ "entry": "com.apple.iokit.IOPCIFamily",
+ "pure": "0xfffffe000c494f84",
+ "classes": {
+  "IOPCIHostBridge": {
+   "vtable": "0xfffffe00088cd6c8",
+   "instance_size": "0xb8",
+   "slots": [
+    [
+     "0xfffffe000ada64a8",
+     "0x3771",
+     [
+      "__ZN15IOPCIHostBridgeD1Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ada64b0",
+     "0x56b7",
+     [
+      "__ZN15IOPCIHostBridgeD0Ev"
+     ]
+    ],
+    [
+     "0xfffffe000c291be8",
+     "0xbaa2",
+     []
+    ],
+    [
+     "0xfffffe000c291bdc",
+     "0x3607",
+     []
+    ],
+    [
+     "0xfffffe000c291bac",
+     "0x2e4a",
+     []
+    ],
+    [
+     "0xfffffe000c291b7c",
+     "0x3a87",
+     []
+    ],
+    [
+     "0xfffffe000c2919e4",
+     "0x89a9",
+     []
+    ],
+    [
+     "0xfffffe000ad653b4",
+     "0xfffc",
+     [
+      "__ZNK15IOPCIHostBridge12getMetaClassEv"
+     ]
+    ],
+    [
+     "0xfffffe000c28e570",
+     "0xfc74",
+     []
+    ],
+    [
+     "0xfffffe000c291954",
+     "0x5635",
+     []
+    ],
+    [
+     "0xfffffe000c291924",
+     "0xbe60",
+     []
+    ],
+    [
+     "0xfffffe000c2917c4",
+     "0x32e5",
+     []
+    ],
+    [
+     "0xfffffe000c2edb3c",
+     "0x9209",
+     []
+    ],
+    [
+     "0xfffffe000c49443c",
+     "0xb518",
+     []
+    ],
+    [
+     "0xfffffe000c494408",
+     "0x565f",
+     []
+    ],
+    [
+     "0xfffffe000c4943d4",
+     "0xab6d",
+     []
+    ],
+    [
+     "0xfffffe000c3d3c4c",
+     "0x8ee2",
+     []
+    ],
+    [
+     "0xfffffe000c49436c",
+     "0x46e9",
+     []
+    ],
+    [
+     "0xfffffe000c494338",
+     "0xe986",
+     []
+    ],
+    [
+     "0xfffffe000c494304",
+     "0x7ec6",
+     []
+    ],
+    [
+     "0xfffffe000c4942d0",
+     "0xb1d4",
+     []
+    ],
+    [
+     "0xfffffe000c2917b8",
+     "0x4a6a",
+     []
+    ],
+    [
+     "0xfffffe000ad65aa0",
+     "0xedc5",
+     [
+      "__ZN15IOPCIHostBridge4freeEv"
+     ]
+    ],
+    [
+     "0xfffffe000c4948b8",
+     "0x112",
+     []
+    ],
+    [
+     "0xfffffe000c49489c",
+     "0xb5b6",
+     []
+    ],
+    [
+     "0xfffffe000c494880",
+     "0x2429",
+     []
+    ],
+    [
+     "0xfffffe000c494864",
+     "0x69d8",
+     []
+    ],
+    [
+     "0xfffffe000c494848",
+     "0x682c",
+     []
+    ],
+    [
+     "0xfffffe000c49482c",
+     "0x7886",
+     []
+    ],
+    [
+     "0xfffffe000c494810",
+     "0x1f38",
+     []
+    ],
+    [
+     "0xfffffe000c4947f4",
+     "0x3b4b",
+     []
+    ],
+    [
+     "0xfffffe000c4947d8",
+     "0xb785",
+     []
+    ],
+    [
+     "0xfffffe000c4947bc",
+     "0xe3f2",
+     []
+    ],
+    [
+     "0xfffffe000c4947a0",
+     "0x5a9b",
+     []
+    ],
+    [
+     "0xfffffe000c494784",
+     "0xfb88",
+     []
+    ],
+    [
+     "0xfffffe000c494768",
+     "0x9439",
+     []
+    ],
+    [
+     "0xfffffe000c49474c",
+     "0x69d2",
+     []
+    ],
+    [
+     "0xfffffe000c494730",
+     "0x3c13",
+     []
+    ],
+    [
+     "0xfffffe000c494714",
+     "0x7d04",
+     []
+    ],
+    [
+     "0xfffffe000c3160b4",
+     "0x5c68",
+     []
+    ],
+    [
+     "0xfffffe000c315ecc",
+     "0x6a10",
+     []
+    ],
+    [
+     "0xfffffe000c315ce4",
+     "0x7a2a",
+     []
+    ],
+    [
+     "0xfffffe000c315c20",
+     "0xaf75",
+     []
+    ],
+    [
+     "0xfffffe000c315b5c",
+     "0x137e",
+     []
+    ],
+    [
+     "0xfffffe000c315a8c",
+     "0x655",
+     []
+    ],
+    [
+     "0xfffffe000c4960b4",
+     "0xb634",
+     []
+    ],
+    [
+     "0xfffffe000c496098",
+     "0xd8c1",
+     []
+    ],
+    [
+     "0xfffffe000c49607c",
+     "0xf903",
+     []
+    ],
+    [
+     "0xfffffe000c496060",
+     "0x7094",
+     []
+    ],
+    [
+     "0xfffffe000c496044",
+     "0x29d3",
+     []
+    ],
+    [
+     "0xfffffe000c496028",
+     "0x8344",
+     []
+    ],
+    [
+     "0xfffffe000c49600c",
+     "0x4e01",
+     []
+    ],
+    [
+     "0xfffffe000c495ff0",
+     "0x103",
+     []
+    ],
+    [
+     "0xfffffe000c495fd4",
+     "0x2aaf",
+     []
+    ],
+    [
+     "0xfffffe000c495fb8",
+     "0xaa49",
+     []
+    ],
+    [
+     "0xfffffe000c495f9c",
+     "0x93ad",
+     []
+    ],
+    [
+     "0xfffffe000c495f80",
+     "0x1fd6",
+     []
+    ],
+    [
+     "0xfffffe000c495f64",
+     "0xeab2",
+     []
+    ],
+    [
+     "0xfffffe000c495f48",
+     "0x1e42",
+     []
+    ],
+    [
+     "0xfffffe000c495f2c",
+     "0xd6df",
+     []
+    ],
+    [
+     "0xfffffe000c495f10",
+     "0x8d1b",
+     []
+    ],
+    [
+     "0xfffffe000c495ef4",
+     "0xfaa7",
+     []
+    ],
+    [
+     "0xfffffe000c495ed8",
+     "0x9bb1",
+     []
+    ],
+    [
+     "0xfffffe000c495ebc",
+     "0x6307",
+     []
+    ],
+    [
+     "0xfffffe000c495ea0",
+     "0xf467",
+     []
+    ],
+    [
+     "0xfffffe000c495e84",
+     "0x4f9e",
+     []
+    ],
+    [
+     "0xfffffe000c495e68",
+     "0xca63",
+     []
+    ],
+    [
+     "0xfffffe000c495e4c",
+     "0xb616",
+     []
+    ],
+    [
+     "0xfffffe000c495e30",
+     "0xfc65",
+     []
+    ],
+    [
+     "0xfffffe000c495e14",
+     "0xcd21",
+     []
+    ],
+    [
+     "0xfffffe000c495df8",
+     "0xaeb2",
+     []
+    ],
+    [
+     "0xfffffe000c495ddc",
+     "0xb713",
+     []
+    ],
+    [
+     "0xfffffe000c495dc0",
+     "0xa726",
+     []
+    ],
+    [
+     "0xfffffe000c495da4",
+     "0x1e4b",
+     []
+    ],
+    [
+     "0xfffffe000c495d88",
+     "0x8cad",
+     []
+    ],
+    [
+     "0xfffffe000c495d6c",
+     "0x6e18",
+     []
+    ],
+    [
+     "0xfffffe000c495d50",
+     "0x7974",
+     []
+    ],
+    [
+     "0xfffffe000ad68b7c",
+     "0x43aa",
+     [
+      "__ZN11IOPCIBridge4initEP12OSDictionary"
+     ]
+    ],
+    [
+     "0xfffffe000c315654",
+     "0x12e9",
+     []
+    ],
+    [
+     "0xfffffe000c3154d4",
+     "0x4578",
+     []
+    ],
+    [
+     "0xfffffe000c315444",
+     "0x4275",
+     []
+    ],
+    [
+     "0xfffffe000c3153b4",
+     "0xff53",
+     []
+    ],
+    [
+     "0xfffffe000c3152f4",
+     "0x1814",
+     []
+    ],
+    [
+     "0xfffffe000c31522c",
+     "0x122e",
+     []
+    ],
+    [
+     "0xfffffe000c315100",
+     "0x13f6",
+     []
+    ],
+    [
+     "0xfffffe000c314fd4",
+     "0x1d35",
+     []
+    ],
+    [
+     "0xfffffe000c314f24",
+     "0xacb1",
+     []
+    ],
+    [
+     "0xfffffe000c314ea0",
+     "0x7eb0",
+     []
+    ],
+    [
+     "0xfffffe000c314e1c",
+     "0x1262",
+     []
+    ],
+    [
+     "0xfffffe000c314d68",
+     "0x82eb",
+     []
+    ],
+    [
+     "0xfffffe000c314ce8",
+     "0x164e",
+     []
+    ],
+    [
+     "0xfffffe000c314c68",
+     "0x37a5",
+     []
+    ],
+    [
+     "0xfffffe000c314a80",
+     "0xb659",
+     []
+    ],
+    [
+     "0xfffffe000c314898",
+     "0x6c51",
+     []
+    ],
+    [
+     "0xfffffe000c3146b0",
+     "0xa20f",
+     []
+    ],
+    [
+     "0xfffffe000c3145d4",
+     "0xb3b6",
+     []
+    ],
+    [
+     "0xfffffe000c3144f8",
+     "0x6bcb",
+     []
+    ],
+    [
+     "0xfffffe000c31441c",
+     "0x5a20",
+     []
+    ],
+    [
+     "0xfffffe000c3142d8",
+     "0x5062",
+     []
+    ],
+    [
+     "0xfffffe000c32cae8",
+     "0xd7",
+     []
+    ],
+    [
+     "0xfffffe000ad7bbf4",
+     "0x7c85",
+     [
+      "__ZN11IOPCIBridge13setPropertiesEP8OSObject"
+     ]
+    ],
+    [
+     "0xfffffe000c313f88",
+     "0x8a26",
+     []
+    ],
+    [
+     "0xfffffe000c313dc8",
+     "0x3539",
+     []
+    ],
+    [
+     "0xfffffe000c313d60",
+     "0x688b",
+     []
+    ],
+    [
+     "0xfffffe000c313b28",
+     "0x1e60",
+     []
+    ],
+    [
+     "0xfffffe000c313968",
+     "0x1955",
+     []
+    ],
+    [
+     "0xfffffe000c313900",
+     "0x689",
+     []
+    ],
+    [
+     "0xfffffe000c313720",
+     "0xc256",
+     []
+    ],
+    [
+     "0xfffffe000c313540",
+     "0xa383",
+     []
+    ],
+    [
+     "0xfffffe000c313320",
+     "0xf021",
+     []
+    ],
+    [
+     "0xfffffe000c313160",
+     "0x1f0a",
+     []
+    ],
+    [
+     "0xfffffe000c312d58",
+     "0xb4bb",
+     []
+    ],
+    [
+     "0xfffffe000c312b9c",
+     "0x8ffc",
+     []
+    ],
+    [
+     "0xfffffe000c312a04",
+     "0xb5b9",
+     []
+    ],
+    [
+     "0xfffffe000c312848",
+     "0x8764",
+     []
+    ],
+    [
+     "0xfffffe000c312728",
+     "0x5d96",
+     []
+    ],
+    [
+     "0xfffffe000c311b64",
+     "0x80d9",
+     []
+    ],
+    [
+     "0xfffffe000c311a38",
+     "0xc9c",
+     []
+    ],
+    [
+     "0xfffffe000c311910",
+     "0x5d0a",
+     []
+    ],
+    [
+     "0xfffffe000c311704",
+     "0xcbcc",
+     []
+    ],
+    [
+     "0xfffffe000c311624",
+     "0x617d",
+     []
+    ],
+    [
+     "0xfffffe000c311518",
+     "0x848a",
+     []
+    ],
+    [
+     "0xfffffe000c311470",
+     "0x2312",
+     []
+    ],
+    [
+     "0xfffffe000c3113dc",
+     "0x3540",
+     []
+    ],
+    [
+     "0xfffffe000c311308",
+     "0xc257",
+     []
+    ],
+    [
+     "0xfffffe000c311260",
+     "0x3025",
+     []
+    ],
+    [
+     "0xfffffe000c3111b8",
+     "0x9fc2",
+     []
+    ],
+    [
+     "0xfffffe000c310828",
+     "0x5038",
+     []
+    ],
+    [
+     "0xfffffe000c3106e8",
+     "0xc666",
+     []
+    ],
+    [
+     "0xfffffe000c30ff24",
+     "0x6cc3",
+     []
+    ],
+    [
+     "0xfffffe000c32ca80",
+     "0x550c",
+     []
+    ],
+    [
+     "0xfffffe000c32c9dc",
+     "0xa19a",
+     []
+    ],
+    [
+     "0xfffffe000c32c94c",
+     "0xa51b",
+     []
+    ],
+    [
+     "0xfffffe000c32c7f0",
+     "0x4577",
+     []
+    ],
+    [
+     "0xfffffe000c357184",
+     "0x573c",
+     []
+    ],
+    [
+     "0xfffffe000c35891c",
+     "0x1a4e",
+     []
+    ],
+    [
+     "0xfffffe000c32c658",
+     "0x6c3d",
+     []
+    ],
+    [
+     "0xfffffe000c32c384",
+     "0xb049",
+     []
+    ],
+    [
+     "0xfffffe000c32c0ac",
+     "0xc4b2",
+     []
+    ],
+    [
+     "0xfffffe000c4965f4",
+     "0xa40c",
+     []
+    ],
+    [
+     "0xfffffe000c4965d8",
+     "0x2275",
+     []
+    ],
+    [
+     "0xfffffe000c4965bc",
+     "0xb5ae",
+     []
+    ],
+    [
+     "0xfffffe000c4965a0",
+     "0xa7de",
+     []
+    ],
+    [
+     "0xfffffe000c496584",
+     "0xae96",
+     []
+    ],
+    [
+     "0xfffffe000c496568",
+     "0xc369",
+     []
+    ],
+    [
+     "0xfffffe000c49654c",
+     "0x4963",
+     []
+    ],
+    [
+     "0xfffffe000c496530",
+     "0xa6c",
+     []
+    ],
+    [
+     "0xfffffe000c496514",
+     "0xe6f4",
+     []
+    ],
+    [
+     "0xfffffe000c4964f8",
+     "0x728e",
+     []
+    ],
+    [
+     "0xfffffe000c4964dc",
+     "0x694f",
+     []
+    ],
+    [
+     "0xfffffe000c4964c0",
+     "0x70de",
+     []
+    ],
+    [
+     "0xfffffe000c4964a4",
+     "0x14c3",
+     []
+    ],
+    [
+     "0xfffffe000c496488",
+     "0x5672",
+     []
+    ],
+    [
+     "0xfffffe000c49646c",
+     "0xb7e1",
+     []
+    ],
+    [
+     "0xfffffe000c496450",
+     "0x227d",
+     []
+    ],
+    [
+     "0xfffffe000c496434",
+     "0xabfe",
+     []
+    ],
+    [
+     "0xfffffe000c496418",
+     "0x6cea",
+     []
+    ],
+    [
+     "0xfffffe000c4963fc",
+     "0xd052",
+     []
+    ],
+    [
+     "0xfffffe000c4963e0",
+     "0x7594",
+     []
+    ],
+    [
+     "0xfffffe000c4963c4",
+     "0xc960",
+     []
+    ],
+    [
+     "0xfffffe000c4963a8",
+     "0xbb00",
+     []
+    ],
+    [
+     "0xfffffe000c49638c",
+     "0x84cf",
+     []
+    ],
+    [
+     "0xfffffe000c496370",
+     "0xf137",
+     []
+    ],
+    [
+     "0xfffffe000c496354",
+     "0x7c4e",
+     []
+    ],
+    [
+     "0xfffffe000c496338",
+     "0xb8b1",
+     []
+    ],
+    [
+     "0xfffffe000c49631c",
+     "0xdfba",
+     []
+    ],
+    [
+     "0xfffffe000c496300",
+     "0x56a1",
+     []
+    ],
+    [
+     "0xfffffe000c4962e4",
+     "0xa315",
+     []
+    ],
+    [
+     "0xfffffe000c4962c8",
+     "0x851d",
+     []
+    ],
+    [
+     "0xfffffe000c4962ac",
+     "0xa2f8",
+     []
+    ],
+    [
+     "0xfffffe000c496290",
+     "0xce49",
+     []
+    ],
+    [
+     "0xfffffe000c496274",
+     "0x11d5",
+     []
+    ],
+    [
+     "0xfffffe000c496258",
+     "0xe617",
+     []
+    ],
+    [
+     "0xfffffe000c49623c",
+     "0x9643",
+     []
+    ],
+    [
+     "0xfffffe000c496220",
+     "0x63ae",
+     []
+    ],
+    [
+     "0xfffffe000c496204",
+     "0x1096",
+     []
+    ],
+    [
+     "0xfffffe000c4961e8",
+     "0x8cf3",
+     []
+    ],
+    [
+     "0xfffffe000c4961cc",
+     "0x13a6",
+     []
+    ],
+    [
+     "0xfffffe000c4961b0",
+     "0x5fa0",
+     []
+    ],
+    [
+     "0xfffffe000c496194",
+     "0x42b6",
+     []
+    ],
+    [
+     "0xfffffe000c496178",
+     "0x15d7",
+     []
+    ],
+    [
+     "0xfffffe000c49615c",
+     "0x721d",
+     []
+    ],
+    [
+     "0xfffffe000c496140",
+     "0x51f7",
+     []
+    ],
+    [
+     "0xfffffe000c496124",
+     "0xbd5",
+     []
+    ],
+    [
+     "0xfffffe000c496108",
+     "0x18ec",
+     []
+    ],
+    [
+     "0xfffffe000c4960ec",
+     "0x8603",
+     []
+    ],
+    [
+     "0xfffffe000c4960d0",
+     "0xcf30",
+     []
+    ],
+    [
+     "0xfffffe000c32c0a0",
+     "0xc90d",
+     []
+    ],
+    [
+     "0xfffffe000c325634",
+     "0x7d59",
+     []
+    ],
+    [
+     "0xfffffe000ad65448",
+     "0x4897",
+     [
+      "__ZN15IOPCIHostBridge5probeEP9IOServicePi"
+     ]
+    ],
+    [
+     "0xfffffe000ad65558",
+     "0x3c68",
+     [
+      "__ZN15IOPCIHostBridge5startEP9IOService"
+     ]
+    ],
+    [
+     "0xfffffe000ad68af4",
+     "0xb085",
+     [
+      "__ZN11IOPCIBridge4stopEP9IOService"
+     ]
+    ],
+    [
+     "0xfffffe000c32538c",
+     "0x4529",
+     []
+    ],
+    [
+     "0xfffffe000c325160",
+     "0x639f",
+     []
+    ],
+    [
+     "0xfffffe000c3250b8",
+     "0xccfb",
+     []
+    ],
+    [
+     "0xfffffe000c32502c",
+     "0x55eb",
+     []
+    ],
+    [
+     "0xfffffe000c325010",
+     "0xe933",
+     []
+    ],
+    [
+     "0xfffffe000c324fec",
+     "0xaec3",
+     []
+    ],
+    [
+     "0xfffffe000c323f14",
+     "0x5ec5",
+     []
+    ],
+    [
+     "0xfffffe000c3239ac",
+     "0x5219",
+     []
+    ],
+    [
+     "0xfffffe000c323474",
+     "0xc6b2",
+     []
+    ],
+    [
+     "0xfffffe000c323228",
+     "0x8a43",
+     []
+    ],
+    [
+     "0xfffffe000c323180",
+     "0x4a20",
+     []
+    ],
+    [
+     "0xfffffe000c323170",
+     "0xd9f2",
+     []
+    ],
+    [
+     "0xfffffe000c3230ec",
+     "0x981a",
+     []
+    ],
+    [
+     "0xfffffe000c3230b8",
+     "0xa27f",
+     []
+    ],
+    [
+     "0xfffffe000c3230ac",
+     "0xc4f9",
+     []
+    ],
+    [
+     "0xfffffe000c323024",
+     "0x6b87",
+     []
+    ],
+    [
+     "0xfffffe000c322d8c",
+     "0x60a1",
+     []
+    ],
+    [
+     "0xfffffe000c322ca0",
+     "0x7e78",
+     []
+    ],
+    [
+     "0xfffffe000c322bb4",
+     "0x36aa",
+     []
+    ],
+    [
+     "0xfffffe000c322a24",
+     "0x86ef",
+     []
+    ],
+    [
+     "0xfffffe000c322538",
+     "0x9be9",
+     []
+    ],
+    [
+     "0xfffffe000c31c2e4",
+     "0x7318",
+     []
+    ],
+    [
+     "0xfffffe000c31c260",
+     "0x93b7",
+     []
+    ],
+    [
+     "0xfffffe000ad68c6c",
+     "0x638e",
+     [
+      "__ZNK11IOPCIBridge11getWorkLoopEv"
+     ]
+    ],
+    [
+     "0xfffffe000c31c1b0",
+     "0x61a6",
+     []
+    ],
+    [
+     "0xfffffe000c31c058",
+     "0x9175",
+     []
+    ],
+    [
+     "0xfffffe000c31c01c",
+     "0x136b",
+     []
+    ],
+    [
+     "0xfffffe000c31bfe0",
+     "0xdb58",
+     []
+    ],
+    [
+     "0xfffffe000c31bb1c",
+     "0x4a31",
+     []
+    ],
+    [
+     "0xfffffe000ad6d9b4",
+     "0x988",
+     [
+      "__ZN11IOPCIBridge20callPlatformFunctionEPK8OSSymbolbPvS3_S3_S3_"
+     ]
+    ],
+    [
+     "0xfffffe000c31b410",
+     "0x5393",
+     []
+    ],
+    [
+     "0xfffffe000c31b404",
+     "0xabe0",
+     []
+    ],
+    [
+     "0xfffffe000c31b33c",
+     "0xad9",
+     []
+    ],
+    [
+     "0xfffffe000c31b260",
+     "0x6c99",
+     []
+    ],
+    [
+     "0xfffffe000c31b1d8",
+     "0xd52d",
+     []
+    ],
+    [
+     "0xfffffe000c31b14c",
+     "0xe213",
+     []
+    ],
+    [
+     "0xfffffe000c31b10c",
+     "0x308f",
+     []
+    ],
+    [
+     "0xfffffe000c31afe8",
+     "0xd78d",
+     []
+    ],
+    [
+     "0xfffffe000c31aef8",
+     "0x3a1d",
+     []
+    ],
+    [
+     "0xfffffe000c31adf0",
+     "0xa390",
+     []
+    ],
+    [
+     "0xfffffe000c31ad30",
+     "0x240b",
+     []
+    ],
+    [
+     "0xfffffe000c31ac70",
+     "0x1b89",
+     []
+    ],
+    [
+     "0xfffffe000c31a88c",
+     "0x8d3c",
+     []
+    ],
+    [
+     "0xfffffe000c31a87c",
+     "0x2652",
+     []
+    ],
+    [
+     "0xfffffe000c31a86c",
+     "0x7f14",
+     []
+    ],
+    [
+     "0xfffffe000c31a4b0",
+     "0x759",
+     []
+    ],
+    [
+     "0xfffffe000c31a3d4",
+     "0x63c4",
+     []
+    ],
+    [
+     "0xfffffe000c319ac0",
+     "0x800f",
+     []
+    ],
+    [
+     "0xfffffe000c319a84",
+     "0x9cc2",
+     []
+    ],
+    [
+     "0xfffffe000c319a48",
+     "0x2ac",
+     []
+    ],
+    [
+     "0xfffffe000c319624",
+     "0x785f",
+     []
+    ],
+    [
+     "0xfffffe000c319614",
+     "0xcc6b",
+     []
+    ],
+    [
+     "0xfffffe000ad7cc74",
+     "0x82cd",
+     [
+      "__ZN11IOPCIBridge13newUserClientEP4taskPvjP12OSDictionaryPP12IOUserClient"
+     ]
+    ],
+    [
+     "0xfffffe000c319278",
+     "0x808e",
+     []
+    ],
+    [
+     "0xfffffe000c3191f8",
+     "0x37ce",
+     []
+    ],
+    [
+     "0xfffffe000c319004",
+     "0xa4c7",
+     []
+    ],
+    [
+     "0xfffffe000c33f864",
+     "0xe8de",
+     []
+    ],
+    [
+     "0xfffffe000c353e94",
+     "0xa343",
+     []
+    ],
+    [
+     "0xfffffe000c353e50",
+     "0x4bc0",
+     []
+    ],
+    [
+     "0xfffffe000c355204",
+     "0xf8a6",
+     []
+    ],
+    [
+     "0xfffffe000c355f84",
+     "0xac7f",
+     []
+    ],
+    [
+     "0xfffffe000c356f34",
+     "0x7974",
+     []
+    ],
+    [
+     "0xfffffe000c3571e8",
+     "0xea1b",
+     []
+    ],
+    [
+     "0xfffffe000c3571f4",
+     "0x4b35",
+     []
+    ],
+    [
+     "0xfffffe000c3542d4",
+     "0x9eb4",
+     []
+    ],
+    [
+     "0xfffffe000c354fb4",
+     "0x595a",
+     []
+    ],
+    [
+     "0xfffffe000c356fa0",
+     "0x5b2b",
+     []
+    ],
+    [
+     "0xfffffe000ad69cf0",
+     "0x699e",
+     [
+      "__ZN11IOPCIBridge13setPowerStateEmP9IOService"
+     ]
+    ],
+    [
+     "0xfffffe000ad68474",
+     "0x2b52",
+     [
+      "__ZN11IOPCIBridge27maxCapabilityForDomainStateEm"
+     ]
+    ],
+    [
+     "0xfffffe000ad6849c",
+     "0xf40e",
+     [
+      "__ZN11IOPCIBridge31initialPowerStateForDomainStateEm"
+     ]
+    ],
+    [
+     "0xfffffe000ad684cc",
+     "0xddb",
+     [
+      "__ZN11IOPCIBridge24powerStateForDomainStateEm"
+     ]
+    ],
+    [
+     "0xfffffe000c3588fc",
+     "0xf88",
+     []
+    ],
+    [
+     "0xfffffe000c358908",
+     "0x8700",
+     []
+    ],
+    [
+     "0xfffffe000c357300",
+     "0x36c3",
+     []
+    ],
+    [
+     "0xfffffe000c357310",
+     "0x58e",
+     []
+    ],
+    [
+     "0xfffffe000c357320",
+     "0xf16e",
+     []
+    ],
+    [
+     "0xfffffe000c357a20",
+     "0x3a71",
+     []
+    ],
+    [
+     "0xfffffe000c357a30",
+     "0xda1e",
+     []
+    ],
+    [
+     "0xfffffe000c357ac4",
+     "0x10b6",
+     []
+    ],
+    [
+     "0xfffffe000c358914",
+     "0x8654",
+     []
+    ],
+    [
+     "0xfffffe000ad72c5c",
+     "0xbe31",
+     [
+      "__ZN11IOPCIBridge7isDTNubEP11IOPCIDevice"
+     ]
+    ],
+    [
+     "0xfffffe000ad7223c",
+     "0xe0d4",
+     [
+      "__ZN11IOPCIBridge8probeBusEP9IOServiceh"
+     ]
+    ],
+    [
+     "0xfffffe000ad6f6e8",
+     "0xc7c",
+     [
+      "__ZN11IOPCIBridge11firstBusNumEv"
+     ]
+    ],
+    [
+     "0xfffffe000ad6f6f4",
+     "0x7b55",
+     [
+      "__ZN11IOPCIBridge10lastBusNumEv"
+     ]
+    ],
+    [
+     "0xfffffe000ad6da24",
+     "0x34c0",
+     [
+      "__ZN11IOPCIBridge19spaceFromPropertiesEP12OSDictionaryP17IOPCIAddressSpace"
+     ]
+    ],
+    [
+     "0xfffffe000ad6e324",
+     "0x3bb4",
+     [
+      "__ZN11IOPCIBridge19constructPropertiesE17IOPCIAddressSpace"
+     ]
+    ],
+    [
+     "0xfffffe000ad6e330",
+     "0x67df",
+     [
+      "__ZN11IOPCIBridge9createNubEP12OSDictionary"
+     ]
+    ],
+    [
+     "0xfffffe000ad6e360",
+     "0x58c8",
+     [
+      "__ZN11IOPCIBridge13initializeNubEP11IOPCIDeviceP12OSDictionary"
+     ]
+    ],
+    [
+     "0xfffffe000ad6e914",
+     "0xc23b",
+     [
+      "__ZN11IOPCIBridge10publishNubEP11IOPCIDevicej"
+     ]
+    ],
+    [
+     "0xfffffe000ad7230c",
+     "0x88bd",
+     [
+      "__ZN11IOPCIBridge20addBridgeMemoryRangeEyyb"
+     ]
+    ],
+    [
+     "0xfffffe000ad722ec",
+     "0x1e98",
+     [
+      "__ZN11IOPCIBridge16addBridgeIORangeEyy"
+     ]
+    ],
+    [
+     "0xfffffe000ad72384",
+     "0x6d41",
+     [
+      "__ZN11IOPCIBridge14constructRangeEP17IOPCIAddressSpaceyyP7OSArray"
+     ]
+    ],
+    [
+     "0xfffffe000ad73898",
+     "0x13df",
+     [
+      "__ZN11IOPCIBridge25matchNubWithPropertyTableEP9IOServiceP12OSDictionaryPi"
+     ]
+    ],
+    [
+     "0xfffffe000ad73ab8",
+     "0x5124",
+     [
+      "__ZNK11IOPCIBridge14compareNubNameEPK9IOServiceP8OSStringPS4_"
+     ]
+    ],
+    [
+     "0xfffffe000ad735f8",
+     "0xf06b",
+     [
+      "__ZN11IOPCIBridge11pciMatchNubEP11IOPCIDeviceP12OSDictionaryPi"
+     ]
+    ],
+    [
+     "0xfffffe000ad73400",
+     "0x5ed1",
+     [
+      "__ZN11IOPCIBridge9matchKeysEP11IOPCIDevicePKcjh"
+     ]
+    ],
+    [
+     "0xfffffe000ad72c68",
+     "0x330c",
+     [
+      "__ZN11IOPCIBridge15getNubResourcesEP9IOService"
+     ]
+    ],
+    [
+     "0xfffffe000ad72c4c",
+     "0xd476",
+     [
+      "__ZN11IOPCIBridge16getNubAddressingEP11IOPCIDevice"
+     ]
+    ],
+    [
+     "0xfffffe000ad729bc",
+     "0x6d5b",
+     [
+      "__ZN11IOPCIBridge18getDTNubAddressingEP11IOPCIDevice"
+     ]
+    ],
+    [
+     "0xfffffe000ad65b30",
+     "0xe443",
+     [
+      "__ZN15IOPCIHostBridge9configureEP9IOService"
+     ]
+    ],
+    [
+     "0xfffffe000c494f84",
+     "0x1b35",
+     []
+    ],
+    [
+     "0xfffffe000c494f84",
+     "0xb211",
+     []
+    ],
+    [
+     "0xfffffe000c494f84",
+     "0x75a8",
+     []
+    ],
+    [
+     "0xfffffe000c494f84",
+     "0x4539",
+     []
+    ],
+    [
+     "0xfffffe000c494f84",
+     "0xa321",
+     []
+    ],
+    [
+     "0xfffffe000c494f84",
+     "0x58fd",
+     []
+    ],
+    [
+     "0xfffffe000c494f84",
+     "0x787f",
+     []
+    ],
+    [
+     "0xfffffe000c494f84",
+     "0x824e",
+     []
+    ],
+    [
+     "0xfffffe000ad73acc",
+     "0x5b04",
+     [
+      "__ZN11IOPCIBridge17findPCICapabilityE17IOPCIAddressSpacehPh"
+     ]
+    ],
+    [
+     "0xfffffe000ad69d10",
+     "0xb245",
+     [
+      "__ZN11IOPCIBridge19setDevicePowerStateEP11IOPCIDevicem"
+     ]
+    ],
+    [
+     "0xfffffe000ad6a554",
+     "0x1737",
+     [
+      "__ZN11IOPCIBridge15saveDeviceStateEP11IOPCIDevicej"
+     ]
+    ],
+    [
+     "0xfffffe000ad6d838",
+     "0xdeb5",
+     [
+      "__ZN11IOPCIBridge18restoreDeviceStateEP11IOPCIDevicej"
+     ]
+    ],
+    [
+     "0xfffffe000ad73ecc",
+     "0x53c5",
+     [
+      "__ZN11IOPCIBridge14createAGPSpaceEP11IOAGPDevicejPyS2_"
+     ]
+    ],
+    [
+     "0xfffffe000ad73edc",
+     "0xadb7",
+     [
+      "__ZN11IOPCIBridge15destroyAGPSpaceEP11IOAGPDevice"
+     ]
+    ],
+    [
+     "0xfffffe000ad73eec",
+     "0xe2d4",
+     [
+      "__ZN11IOPCIBridge20getAGPRangeAllocatorEP11IOAGPDevice"
+     ]
+    ],
+    [
+     "0xfffffe000ad73ef8",
+     "0x8984",
+     [
+      "__ZN11IOPCIBridge12getAGPStatusEP11IOAGPDevicej"
+     ]
+    ],
+    [
+     "0xfffffe000ad73f24",
+     "0x98dc",
+     [
+      "__ZN11IOPCIBridge14resetAGPDeviceEP11IOAGPDevicej"
+     ]
+    ],
+    [
+     "0xfffffe000ad73f34",
+     "0xcf38",
+     [
+      "__ZN11IOPCIBridge11getAGPSpaceEP11IOAGPDevicePyS2_"
+     ]
+    ],
+    [
+     "0xfffffe000ad73f04",
+     "0xf548",
+     [
+      "__ZN11IOPCIBridge15commitAGPMemoryEP11IOAGPDeviceP18IOMemoryDescriptoryj"
+     ]
+    ],
+    [
+     "0xfffffe000ad73f14",
+     "0x67dc",
+     [
+      "__ZN11IOPCIBridge16releaseAGPMemoryEP11IOAGPDeviceP18IOMemoryDescriptoryj"
+     ]
+    ],
+    [
+     "0xfffffe000ad72364",
+     "0xe7b3",
+     [
+      "__ZN11IOPCIBridge32addBridgePrefetchableMemoryRangeEyyb"
+     ]
+    ],
+    [
+     "0xfffffe000ad73be8",
+     "0x5ac2",
+     [
+      "__ZN11IOPCIBridge25extendedFindPCICapabilityE17IOPCIAddressSpacejPy"
+     ]
+    ],
+    [
+     "0xfffffe000ad6907c",
+     "0x49ce",
+     [
+      "__ZN11IOPCIBridge18setDeviceASPMStateEP11IOPCIDeviceP9IOServicej"
+     ]
+    ],
+    [
+     "0xfffffe000ad74314",
+     "0x3354",
+     [
+      "__ZN11IOPCIBridge9checkLinkEj"
+     ]
+    ],
+    [
+     "0xfffffe000ad69378",
+     "0x636e",
+     [
+      "__ZN11IOPCIBridge9enableLTREP11IOPCIDeviceb"
+     ]
+    ],
+    [
+     "0xfffffe000ad7b370",
+     "0xd788",
+     [
+      "__ZN11IOPCIBridge17createEventSourceEP11IOPCIDeviceP8OSObjectPFvS3_P16IOPCIEventSourcePK10IOPCIEventEj"
+     ]
+    ],
+    [
+     "0xfffffe000ad73c54",
+     "0x1084",
+     [
+      "__ZN11IOPCIBridge25extendedFindPCICapabilityEP16IOPCIConfigEntryjPy"
+     ]
+    ],
+    [
+     "0xfffffe000ad804a0",
+     "0x80e1",
+     [
+      "__ZN15IOPCIHostBridge12setLinkSpeedE15tIOPCILinkSpeedb"
+     ]
+    ],
+    [
+     "0xfffffe000ad804b0",
+     "0x2861",
+     [
+      "__ZN15IOPCIHostBridge12getLinkSpeedEP15tIOPCILinkSpeed"
+     ]
+    ],
+    [
+     "0xfffffe000ada64c8",
+     "0xe110",
+     [
+      "__ZN11IOPCIBridge16warmResetDisableEv"
+     ]
+    ],
+    [
+     "0xfffffe000ada64e4",
+     "0xcb32",
+     [
+      "__ZN11IOPCIBridge15warmResetEnableEv"
+     ]
+    ],
+    [
+     "0xfffffe000ad7e718",
+     "0xe497",
+     [
+      "__ZN11IOPCIBridge17supportsWarmResetEv"
+     ]
+    ],
+    [
+     "0xfffffe000ad7e208",
+     "0x768b",
+     [
+      "__ZN11IOPCIBridge13waitForLinkUpEP11IOPCIDevice"
+     ]
+    ],
+    [
+     "0xfffffe000ad6f700",
+     "0x4b72",
+     [
+      "__ZN11IOPCIBridge8busProbeEP11IOPCIDevicej"
+     ]
+    ],
+    [
+     "0xfffffe000ad67620",
+     "0x66b6",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge14Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad67634",
+     "0xe740",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge15Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad67648",
+     "0xa280",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge16Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad6765c",
+     "0x76fe",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge17Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad67670",
+     "0x4676",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge18Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad67684",
+     "0x6ebb",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge19Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad67698",
+     "0x4d7a",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge20Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad676ac",
+     "0x7ff1",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge21Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad676c0",
+     "0x76c1",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge22Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad676d4",
+     "0xe8d",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge23Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad676e8",
+     "0x7b7b",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge24Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad676fc",
+     "0xbc7c",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge25Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad67710",
+     "0xa5cb",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge26Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad67724",
+     "0x3f27",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge27Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad67738",
+     "0x4396",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge28Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad6774c",
+     "0x490f",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge29Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad67760",
+     "0xe71d",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge30Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad67774",
+     "0x5167",
+     [
+      "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge31Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ad7b4a8",
+     "0xc4b3",
+     [
+      "__ZN11IOPCIBridge16deviceMemoryReadEP18IOMemoryDescriptoryS1_yy"
+     ]
+    ],
+    [
+     "0xfffffe000ad7b4b8",
+     "0x8798",
+     [
+      "__ZN11IOPCIBridge16deviceMemoryReadEP18IOMemoryDescriptoryPvy"
+     ]
+    ]
+   ]
+  },
+  "IOPCIMessagedInterruptController": {
+   "vtable": "0xfffffe00088d22f0",
+   "instance_size": "0xc0",
+   "slots": [
+    [
+     "0xfffffe000ada139c",
+     "0x3771",
+     [
+      "__ZN32IOPCIMessagedInterruptControllerD1Ev"
+     ]
+    ],
+    [
+     "0xfffffe000ada13a4",
+     "0x56b7",
+     [
+      "__ZN32IOPCIMessagedInterruptControllerD0Ev"
+     ]
+    ],
+    [
+     "0xfffffe000c291be8",
+     "0xbaa2",
+     []
+    ],
+    [
+     "0xfffffe000c291bdc",
+     "0x3607",
+     []
+    ],
+    [
+     "0xfffffe000c291bac",
+     "0x2e4a",
+     []
+    ],
+    [
+     "0xfffffe000c291b7c",
+     "0x3a87",
+     []
+    ],
+    [
+     "0xfffffe000c2919e4",
+     "0x89a9",
+     []
+    ],
+    [
+     "0xfffffe000ada1404",
+     "0xfffc",
+     [
+      "__ZNK32IOPCIMessagedInterruptController12getMetaClassEv"
+     ]
+    ],
+    [
+     "0xfffffe000c28e570",
+     "0xfc74",
+     []
+    ],
+    [
+     "0xfffffe000c291954",
+     "0x5635",
+     []
+    ],
+    [
+     "0xfffffe000c291924",
+     "0xbe60",
+     []
+    ],
+    [
+     "0xfffffe000c2917c4",
+     "0x32e5",
+     []
+    ],
+    [
+     "0xfffffe000c2edb3c",
+     "0x9209",
+     []
+    ],
+    [
+     "0xfffffe000c49443c",
+     "0xb518",
+     []
+    ],
+    [
+     "0xfffffe000c494408",
+     "0x565f",
+     []
+    ],
+    [
+     "0xfffffe000c4943d4",
+     "0xab6d",
+     []
+    ],
+    [
+     "0xfffffe000c3d3c4c",
+     "0x8ee2",
+     []
+    ],
+    [
+     "0xfffffe000c49436c",
+     "0x46e9",
+     []
+    ],
+    [
+     "0xfffffe000c494338",
+     "0xe986",
+     []
+    ],
+    [
+     "0xfffffe000c494304",
+     "0x7ec6",
+     []
+    ],
+    [
+     "0xfffffe000c4942d0",
+     "0xb1d4",
+     []
+    ],
+    [
+     "0xfffffe000c2917b8",
+     "0x4a6a",
+     []
+    ],
+    [
+     "0xfffffe000c32cb58",
+     "0xedc5",
+     []
+    ],
+    [
+     "0xfffffe000c4948b8",
+     "0x112",
+     []
+    ],
+    [
+     "0xfffffe000c49489c",
+     "0xb5b6",
+     []
+    ],
+    [
+     "0xfffffe000c494880",
+     "0x2429",
+     []
+    ],
+    [
+     "0xfffffe000c494864",
+     "0x69d8",
+     []
+    ],
+    [
+     "0xfffffe000c494848",
+     "0x682c",
+     []
+    ],
+    [
+     "0xfffffe000c49482c",
+     "0x7886",
+     []
+    ],
+    [
+     "0xfffffe000c494810",
+     "0x1f38",
+     []
+    ],
+    [
+     "0xfffffe000c4947f4",
+     "0x3b4b",
+     []
+    ],
+    [
+     "0xfffffe000c4947d8",
+     "0xb785",
+     []
+    ],
+    [
+     "0xfffffe000c4947bc",
+     "0xe3f2",
+     []
+    ],
+    [
+     "0xfffffe000c4947a0",
+     "0x5a9b",
+     []
+    ],
+    [
+     "0xfffffe000c494784",
+     "0xfb88",
+     []
+    ],
+    [
+     "0xfffffe000c494768",
+     "0x9439",
+     []
+    ],
+    [
+     "0xfffffe000c49474c",
+     "0x69d2",
+     []
+    ],
+    [
+     "0xfffffe000c494730",
+     "0x3c13",
+     []
+    ],
+    [
+     "0xfffffe000c494714",
+     "0x7d04",
+     []
+    ],
+    [
+     "0xfffffe000c3160b4",
+     "0x5c68",
+     []
+    ],
+    [
+     "0xfffffe000c315ecc",
+     "0x6a10",
+     []
+    ],
+    [
+     "0xfffffe000c315ce4",
+     "0x7a2a",
+     []
+    ],
+    [
+     "0xfffffe000c315c20",
+     "0xaf75",
+     []
+    ],
+    [
+     "0xfffffe000c315b5c",
+     "0x137e",
+     []
+    ],
+    [
+     "0xfffffe000c315a8c",
+     "0x655",
+     []
+    ],
+    [
+     "0xfffffe000c4960b4",
+     "0xb634",
+     []
+    ],
+    [
+     "0xfffffe000c496098",
+     "0xd8c1",
+     []
+    ],
+    [
+     "0xfffffe000c49607c",
+     "0xf903",
+     []
+    ],
+    [
+     "0xfffffe000c496060",
+     "0x7094",
+     []
+    ],
+    [
+     "0xfffffe000c496044",
+     "0x29d3",
+     []
+    ],
+    [
+     "0xfffffe000c496028",
+     "0x8344",
+     []
+    ],
+    [
+     "0xfffffe000c49600c",
+     "0x4e01",
+     []
+    ],
+    [
+     "0xfffffe000c495ff0",
+     "0x103",
+     []
+    ],
+    [
+     "0xfffffe000c495fd4",
+     "0x2aaf",
+     []
+    ],
+    [
+     "0xfffffe000c495fb8",
+     "0xaa49",
+     []
+    ],
+    [
+     "0xfffffe000c495f9c",
+     "0x93ad",
+     []
+    ],
+    [
+     "0xfffffe000c495f80",
+     "0x1fd6",
+     []
+    ],
+    [
+     "0xfffffe000c495f64",
+     "0xeab2",
+     []
+    ],
+    [
+     "0xfffffe000c495f48",
+     "0x1e42",
+     []
+    ],
+    [
+     "0xfffffe000c495f2c",
+     "0xd6df",
+     []
+    ],
+    [
+     "0xfffffe000c495f10",
+     "0x8d1b",
+     []
+    ],
+    [
+     "0xfffffe000c495ef4",
+     "0xfaa7",
+     []
+    ],
+    [
+     "0xfffffe000c495ed8",
+     "0x9bb1",
+     []
+    ],
+    [
+     "0xfffffe000c495ebc",
+     "0x6307",
+     []
+    ],
+    [
+     "0xfffffe000c495ea0",
+     "0xf467",
+     []
+    ],
+    [
+     "0xfffffe000c495e84",
+     "0x4f9e",
+     []
+    ],
+    [
+     "0xfffffe000c495e68",
+     "0xca63",
+     []
+    ],
+    [
+     "0xfffffe000c495e4c",
+     "0xb616",
+     []
+    ],
+    [
+     "0xfffffe000c495e30",
+     "0xfc65",
+     []
+    ],
+    [
+     "0xfffffe000c495e14",
+     "0xcd21",
+     []
+    ],
+    [
+     "0xfffffe000c495df8",
+     "0xaeb2",
+     []
+    ],
+    [
+     "0xfffffe000c495ddc",
+     "0xb713",
+     []
+    ],
+    [
+     "0xfffffe000c495dc0",
+     "0xa726",
+     []
+    ],
+    [
+     "0xfffffe000c495da4",
+     "0x1e4b",
+     []
+    ],
+    [
+     "0xfffffe000c495d88",
+     "0x8cad",
+     []
+    ],
+    [
+     "0xfffffe000c495d6c",
+     "0x6e18",
+     []
+    ],
+    [
+     "0xfffffe000c495d50",
+     "0x7974",
+     []
+    ],
+    [
+     "0xfffffe000c32caf0",
+     "0x43aa",
+     []
+    ],
+    [
+     "0xfffffe000c315654",
+     "0x12e9",
+     []
+    ],
+    [
+     "0xfffffe000c3154d4",
+     "0x4578",
+     []
+    ],
+    [
+     "0xfffffe000c315444",
+     "0x4275",
+     []
+    ],
+    [
+     "0xfffffe000c3153b4",
+     "0xff53",
+     []
+    ],
+    [
+     "0xfffffe000c3152f4",
+     "0x1814",
+     []
+    ],
+    [
+     "0xfffffe000c31522c",
+     "0x122e",
+     []
+    ],
+    [
+     "0xfffffe000c315100",
+     "0x13f6",
+     []
+    ],
+    [
+     "0xfffffe000c314fd4",
+     "0x1d35",
+     []
+    ],
+    [
+     "0xfffffe000c314f24",
+     "0xacb1",
+     []
+    ],
+    [
+     "0xfffffe000c314ea0",
+     "0x7eb0",
+     []
+    ],
+    [
+     "0xfffffe000c314e1c",
+     "0x1262",
+     []
+    ],
+    [
+     "0xfffffe000c314d68",
+     "0x82eb",
+     []
+    ],
+    [
+     "0xfffffe000c314ce8",
+     "0x164e",
+     []
+    ],
+    [
+     "0xfffffe000c314c68",
+     "0x37a5",
+     []
+    ],
+    [
+     "0xfffffe000c314a80",
+     "0xb659",
+     []
+    ],
+    [
+     "0xfffffe000c314898",
+     "0x6c51",
+     []
+    ],
+    [
+     "0xfffffe000c3146b0",
+     "0xa20f",
+     []
+    ],
+    [
+     "0xfffffe000c3145d4",
+     "0xb3b6",
+     []
+    ],
+    [
+     "0xfffffe000c3144f8",
+     "0x6bcb",
+     []
+    ],
+    [
+     "0xfffffe000c31441c",
+     "0x5a20",
+     []
+    ],
+    [
+     "0xfffffe000c3142d8",
+     "0x5062",
+     []
+    ],
+    [
+     "0xfffffe000c32cae8",
+     "0xd7",
+     []
+    ],
+    [
+     "0xfffffe000c3141c0",
+     "0x7c85",
+     []
+    ],
+    [
+     "0xfffffe000c313f88",
+     "0x8a26",
+     []
+    ],
+    [
+     "0xfffffe000c313dc8",
+     "0x3539",
+     []
+    ],
+    [
+     "0xfffffe000c313d60",
+     "0x688b",
+     []
+    ],
+    [
+     "0xfffffe000c313b28",
+     "0x1e60",
+     []
+    ],
+    [
+     "0xfffffe000c313968",
+     "0x1955",
+     []
+    ],
+    [
+     "0xfffffe000c313900",
+     "0x689",
+     []
+    ],
+    [
+     "0xfffffe000c313720",
+     "0xc256",
+     []
+    ],
+    [
+     "0xfffffe000c313540",
+     "0xa383",
+     []
+    ],
+    [
+     "0xfffffe000c313320",
+     "0xf021",
+     []
+    ],
+    [
+     "0xfffffe000c313160",
+     "0x1f0a",
+     []
+    ],
+    [
+     "0xfffffe000c312d58",
+     "0xb4bb",
+     []
+    ],
+    [
+     "0xfffffe000c312b9c",
+     "0x8ffc",
+     []
+    ],
+    [
+     "0xfffffe000c312a04",
+     "0xb5b9",
+     []
+    ],
+    [
+     "0xfffffe000c312848",
+     "0x8764",
+     []
+    ],
+    [
+     "0xfffffe000c312728",
+     "0x5d96",
+     []
+    ],
+    [
+     "0xfffffe000c311b64",
+     "0x80d9",
+     []
+    ],
+    [
+     "0xfffffe000c311a38",
+     "0xc9c",
+     []
+    ],
+    [
+     "0xfffffe000c311910",
+     "0x5d0a",
+     []
+    ],
+    [
+     "0xfffffe000c311704",
+     "0xcbcc",
+     []
+    ],
+    [
+     "0xfffffe000c311624",
+     "0x617d",
+     []
+    ],
+    [
+     "0xfffffe000c311518",
+     "0x848a",
+     []
+    ],
+    [
+     "0xfffffe000c311470",
+     "0x2312",
+     []
+    ],
+    [
+     "0xfffffe000c3113dc",
+     "0x3540",
+     []
+    ],
+    [
+     "0xfffffe000c311308",
+     "0xc257",
+     []
+    ],
+    [
+     "0xfffffe000c311260",
+     "0x3025",
+     []
+    ],
+    [
+     "0xfffffe000c3111b8",
+     "0x9fc2",
+     []
+    ],
+    [
+     "0xfffffe000c310828",
+     "0x5038",
+     []
+    ],
+    [
+     "0xfffffe000c3106e8",
+     "0xc666",
+     []
+    ],
+    [
+     "0xfffffe000c30ff24",
+     "0x6cc3",
+     []
+    ],
+    [
+     "0xfffffe000c32ca80",
+     "0x550c",
+     []
+    ],
+    [
+     "0xfffffe000c32c9dc",
+     "0xa19a",
+     []
+    ],
+    [
+     "0xfffffe000c32c94c",
+     "0xa51b",
+     []
+    ],
+    [
+     "0xfffffe000c32c7f0",
+     "0x4577",
+     []
+    ],
+    [
+     "0xfffffe000c357184",
+     "0x573c",
+     []
+    ],
+    [
+     "0xfffffe000c35891c",
+     "0x1a4e",
+     []
+    ],
+    [
+     "0xfffffe000c32c658",
+     "0x6c3d",
+     []
+    ],
+    [
+     "0xfffffe000c32c384",
+     "0xb049",
+     []
+    ],
+    [
+     "0xfffffe000c32c0ac",
+     "0xc4b2",
+     []
+    ],
+    [
+     "0xfffffe000c4965f4",
+     "0xa40c",
+     []
+    ],
+    [
+     "0xfffffe000c4965d8",
+     "0x2275",
+     []
+    ],
+    [
+     "0xfffffe000c4965bc",
+     "0xb5ae",
+     []
+    ],
+    [
+     "0xfffffe000c4965a0",
+     "0xa7de",
+     []
+    ],
+    [
+     "0xfffffe000c496584",
+     "0xae96",
+     []
+    ],
+    [
+     "0xfffffe000c496568",
+     "0xc369",
+     []
+    ],
+    [
+     "0xfffffe000c49654c",
+     "0x4963",
+     []
+    ],
+    [
+     "0xfffffe000c496530",
+     "0xa6c",
+     []
+    ],
+    [
+     "0xfffffe000c496514",
+     "0xe6f4",
+     []
+    ],
+    [
+     "0xfffffe000c4964f8",
+     "0x728e",
+     []
+    ],
+    [
+     "0xfffffe000c4964dc",
+     "0x694f",
+     []
+    ],
+    [
+     "0xfffffe000c4964c0",
+     "0x70de",
+     []
+    ],
+    [
+     "0xfffffe000c4964a4",
+     "0x14c3",
+     []
+    ],
+    [
+     "0xfffffe000c496488",
+     "0x5672",
+     []
+    ],
+    [
+     "0xfffffe000c49646c",
+     "0xb7e1",
+     []
+    ],
+    [
+     "0xfffffe000c496450",
+     "0x227d",
+     []
+    ],
+    [
+     "0xfffffe000c496434",
+     "0xabfe",
+     []
+    ],
+    [
+     "0xfffffe000c496418",
+     "0x6cea",
+     []
+    ],
+    [
+     "0xfffffe000c4963fc",
+     "0xd052",
+     []
+    ],
+    [
+     "0xfffffe000c4963e0",
+     "0x7594",
+     []
+    ],
+    [
+     "0xfffffe000c4963c4",
+     "0xc960",
+     []
+    ],
+    [
+     "0xfffffe000c4963a8",
+     "0xbb00",
+     []
+    ],
+    [
+     "0xfffffe000c49638c",
+     "0x84cf",
+     []
+    ],
+    [
+     "0xfffffe000c496370",
+     "0xf137",
+     []
+    ],
+    [
+     "0xfffffe000c496354",
+     "0x7c4e",
+     []
+    ],
+    [
+     "0xfffffe000c496338",
+     "0xb8b1",
+     []
+    ],
+    [
+     "0xfffffe000c49631c",
+     "0xdfba",
+     []
+    ],
+    [
+     "0xfffffe000c496300",
+     "0x56a1",
+     []
+    ],
+    [
+     "0xfffffe000c4962e4",
+     "0xa315",
+     []
+    ],
+    [
+     "0xfffffe000c4962c8",
+     "0x851d",
+     []
+    ],
+    [
+     "0xfffffe000c4962ac",
+     "0xa2f8",
+     []
+    ],
+    [
+     "0xfffffe000c496290",
+     "0xce49",
+     []
+    ],
+    [
+     "0xfffffe000c496274",
+     "0x11d5",
+     []
+    ],
+    [
+     "0xfffffe000c496258",
+     "0xe617",
+     []
+    ],
+    [
+     "0xfffffe000c49623c",
+     "0x9643",
+     []
+    ],
+    [
+     "0xfffffe000c496220",
+     "0x63ae",
+     []
+    ],
+    [
+     "0xfffffe000c496204",
+     "0x1096",
+     []
+    ],
+    [
+     "0xfffffe000c4961e8",
+     "0x8cf3",
+     []
+    ],
+    [
+     "0xfffffe000c4961cc",
+     "0x13a6",
+     []
+    ],
+    [
+     "0xfffffe000c4961b0",
+     "0x5fa0",
+     []
+    ],
+    [
+     "0xfffffe000c496194",
+     "0x42b6",
+     []
+    ],
+    [
+     "0xfffffe000c496178",
+     "0x15d7",
+     []
+    ],
+    [
+     "0xfffffe000c49615c",
+     "0x721d",
+     []
+    ],
+    [
+     "0xfffffe000c496140",
+     "0x51f7",
+     []
+    ],
+    [
+     "0xfffffe000c496124",
+     "0xbd5",
+     []
+    ],
+    [
+     "0xfffffe000c496108",
+     "0x18ec",
+     []
+    ],
+    [
+     "0xfffffe000c4960ec",
+     "0x8603",
+     []
+    ],
+    [
+     "0xfffffe000c4960d0",
+     "0xcf30",
+     []
+    ],
+    [
+     "0xfffffe000c32c0a0",
+     "0xc90d",
+     []
+    ],
+    [
+     "0xfffffe000c325634",
+     "0x7d59",
+     []
+    ],
+    [
+     "0xfffffe000c32562c",
+     "0x4897",
+     []
+    ],
+    [
+     "0xfffffe000c325550",
+     "0x3c68",
+     []
+    ],
+    [
+     "0xfffffe000c325528",
+     "0xb085",
+     []
+    ],
+    [
+     "0xfffffe000c32538c",
+     "0x4529",
+     []
+    ],
+    [
+     "0xfffffe000c325160",
+     "0x639f",
+     []
+    ],
+    [
+     "0xfffffe000c3250b8",
+     "0xccfb",
+     []
+    ],
+    [
+     "0xfffffe000c32502c",
+     "0x55eb",
+     []
+    ],
+    [
+     "0xfffffe000c325010",
+     "0xe933",
+     []
+    ],
+    [
+     "0xfffffe000c324fec",
+     "0xaec3",
+     []
+    ],
+    [
+     "0xfffffe000c323f14",
+     "0x5ec5",
+     []
+    ],
+    [
+     "0xfffffe000c3239ac",
+     "0x5219",
+     []
+    ],
+    [
+     "0xfffffe000c323474",
+     "0xc6b2",
+     []
+    ],
+    [
+     "0xfffffe000c323228",
+     "0x8a43",
+     []
+    ],
+    [
+     "0xfffffe000c323180",
+     "0x4a20",
+     []
+    ],
+    [
+     "0xfffffe000c323170",
+     "0xd9f2",
+     []
+    ],
+    [
+     "0xfffffe000c3230ec",
+     "0x981a",
+     []
+    ],
+    [
+     "0xfffffe000c3230b8",
+     "0xa27f",
+     []
+    ],
+    [
+     "0xfffffe000c3230ac",
+     "0xc4f9",
+     []
+    ],
+    [
+     "0xfffffe000c323024",
+     "0x6b87",
+     []
+    ],
+    [
+     "0xfffffe000c322d8c",
+     "0x60a1",
+     []
+    ],
+    [
+     "0xfffffe000c322ca0",
+     "0x7e78",
+     []
+    ],
+    [
+     "0xfffffe000c322bb4",
+     "0x36aa",
+     []
+    ],
+    [
+     "0xfffffe000c322a24",
+     "0x86ef",
+     []
+    ],
+    [
+     "0xfffffe000c322538",
+     "0x9be9",
+     []
+    ],
+    [
+     "0xfffffe000c31c2e4",
+     "0x7318",
+     []
+    ],
+    [
+     "0xfffffe000c31c260",
+     "0x93b7",
+     []
+    ],
+    [
+     "0xfffffe000c31c1ec",
+     "0x638e",
+     []
+    ],
+    [
+     "0xfffffe000c31c1b0",
+     "0x61a6",
+     []
+    ],
+    [
+     "0xfffffe000c31c058",
+     "0x9175",
+     []
+    ],
+    [
+     "0xfffffe000c31c01c",
+     "0x136b",
+     []
+    ],
+    [
+     "0xfffffe000c31bfe0",
+     "0xdb58",
+     []
+    ],
+    [
+     "0xfffffe000c31bb1c",
+     "0x4a31",
+     []
+    ],
+    [
+     "0xfffffe000c31b4e0",
+     "0x988",
+     []
+    ],
+    [
+     "0xfffffe000c31b410",
+     "0x5393",
+     []
+    ],
+    [
+     "0xfffffe000c31b404",
+     "0xabe0",
+     []
+    ],
+    [
+     "0xfffffe000c31b33c",
+     "0xad9",
+     []
+    ],
+    [
+     "0xfffffe000c31b260",
+     "0x6c99",
+     []
+    ],
+    [
+     "0xfffffe000c31b1d8",
+     "0xd52d",
+     []
+    ],
+    [
+     "0xfffffe000c31b14c",
+     "0xe213",
+     []
+    ],
+    [
+     "0xfffffe000c31b10c",
+     "0x308f",
+     []
+    ],
+    [
+     "0xfffffe000c31afe8",
+     "0xd78d",
+     []
+    ],
+    [
+     "0xfffffe000c31aef8",
+     "0x3a1d",
+     []
+    ],
+    [
+     "0xfffffe000c31adf0",
+     "0xa390",
+     []
+    ],
+    [
+     "0xfffffe000c31ad30",
+     "0x240b",
+     []
+    ],
+    [
+     "0xfffffe000c31ac70",
+     "0x1b89",
+     []
+    ],
+    [
+     "0xfffffe000c31a88c",
+     "0x8d3c",
+     []
+    ],
+    [
+     "0xfffffe000c31a87c",
+     "0x2652",
+     []
+    ],
+    [
+     "0xfffffe000c31a86c",
+     "0x7f14",
+     []
+    ],
+    [
+     "0xfffffe000c31a4b0",
+     "0x759",
+     []
+    ],
+    [
+     "0xfffffe000c31a3d4",
+     "0x63c4",
+     []
+    ],
+    [
+     "0xfffffe000c319ac0",
+     "0x800f",
+     []
+    ],
+    [
+     "0xfffffe000c319a84",
+     "0x9cc2",
+     []
+    ],
+    [
+     "0xfffffe000c319a48",
+     "0x2ac",
+     []
+    ],
+    [
+     "0xfffffe000c319624",
+     "0x785f",
+     []
+    ],
+    [
+     "0xfffffe000c319614",
+     "0xcc6b",
+     []
+    ],
+    [
+     "0xfffffe000c319288",
+     "0x82cd",
+     []
+    ],
+    [
+     "0xfffffe000c319278",
+     "0x808e",
+     []
+    ],
+    [
+     "0xfffffe000c3191f8",
+     "0x37ce",
+     []
+    ],
+    [
+     "0xfffffe000c319004",
+     "0xa4c7",
+     []
+    ],
+    [
+     "0xfffffe000c33f864",
+     "0xe8de",
+     []
+    ],
+    [
+     "0xfffffe000c353e94",
+     "0xa343",
+     []
+    ],
+    [
+     "0xfffffe000c353e50",
+     "0x4bc0",
+     []
+    ],
+    [
+     "0xfffffe000c355204",
+     "0xf8a6",
+     []
+    ],
+    [
+     "0xfffffe000c355f84",
+     "0xac7f",
+     []
+    ],
+    [
+     "0xfffffe000c356f34",
+     "0x7974",
+     []
+    ],
+    [
+     "0xfffffe000c3571e8",
+     "0xea1b",
+     []
+    ],
+    [
+     "0xfffffe000c3571f4",
+     "0x4b35",
+     []
+    ],
+    [
+     "0xfffffe000c3542d4",
+     "0x9eb4",
+     []
+    ],
+    [
+     "0xfffffe000c354fb4",
+     "0x595a",
+     []
+    ],
+    [
+     "0xfffffe000c356fa0",
+     "0x5b2b",
+     []
+    ],
+    [
+     "0xfffffe000c358764",
+     "0x699e",
+     []
+    ],
+    [
+     "0xfffffe000c358770",
+     "0x2b52",
+     []
+    ],
+    [
+     "0xfffffe000c3587f0",
+     "0xf40e",
+     []
+    ],
+    [
+     "0xfffffe000c35887c",
+     "0xddb",
+     []
+    ],
+    [
+     "0xfffffe000c3588fc",
+     "0xf88",
+     []
+    ],
+    [
+     "0xfffffe000c358908",
+     "0x8700",
+     []
+    ],
+    [
+     "0xfffffe000c357300",
+     "0x36c3",
+     []
+    ],
+    [
+     "0xfffffe000c357310",
+     "0x58e",
+     []
+    ],
+    [
+     "0xfffffe000c357320",
+     "0xf16e",
+     []
+    ],
+    [
+     "0xfffffe000c357a20",
+     "0x3a71",
+     []
+    ],
+    [
+     "0xfffffe000c357a30",
+     "0xda1e",
+     []
+    ],
+    [
+     "0xfffffe000c357ac4",
+     "0x10b6",
+     []
+    ],
+    [
+     "0xfffffe000c358914",
+     "0x8654",
+     []
+    ],
+    [
+     "0xfffffe000ada1598",
+     "0xa199",
+     [
+      "__ZN32IOPCIMessagedInterruptController17registerInterruptEP9IOServiceiPvPFvS2_S2_S2_iES2_"
+     ]
+    ],
+    [
+     "0xfffffe000ada19e8",
+     "0x9eaf",
+     [
+      "__ZN32IOPCIMessagedInterruptController19unregisterInterruptEP9IOServicei"
+     ]
+    ],
+    [
+     "0xfffffe000ada1e24",
+     "0xfc8a",
+     [
+      "__ZN32IOPCIMessagedInterruptController16getInterruptTypeEP9IOServiceiPi"
+     ]
+    ],
+    [
+     "0xfffffe000ada1ea4",
+     "0xedee",
+     [
+      "__ZN32IOPCIMessagedInterruptController15enableInterruptEP9IOServicei"
+     ]
+    ],
+    [
+     "0xfffffe000ada1ff0",
+     "0x74c0",
+     [
+      "__ZN32IOPCIMessagedInterruptController16disableInterruptEP9IOServicei"
+     ]
+    ],
+    [
+     "0xfffffe000c3a98c4",
+     "0x8b9f",
+     []
+    ],
+    [
+     "0xfffffe000c3a98b8",
+     "0xd9b1",
+     []
+    ],
+    [
+     "0xfffffe000ada3a54",
+     "0xb76a",
+     [
+      "__ZN32IOPCIMessagedInterruptController15handleInterruptEPvP9IOServicei"
+     ]
+    ],
+    [
+     "0xfffffe000ada3bc4",
+     "0x4ab8",
+     [
+      "__ZN32IOPCIMessagedInterruptController17vectorCanBeSharedEiP17IOInterruptVector"
+     ]
+    ],
+    [
+     "0xfffffe000ada3bd0",
+     "0x4461",
+     [
+      "__ZN32IOPCIMessagedInterruptController10initVectorEiP17IOInterruptVector"
+     ]
+    ],
+    [
+     "0xfffffe000ada3bd8",
+     "0x978",
+     [
+      "__ZN32IOPCIMessagedInterruptController13getVectorTypeEiP17IOInterruptVector"
+     ]
+    ],
+    [
+     "0xfffffe000ada3c54",
+     "0x4d4e",
+     [
+      "__ZN32IOPCIMessagedInterruptController17disableVectorHardEiP17IOInterruptVector"
+     ]
+    ],
+    [
+     "0xfffffe000ada3cec",
+     "0xddfc",
+     [
+      "__ZN32IOPCIMessagedInterruptController12enableVectorEiP17IOInterruptVector"
+     ]
+    ],
+    [
+     "0xfffffe000c3a9874",
+     "0x4435",
+     []
+    ],
+    [
+     "0xfffffe000c3a986c",
+     "0xb7bb",
+     []
+    ],
+    [
+     "0xfffffe000c3a9864",
+     "0xd270",
+     []
+    ],
+    [
+     "0xfffffe000c3a985c",
+     "0x6929",
+     []
+    ],
+    [
+     "0xfffffe000c497c78",
+     "0xd582",
+     []
+    ],
+    [
+     "0xfffffe000c497c5c",
+     "0xf9fc",
+     []
+    ],
+    [
+     "0xfffffe000c497c40",
+     "0x951c",
+     []
+    ],
+    [
+     "0xfffffe000c497c24",
+     "0x243f",
+     []
+    ],
+    [
+     "0xfffffe000c497c08",
+     "0x1c4",
+     []
+    ],
+    [
+     "0xfffffe000c497bec",
+     "0x2720",
+     []
+    ],
+    [
+     "0xfffffe000ada25a0",
+     "0x9c31",
+     [
+      "__ZN32IOPCIMessagedInterruptController28addDeviceInterruptPropertiesEP15IORegistryEntryjjPi"
+     ]
+    ],
+    [
+     "0xfffffe000ada392c",
+     "0xc1cc",
+     [
+      "__ZN32IOPCIMessagedInterruptController19deallocateInterruptEj"
+     ]
+    ],
+    [
+     "0xfffffe000ada29a8",
+     "0xcf32",
+     [
+      "__ZN32IOPCIMessagedInterruptController17getDeviceMSILimitEP11IOPCIDevicej"
+     ]
+    ],
+    [
+     "0xfffffe000ada3598",
+     "0xac14",
+     [
+      "__ZN32IOPCIMessagedInterruptController24allocateInterruptVectorsEP9IOServicejPy"
+     ]
+    ]
+   ]
+  }
+ },
+ "bindings": {
+  "_OSKextGetCurrentIdentifier": "0xfffffe000ada6414",
+  "_OSKextGetCurrentLoadTag": "0xfffffe000ada643c",
+  "_OSKextGetCurrentVersionString": "0xfffffe000ada6428",
+  "_OUTLINED_FUNCTION_0": "0xfffffe000ada1278",
+  "_OUTLINED_FUNCTION_1": "0xfffffe000ada12a4",
+  "__GLOBAL__D_a": "0xfffffe000ada3e08",
+  "__GLOBAL__sub_I_IOPCIBridge.cpp": "0xfffffe000ad804d8",
+  "__GLOBAL__sub_I_IOPCIConfigurator.cpp": "0xfffffe000ada00ec",
+  "__GLOBAL__sub_I_IOPCIDevice.cpp": "0xfffffe000ad8f7a8",
+  "__GLOBAL__sub_I_IOPCIMessagedInterruptController.cpp": "0xfffffe000ada3db4",
+  "__Z14IOPCIRangeDumpP10IOPCIRange": "0xfffffe000ada0dc4",
+  "__Z14IOPCIRangeFreeP10IOPCIRange": "0xfffffe000ada0488",
+  "__Z14IOPCIRangeInitP10IOPCIRangejyyy": "0xfffffe000ada049c",
+  "__Z15IOPCIRangeAllocv": "0xfffffe000ada0478",
+  "__Z16IOPCIScalarAlignyy": "0xfffffe000ada0450",
+  "__Z16IOPCIScalarTruncyy": "0xfffffe000ada0468",
+  "__Z18IOPCIRangeCollapseP10IOPCIRangey": "0xfffffe000ada0740",
+  "__Z18IOPCIRangeCollapseP10IOPCIRangey.cold.1": "0xfffffe000ada6a60",
+  "__Z18IOPCIRangeLastFreeP10IOPCIRangey": "0xfffffe000ada0844",
+  "__Z18IOPCIRangeListSizeP10IOPCIRange": "0xfffffe000ada0d1c",
+  "__Z18IOPCIRangeOptimizeP10IOPCIRange": "0xfffffe000ada0890",
+  "__Z18IOPCIRangeOptimizeP10IOPCIRange.cold.1": "0xfffffe000ada6a90",
+  "__Z18IOPCIRangeOptimizeP10IOPCIRange.cold.2": "0xfffffe000ada6ac0",
+  "__Z18IOPCIRangeOptimizeP10IOPCIRange.cold.3": "0xfffffe000ada6af0",
+  "__Z18IOPCIRangeOptimizeP10IOPCIRange.cold.4": "0xfffffe000ada6b20",
+  "__Z18IOPCIRangeOptimizeP10IOPCIRange.cold.5": "0xfffffe000ada6b50",
+  "__Z18IOPCIRangeOptimizeP10IOPCIRange.cold.6": "0xfffffe000ada6b80",
+  "__Z19IOPCIRangeInitAllocP10IOPCIRangejyyy": "0xfffffe000ada04f8",
+  "__Z22IOPCIRangeListAddRangePP10IOPCIRangejyyy": "0xfffffe000ada0554",
+  "__Z22IOPCIRangeListCollapseP10IOPCIRangey": "0xfffffe000ada06e4",
+  "__Z22IOPCIRangeListLastFreeP10IOPCIRangey": "0xfffffe000ada07ec",
+  "__Z22IOPCIRangeListOptimizeP10IOPCIRange": "0xfffffe000ada09fc",
+  "__Z24IOPCIDeviceDMAOriginatorP11IOPCIDevice": "0xfffffe000ad80ab8",
+  "__Z24IOPCIRangeAppendSubRangePP10IOPCIRangeS0_": "0xfffffe000ad9d684",
+  "__Z24IOPCIRegisterPowerDriverP9IOServiceb": "0xfffffe000ad683ac",
+  "__Z26parseDevASPMDefaultBootArgjPt": "0xfffffe000ad6ffac",
+  "__Z30IOPCIRangeListAllocateSubRangeP10IOPCIRangeS0_y": "0xfffffe000ada0a38",
+  "__Z30IOPCIRangeListAllocateSubRangeP10IOPCIRangeS0_y.cold.1": "0xfffffe000ada6bb0",
+  "__Z30IOPCIRangeListAllocateSubRangeP10IOPCIRangeS0_y.cold.2": "0xfffffe000ada6be0",
+  "__Z32IOPCIRangeListDeallocateSubRangeP10IOPCIRangeS0_": "0xfffffe000ada0c60",
+  "__ZL12PCIEventTestP8OSObjectP16IOPCIEventSourcePK10IOPCIEvent": "0xfffffe000ad7cb70",
+  "__ZL14IOPCILogDevicePKcP11IOPCIDevicejb": "0xfffffe000ad6b6c8",
+  "__ZL15IOAGPDevice_ktv": "0xfffffe00088d30d8",
+  "__ZL15IOPCIBridge_ktv": "0xfffffe00088d2dd8",
+  "__ZL15IOPCIDevice_ktv": "0xfffffe00088d2fd8",
+  "__ZL17gIOPCIPowerStates": "0xfffffe0007b07890",
+  "__ZL19IOPCI2PCIBridge_ktv": "0xfffffe00088d2ed8",
+  "__ZL19IOPCIHostBridge_ktv": "0xfffffe00088d2d98",
+  "__ZL19gIOPCIPowerStatesV1": "0xfffffe0007b07a10",
+  "__ZL19minBridgeAlignments": "0xfffffe0007b07b90",
+  "__ZL20IOPCIEventSource_ktv": "0xfffffe00088d2f98",
+  "__ZL20gPCIResourceTypeName": "0xfffffe00088d2250",
+  "__ZL20minBARAddressDefault": "0xfffffe0007b07b70",
+  "__ZL21IOPCIConfigurator_ktv": "0xfffffe00088d3118",
+  "__ZL21gIOPCIHostPowerStates": "0xfffffe0007b07710",
+  "__ZL22addCapOffsetArrayEntryPK8OSSymboljP7OSArray": "0xfffffe000ad70adc",
+  "__ZL23IOPCIHostBridgeData_ktv": "0xfffffe00088d2d58",
+  "__ZL23maxBridgeAddressDefault": "0xfffffe0007b07bb0",
+  "__ZL36IOPCIMessagedInterruptController_ktv": "0xfffffe00088d3318",
+  "__ZN11IOAGPDevice10gMetaClassE": "0xfffffe000cc68158",
+  "__ZN11IOAGPDevice10superClassE": "0xfffffe00088d0a50",
+  "__ZN11IOAGPDevice11getAGPSpaceEPyS0_": "0xfffffe000ad8f6c4",
+  "__ZN11IOAGPDevice12getAGPStatusEj": "0xfffffe000ad8f644",
+  "__ZN11IOAGPDevice14createAGPSpaceEjPyS0_": "0xfffffe000ad8f584",
+  "__ZN11IOAGPDevice15commitAGPMemoryEP18IOMemoryDescriptoryj": "0xfffffe000ad8f708",
+  "__ZN11IOAGPDevice15destroyAGPSpaceEv": "0xfffffe000ad8f5cc",
+  "__ZN11IOAGPDevice16releaseAGPMemoryEP18IOMemoryDescriptoryj": "0xfffffe000ad8f750",
+  "__ZN11IOAGPDevice20getAGPRangeAllocatorEv": "0xfffffe000ad8f608",
+  "__ZN11IOAGPDevice21_RESERVEDIOAGPDevice0Ev": "0xfffffe000ad8f430",
+  "__ZN11IOAGPDevice21_RESERVEDIOAGPDevice1Ev": "0xfffffe000ad8f444",
+  "__ZN11IOAGPDevice21_RESERVEDIOAGPDevice2Ev": "0xfffffe000ad8f458",
+  "__ZN11IOAGPDevice21_RESERVEDIOAGPDevice3Ev": "0xfffffe000ad8f46c",
+  "__ZN11IOAGPDevice21_RESERVEDIOAGPDevice4Ev": "0xfffffe000ad8f480",
+  "__ZN11IOAGPDevice21_RESERVEDIOAGPDevice5Ev": "0xfffffe000ad8f494",
+  "__ZN11IOAGPDevice21_RESERVEDIOAGPDevice6Ev": "0xfffffe000ad8f4a8",
+  "__ZN11IOAGPDevice21_RESERVEDIOAGPDevice7Ev": "0xfffffe000ad8f4bc",
+  "__ZN11IOAGPDevice21_RESERVEDIOAGPDevice8Ev": "0xfffffe000ad8f4d0",
+  "__ZN11IOAGPDevice21_RESERVEDIOAGPDevice9Ev": "0xfffffe000ad8f4e4",
+  "__ZN11IOAGPDevice22_RESERVEDIOAGPDevice10Ev": "0xfffffe000ad8f4f8",
+  "__ZN11IOAGPDevice22_RESERVEDIOAGPDevice11Ev": "0xfffffe000ad8f50c",
+  "__ZN11IOAGPDevice22_RESERVEDIOAGPDevice12Ev": "0xfffffe000ad8f520",
+  "__ZN11IOAGPDevice22_RESERVEDIOAGPDevice13Ev": "0xfffffe000ad8f534",
+  "__ZN11IOAGPDevice22_RESERVEDIOAGPDevice14Ev": "0xfffffe000ad8f548",
+  "__ZN11IOAGPDevice22_RESERVEDIOAGPDevice15Ev": "0xfffffe000ad8f55c",
+  "__ZN11IOAGPDevice22_RESERVEDIOAGPDevice16Ev": "0xfffffe000ad8f570",
+  "__ZN11IOAGPDevice8resetAGPEj": "0xfffffe000ad8f684",
+  "__ZN11IOAGPDevice9MetaClassC1Ev": "0xfffffe000ad8f168",
+  "__ZN11IOAGPDevice9MetaClassC2Ev": "0xfffffe000ad8f2ac",
+  "__ZN11IOAGPDevice9MetaClassD0Ev": "0xfffffe000ad8f7a0",
+  "__ZN11IOAGPDevice9MetaClassD1Ev": "0xfffffe000ad8f1b4",
+  "__ZN11IOAGPDevice9metaClassE": "0xfffffe00088d0a48",
+  "__ZN11IOAGPDeviceC1EPK11OSMetaClass": "0xfffffe000ad8f1f4",
+  "__ZN11IOAGPDeviceC1Ev": "0xfffffe000ad8f378",
+  "__ZN11IOAGPDeviceC2EPK11OSMetaClass": "0xfffffe000ad8f1bc",
+  "__ZN11IOAGPDeviceC2Ev": "0xfffffe000ad8f3d4",
+  "__ZN11IOAGPDeviceD0Ev": "0xfffffe000ad8f23c",
+  "__ZN11IOAGPDeviceD1Ev": "0xfffffe000ad8f234",
+  "__ZN11IOAGPDeviceD2Ev": "0xfffffe000ad8f22c",
+  "__ZN11IOAGPDevicedlEPvm": "0xfffffe000ad8f284",
+  "__ZN11IOAGPDevicenwEm": "0xfffffe000ad8f364",
+  "__ZN11IOPCIBridge10gMetaClassE": "0xfffffe000cc680b8",
+  "__ZN11IOPCIBridge10initializeEv": "0xfffffe000ad66e10",
+  "__ZN11IOPCIBridge10lastBusNumEv": "0xfffffe000ad6f6f4",
+  "__ZN11IOPCIBridge10publishNubEP11IOPCIDevicej": "0xfffffe000ad6e914",
+  "__ZN11IOPCIBridge10setInResetEb": "0xfffffe000ad7b4c8",
+  "__ZN11IOPCIBridge10superClassE": "0xfffffe00088ced90",
+  "__ZN11IOPCIBridge11firstBusNumEv": "0xfffffe000ad6f6e8",
+  "__ZN11IOPCIBridge11getAGPSpaceEP11IOAGPDevicePyS2_": "0xfffffe000ad73f34",
+  "__ZN11IOPCIBridge11linkRetrainEP11IOPCIDeviceb": "0xfffffe000ad7e9f4",
+  "__ZN11IOPCIBridge11pciMatchNubEP11IOPCIDeviceP12OSDictionaryPi": "0xfffffe000ad735f8",
+  "__ZN11IOPCIBridge11resetDeviceE22tIOPCIDeviceResetTypes24tIOPCIDeviceResetOptions": "0xfffffe000ad80264",
+  "__ZN11IOPCIBridge11tunnelsWaitEP11IOPCIDevice": "0xfffffe000ad69ce0",
+  "__ZN11IOPCIBridge12findMatchingEP10OSIterator17IOPCIAddressSpace": "0xfffffe000ad6dbcc",
+  "__ZN11IOPCIBridge12getAGPStatusEP11IOAGPDevicej": "0xfffffe000ad73ef8",
+  "__ZN11IOPCIBridge12removeDeviceEP11IOPCIDevicej": "0xfffffe000ad6e718",
+  "__ZN11IOPCIBridge13deferredProbeEP11IOPCIDevice": "0xfffffe000ad67fe4",
+  "__ZN11IOPCIBridge13initializeNubEP11IOPCIDeviceP12OSDictionary": "0xfffffe000ad6e360",
+  "__ZN11IOPCIBridge13newUserClientEP4taskPvjP12OSDictionaryPP12IOUserClient": "0xfffffe000ad7cc74",
+  "__ZN11IOPCIBridge13probeBusGatedEP14probeBusParams": "0xfffffe000ad70c8c",
+  "__ZN11IOPCIBridge13protectDeviceEP11IOPCIDevicejj": "0xfffffe000ad6fda4",
+  "__ZN11IOPCIBridge13restoreQEnterEP11IOPCIDevice": "0xfffffe000ad6b2f4",
+  "__ZN11IOPCIBridge13setPowerStateEmP9IOService": "0xfffffe000ad69cf0",
+  "__ZN11IOPCIBridge13setPropertiesEP8OSObject": "0xfffffe000ad7bbf4",
+  "__ZN11IOPCIBridge13setPropertiesEP8OSObject.cold.1": "0xfffffe000ada6848",
+  "__ZN11IOPCIBridge13waitForLinkUpEP11IOPCIDevice": "0xfffffe000ad7e208",
+  "__ZN11IOPCIBridge14constructRangeEP17IOPCIAddressSpaceyyP7OSArray": "0xfffffe000ad72384",
+  "__ZN11IOPCIBridge14constructRangeEP17IOPCIAddressSpaceyyP7OSArray.cold.1": "0xfffffe000ada6788",
+  "__ZN11IOPCIBridge14createAGPSpaceEP11IOAGPDevicejPyS2_": "0xfffffe000ad73ecc",
+  "__ZN11IOPCIBridge14resetAGPDeviceEP11IOAGPDevicej": "0xfffffe000ad73f24",
+  "__ZN11IOPCIBridge14restoreQRemoveEP11IOPCIDevice": "0xfffffe000ad6cf20",
+  "__ZN11IOPCIBridge15checkPropertiesEP11IOPCIDevice": "0xfffffe000ad6dc84",
+  "__ZN11IOPCIBridge15commitAGPMemoryEP11IOAGPDeviceP18IOMemoryDescriptoryj": "0xfffffe000ad73f04",
+  "__ZN11IOPCIBridge15destroyAGPSpaceEP11IOAGPDevice": "0xfffffe000ad73edc",
+  "__ZN11IOPCIBridge15findDeviceByBDFE17IOPCIAddressSpace": "0xfffffe000ad73e18",
+  "__ZN11IOPCIBridge15getNubResourcesEP9IOService": "0xfffffe000ad72c68",
+  "__ZN11IOPCIBridge15saveDeviceStateEP11IOPCIDevicej": "0xfffffe000ad6a554",
+  "__ZN11IOPCIBridge15warmResetEnableEv": "0xfffffe000ada64e4",
+  "__ZN11IOPCIBridge16addBridgeIORangeEyy": "0xfffffe000ad722ec",
+  "__ZN11IOPCIBridge16childPrefersMSIXEP11IOPCIDevice": "0xfffffe000ad6ff7c",
+  "__ZN11IOPCIBridge16deviceMemoryReadEP18IOMemoryDescriptoryPvy": "0xfffffe000ad7b4b8",
+  "__ZN11IOPCIBridge16deviceMemoryReadEP18IOMemoryDescriptoryS1_yy": "0xfffffe000ad7b4a8",
+  "__ZN11IOPCIBridge16getNubAddressingEP11IOPCIDevice": "0xfffffe000ad72c4c",
+  "__ZN11IOPCIBridge16hasBusLeadCTOBugEj": "0xfffffe000ad7e8fc",
+  "__ZN11IOPCIBridge16releaseAGPMemoryEP11IOAGPDeviceP18IOMemoryDescriptoryj": "0xfffffe000ad73f14",
+  "__ZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptions": "0xfffffe000ad7ee44",
+  "__ZN11IOPCIBridge16slotControlWriteEP11IOPCIDevicett": "0xfffffe000ad6a3fc",
+  "__ZN11IOPCIBridge16updateWakeReasonEP11IOPCIDevice": "0xfffffe000ad6e2ac",
+  "__ZN11IOPCIBridge16warmResetDisableEv": "0xfffffe000ada64c8",
+  "__ZN11IOPCIBridge17createEventSourceEP11IOPCIDeviceP8OSObjectPFvS3_P16IOPCIEventSourcePK10IOPCIEventEj": "0xfffffe000ad7b370",
+  "__ZN11IOPCIBridge17createEventSourceEP8OSObjectPFvS1_P16IOPCIEventSourcePK10IOPCIEventEj": "0xfffffe000ad7b264",
+  "__ZN11IOPCIBridge17findPCICapabilityE17IOPCIAddressSpacehPh": "0xfffffe000ad73acc",
+  "__ZN11IOPCIBridge17getChildResetTypeEP11IOPCIDevice": "0xfffffe000ad7e7ac",
+  "__ZN11IOPCIBridge17resolveInterruptsEP11IOPCIDevice": "0xfffffe000ad7ad2c",
+  "__ZN11IOPCIBridge17setDeviceASPMBitsEP11IOPCIDevicej": "0xfffffe000ad68d2c",
+  "__ZN11IOPCIBridge17setDeviceL1PMBitsEP11IOPCIDevicej": "0xfffffe000ad68e14",
+  "__ZN11IOPCIBridge17supportsWarmResetEv": "0xfffffe000ad7e718",
+  "__ZN11IOPCIBridge18compareAddressCellEjPjS0_": "0xfffffe000ad6d9e0",
+  "__ZN11IOPCIBridge18getDTNubAddressingEP11IOPCIDevice": "0xfffffe000ad729bc",
+  "__ZN11IOPCIBridge18kernelRequestProbeEP11IOPCIDevicej": "0xfffffe000ad6f708",
+  "__ZN11IOPCIBridge18restoreDeviceStateEP11IOPCIDevicej": "0xfffffe000ad6d838",
+  "__ZN11IOPCIBridge18restoreTunnelStateEP11IOPCIDevicejPb": "0xfffffe000ad6d008",
+  "__ZN11IOPCIBridge18setDeviceASPML1BitEP11IOPCIDevicej": "0xfffffe000ad68da0",
+  "__ZN11IOPCIBridge18setDeviceASPMStateEP11IOPCIDeviceP9IOServicej": "0xfffffe000ad6907c",
+  "__ZN11IOPCIBridge18setTargetLinkSpeedEP11IOPCIDevice15tIOPCILinkSpeed": "0xfffffe000ad7e98c",
+  "__ZN11IOPCIBridge18waitForDeviceReadyEP11IOPCIDevice": "0xfffffe000ad7e37c",
+  "__ZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicej": "0xfffffe000ad6b95c",
+  "__ZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicej.cold.1": "0xfffffe000ada6650",
+  "__ZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicej.cold.2": "0xfffffe000ada672c",
+  "__ZN11IOPCIBridge19constructPropertiesE17IOPCIAddressSpace": "0xfffffe000ad6e324",
+  "__ZN11IOPCIBridge19restoreMachineStateEjP11IOPCIDevice": "0xfffffe000ad69d98",
+  "__ZN11IOPCIBridge19restoreMachineStateEjP11IOPCIDevice.cold.1": "0xfffffe000ada6620",
+  "__ZN11IOPCIBridge19setDeviceCLKREQBitsEP11IOPCIDevicej": "0xfffffe000ad68cb8",
+  "__ZN11IOPCIBridge19setDevicePowerStateEP11IOPCIDevicejmm": "0xfffffe000ad69830",
+  "__ZN11IOPCIBridge19setDevicePowerStateEP11IOPCIDevicem": "0xfffffe000ad69d10",
+  "__ZN11IOPCIBridge19setDevicePowerStateEP11IOPCIDevicem.cold.1": "0xfffffe000ada65f0",
+  "__ZN11IOPCIBridge19spaceFromPropertiesEP12OSDictionaryP17IOPCIAddressSpace": "0xfffffe000ad6da24",
+  "__ZN11IOPCIBridge19spaceFromPropertiesEP15IORegistryEntryP17IOPCIAddressSpace": "0xfffffe000ad6dad4",
+  "__ZN11IOPCIBridge20addBridgeMemoryRangeEyyb": "0xfffffe000ad7230c",
+  "__ZN11IOPCIBridge20callPlatformFunctionEPK8OSSymbolbPvS3_S3_S3_": "0xfffffe000ad6d9b4",
+  "__ZN11IOPCIBridge20getAGPRangeAllocatorEP11IOAGPDevice": "0xfffffe000ad73eec",
+  "__ZN11IOPCIBridge20isSupportedLinkSpeedEP11IOPCIDevice15tIOPCILinkSpeed": "0xfffffe000ad7cc00",
+  "__ZN11IOPCIBridge20resolveMSIInterruptsEP9IOServiceP11IOPCIDevicejj": "0xfffffe000ad7adb8",
+  "__ZN11IOPCIBridge20waitForDartToQuiesceEP11IOPCIDevice": "0xfffffe000ad6e5d8",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge14Ev": "0xfffffe000ad67620",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge15Ev": "0xfffffe000ad67634",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge16Ev": "0xfffffe000ad67648",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge17Ev": "0xfffffe000ad6765c",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge18Ev": "0xfffffe000ad67670",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge19Ev": "0xfffffe000ad67684",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge20Ev": "0xfffffe000ad67698",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge21Ev": "0xfffffe000ad676ac",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge22Ev": "0xfffffe000ad676c0",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge23Ev": "0xfffffe000ad676d4",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge24Ev": "0xfffffe000ad676e8",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge25Ev": "0xfffffe000ad676fc",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge26Ev": "0xfffffe000ad67710",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge27Ev": "0xfffffe000ad67724",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge28Ev": "0xfffffe000ad67738",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge29Ev": "0xfffffe000ad6774c",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge30Ev": "0xfffffe000ad67760",
+  "__ZN11IOPCIBridge22_RESERVEDIOPCIBridge31Ev": "0xfffffe000ad67774",
+  "__ZN11IOPCIBridge22findDeviceByMemAddressEy": "0xfffffe000ad73e74",
+  "__ZN11IOPCIBridge23calculateL1PMParametersEP11IOPCIDeviceS1_": "0xfffffe000ad7014c",
+  "__ZN11IOPCIBridge23resolveLegacyInterruptsEP9IOServiceP11IOPCIDevice": "0xfffffe000ad7aeec",
+  "__ZN11IOPCIBridge24_restoreDeviceDependentsEP11IOPCIDevicejS1_": "0xfffffe000ad6d380",
+  "__ZN11IOPCIBridge24childClientCrashRecoveryEP11IOPCIDevice": "0xfffffe000ad7cc94",
+  "__ZN11IOPCIBridge24powerStateForDomainStateEm": "0xfffffe000ad684cc",
+  "__ZN11IOPCIBridge24updateLinkStatusPropertyEt": "0xfffffe000ad73cb0",
+  "__ZN11IOPCIBridge25constructCapabilitiesDictEP11IOPCIDevice": "0xfffffe000ad70964",
+  "__ZN11IOPCIBridge25extendedFindPCICapabilityE17IOPCIAddressSpacejPy": "0xfffffe000ad73be8",
+  "__ZN11IOPCIBridge25extendedFindPCICapabilityEP16IOPCIConfigEntryjPy": "0xfffffe000ad73c54",
+  "__ZN11IOPCIBridge25findThunderboltPortForNubEP11IOPCIDevice": "0xfffffe000ad6e83c",
+  "__ZN11IOPCIBridge25getSymbolFromCapabilityIDEj": "0xfffffe000ad703ec",
+  "__ZN11IOPCIBridge25matchNubWithPropertyTableEP9IOServiceP12OSDictionaryPi": "0xfffffe000ad73898",
+  "__ZN11IOPCIBridge26waitForTerminateThreadCallEP11thread_call": "0xfffffe000ad80094",
+  "__ZN11IOPCIBridge27maxCapabilityForDomainStateEm": "0xfffffe000ad68474",
+  "__ZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDevice": "0xfffffe000ad7ccfc",
+  "__ZN11IOPCIBridge31initialPowerStateForDomainStateEm": "0xfffffe000ad6849c",
+  "__ZN11IOPCIBridge32addBridgePrefetchableMemoryRangeEyy": "0xfffffe000ad72344",
+  "__ZN11IOPCIBridge32addBridgePrefetchableMemoryRangeEyyb": "0xfffffe000ad72364",
+  "__ZN11IOPCIBridge33getSymbolFromExtendedCapabilityIDEj": "0xfffffe000ad705bc",
+  "__ZN11IOPCIBridge4freeEv": "0xfffffe000ad68bdc",
+  "__ZN11IOPCIBridge4initEP12OSDictionary": "0xfffffe000ad68b7c",
+  "__ZN11IOPCIBridge4stopEP9IOService": "0xfffffe000ad68af4",
+  "__ZN11IOPCIBridge5startEP9IOService": "0xfffffe000ad684f4",
+  "__ZN11IOPCIBridge7isDTNubEP11IOPCIDevice": "0xfffffe000ad72c5c",
+  "__ZN11IOPCIBridge8busProbeEP11IOPCIDevicej": "0xfffffe000ad6f700",
+  "__ZN11IOPCIBridge8configOpEP14configOpParams": "0xfffffe000ad65de4",
+  "__ZN11IOPCIBridge8hotResetEP11IOPCIDevice": "0xfffffe000ad7e1a0",
+  "__ZN11IOPCIBridge8probeBusEP9IOServiceh": "0xfffffe000ad7223c",
+  "__ZN11IOPCIBridge8relocateEP11IOPCIDevicej": "0xfffffe000ad7333c",
+  "__ZN11IOPCIBridge9MetaClassC1Ev": "0xfffffe000ad66d38",
+  "__ZN11IOPCIBridge9MetaClassC2Ev": "0xfffffe000ad66db0",
+  "__ZN11IOPCIBridge9MetaClassD0Ev": "0xfffffe000ad804c0",
+  "__ZN11IOPCIBridge9MetaClassD1Ev": "0xfffffe000ad66d98",
+  "__ZN11IOPCIBridge9checkLinkEj": "0xfffffe000ad74314",
+  "__ZN11IOPCIBridge9configureEP9IOService": "0xfffffe000ad6d9d4",
+  "__ZN11IOPCIBridge9createNubEP12OSDictionary": "0xfffffe000ad6e330",
+  "__ZN11IOPCIBridge9enableLTREP11IOPCIDeviceb": "0xfffffe000ad69378",
+  "__ZN11IOPCIBridge9matchKeysEP11IOPCIDevicePKcjh": "0xfffffe000ad73400",
+  "__ZN11IOPCIBridge9metaClassE": "0xfffffe00088cd680",
+  "__ZN11IOPCIBridge9warmResetEv": "0xfffffe000ad7e724",
+  "__ZN11IOPCIBridgeC2EPK11OSMetaClass": "0xfffffe000ad6536c",
+  "__ZN11IOPCIBridgeD0Ev": "0xfffffe000ada64c0",
+  "__ZN11IOPCIBridgeD1Ev": "0xfffffe000ada64b8",
+  "__ZN11IOPCIBridgeD2Ev": "0xfffffe000ad653ac",
+  "__ZN11IOPCIBridgedlEPvm": "0xfffffe000ad67608",
+  "__ZN11IOPCIBridgenwEm": "0xfffffe000ad675f4",
+  "__ZN11IOPCIDevice10GetBARInfoEhPhPyS0_PFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada5ce0",
+  "__ZN11IOPCIDevice10Reset_ImplEjj": "0xfffffe000ad8f130",
+  "__ZN11IOPCIDevice10gMetaClassE": "0xfffffe000cc68130",
+  "__ZN11IOPCIDevice10handleOpenEP9IOServicejPv": "0xfffffe000ad898d4",
+  "__ZN11IOPCIDevice10prepareFLREv": "0xfffffe000ad8c108",
+  "__ZN11IOPCIDevice10superClassE": "0xfffffe00088cfea0",
+  "__ZN11IOPCIDevice11completeFLREv": "0xfffffe000ad8c200",
+  "__ZN11IOPCIDevice11configRead8E17IOPCIAddressSpaceh": "0xfffffe000ad85f14",
+  "__ZN11IOPCIDevice11configRead8Eh": "0xfffffe000ad86354",
+  "__ZN11IOPCIDevice11detachAboveEPK15IORegistryPlane": "0xfffffe000ad81a4c",
+  "__ZN11IOPCIDevice11handleCloseEP9IOServicej": "0xfffffe000ad89990",
+  "__ZN11IOPCIDevice11hasL1ErrataEPS_": "0xfffffe000ad893d8",
+  "__ZN11IOPCIDevice11setIOEnableEbb": "0xfffffe000ad87000",
+  "__ZN11IOPCIDevice11setPropertyEPK8OSStringP8OSObject": "0xfffffe000ad893b8",
+  "__ZN11IOPCIDevice11setPropertyEPK8OSSymbolP8OSObject": "0xfffffe000ad89398",
+  "__ZN11IOPCIDevice11setPropertyEPKcP8OSObject": "0xfffffe000ad8949c",
+  "__ZN11IOPCIDevice11setPropertyEPKcPvj": "0xfffffe000ad89730",
+  "__ZN11IOPCIDevice11setPropertyEPKcS1_": "0xfffffe000ad896d0",
+  "__ZN11IOPCIDevice11setPropertyEPKcb": "0xfffffe000ad896f0",
+  "__ZN11IOPCIDevice11setPropertyEPKcyj": "0xfffffe000ad89710",
+  "__ZN11IOPCIDevice11supportsFLREv": "0xfffffe000ad85a94",
+  "__ZN11IOPCIDevice12GetLinkSpeedEP14IOPCILinkSpeedPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada5f6c",
+  "__ZN11IOPCIDevice12Reset_InvokeE5IORPCP15OSMetaClassBasePFiS2_jjE": "0xfffffe000ada4eb0",
+  "__ZN11IOPCIDevice12SetASPMStateEjPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada62dc",
+  "__ZN11IOPCIDevice12SetLinkSpeedE14IOPCILinkSpeedbPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada5e54",
+  "__ZN11IOPCIDevice12configAccessEb": "0xfffffe000ad85fec",
+  "__ZN11IOPCIDevice12configRead16E17IOPCIAddressSpaceh": "0xfffffe000ad85e3c",
+  "__ZN11IOPCIDevice12configRead16Eh": "0xfffffe000ad861f4",
+  "__ZN11IOPCIDevice12configRead32E17IOPCIAddressSpaceh": "0xfffffe000ad85d6c",
+  "__ZN11IOPCIDevice12configRead32Eh": "0xfffffe000ad86098",
+  "__ZN11IOPCIDevice12configWrite8E17IOPCIAddressSpacehh": "0xfffffe000ad85f5c",
+  "__ZN11IOPCIDevice12configWrite8Ehh": "0xfffffe000ad863e0",
+  "__ZN11IOPCIDevice12getBusNumberEv": "0xfffffe000ad87050",
+  "__ZN11IOPCIDevice12getLinkSpeedEP15tIOPCILinkSpeed": "0xfffffe000ad8bb74",
+  "__ZN11IOPCIDevice12getResourcesEv": "0xfffffe000ad85478",
+  "__ZN11IOPCIDevice12initReservedEv": "0xfffffe000ad81b00",
+  "__ZN11IOPCIDevice12requestProbeEj": "0xfffffe000ad89750",
+  "__ZN11IOPCIDevice12setASPMStateEP9IOServicej": "0xfffffe000ad87e54",
+  "__ZN11IOPCIDevice12setLinkSpeedE15tIOPCILinkSpeedb": "0xfffffe000ad8bb3c",
+  "__ZN11IOPCIDevice13_MemoryAccessEyyyPyP9IOServicejPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada54ac",
+  "__ZN11IOPCIDevice13addPowerChildEP9IOService": "0xfffffe000ad834c8",
+  "__ZN11IOPCIDevice13configWrite16E17IOPCIAddressSpaceht": "0xfffffe000ad85e84",
+  "__ZN11IOPCIDevice13configWrite16Eht": "0xfffffe000ad86280",
+  "__ZN11IOPCIDevice13configWrite32E17IOPCIAddressSpacehj": "0xfffffe000ad85db4",
+  "__ZN11IOPCIDevice13configWrite32Ehj": "0xfffffe000ad86124",
+  "__ZN11IOPCIDevice13initiatePauseEv": "0xfffffe000ad8525c",
+  "__ZN11IOPCIDevice13matchLocationEP9IOService": "0xfffffe000ad872d0",
+  "__ZN11IOPCIDevice13newUserClientEP4taskPvjP12OSDictionaryPP12IOUserClient": "0xfffffe000ad898c4",
+  "__ZN11IOPCIDevice13protectDeviceEjj": "0xfffffe000ad89834",
+  "__ZN11IOPCIDevice13resetFunctionE24tIOPCIDeviceResetOptions": "0xfffffe000ad8c20c",
+  "__ZN11IOPCIDevice13resetNubStateEv": "0xfffffe000ad840ac",
+  "__ZN11IOPCIDevice13setConfigBitsEhjj": "0xfffffe000ad86e90",
+  "__ZN11IOPCIDevice13setPowerStateEmP9IOService": "0xfffffe000ad83598",
+  "__ZN11IOPCIDevice13setPropertiesEP8OSObject": "0xfffffe000ad891bc",
+  "__ZN11IOPCIDevice14_ManageSessionEP9IOServicebjPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada5048",
+  "__ZN11IOPCIDevice14handlePCIEventEP16IOPCIEventSourcePK10IOPCIEvent": "0xfffffe000ad813ec",
+  "__ZN11IOPCIDevice14ioDeviceMemoryEv": "0xfffffe000ad87298",
+  "__ZN11IOPCIDevice15GetBARInfo_ImplEhPhPyS0_": "0xfffffe000ad8e9d8",
+  "__ZN11IOPCIDevice15SaveDeviceStateEjPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada5ab8",
+  "__ZN11IOPCIDevice15detachFromChildEP15IORegistryEntryPK15IORegistryPlane": "0xfffffe000ad817fc",
+  "__ZN11IOPCIDevice15getDeviceNumberEv": "0xfffffe000ad8705c",
+  "__ZN11IOPCIDevice15saveDeviceStateEj": "0xfffffe000ad837d4",
+  "__ZN11IOPCIDevice15setMemoryEnableEb": "0xfffffe000ad86fa8",
+  "__ZN11IOPCIDevice15shouldSkipResetEv": "0xfffffe000ad817b0",
+  "__ZN11IOPCIDevice16deviceMemoryReadEhyPvhj": "0xfffffe000ad8a1cc",
+  "__ZN11IOPCIDevice16handleIOMMUEventEPvS0_S0_S0_": "0xfffffe000ad89f3c",
+  "__ZN11IOPCIDevice16lookupCapabilityEjPjPt": "0xfffffe000ad867a8",
+  "__ZN11IOPCIDevice16removePowerChildEP17IOPowerConnection": "0xfffffe000ad83530",
+  "__ZN11IOPCIDevice16setBusLeadEnableEb": "0xfffffe000ad86ef8",
+  "__ZN11IOPCIDevice16setConfigHandlerEPFiPvjPS_jES0_PS3_PS0_": "0xfffffe000ad8987c",
+  "__ZN11IOPCIDevice16setPCIPowerStateEhj": "0xfffffe000ad82960",
+  "__ZN11IOPCIDevice16updateWakeReasonEt": "0xfffffe000ad8280c",
+  "__ZN11IOPCIDevice17FindPCICapabilityEjyPyPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada55dc",
+  "__ZN11IOPCIDevice17GetBARInfo_InvokeE5IORPCP15OSMetaClassBasePFiS2_hPhPyS3_E": "0xfffffe000ada4bec",
+  "__ZN11IOPCIDevice17GetLinkSpeed_ImplEP14IOPCILinkSpeed": "0xfffffe000ad8f094",
+  "__ZN11IOPCIDevice17SetASPMState_ImplEj": "0xfffffe000ad8f138",
+  "__ZN11IOPCIDevice17SetLinkSpeed_ImplE14IOPCILinkSpeedb": "0xfffffe000ad8f044",
+  "__ZN11IOPCIDevice17createEventSourceEP8OSObjectPFvS1_P16IOPCIEventSourcePK10IOPCIEventEj": "0xfffffe000ad813a4",
+  "__ZN11IOPCIDevice17deviceMemoryRead8EhyPh": "0xfffffe000ad8b348",
+  "__ZN11IOPCIDevice17deviceMemoryRead8EhyPhj": "0xfffffe000ad8aef0",
+  "__ZN11IOPCIDevice17deviceMemoryWriteEhyyhj": "0xfffffe000ad8b354",
+  "__ZN11IOPCIDevice17findPCICapabilityEhPh": "0xfffffe000ad86cec",
+  "__ZN11IOPCIDevice17getFunctionNumberEv": "0xfffffe000ad8706c",
+  "__ZN11IOPCIDevice17reprobeThreadCallEP11thread_call": "0xfffffe000ad8bcc0",
+  "__ZN11IOPCIDevice17reprobeThreadCallEP11thread_call.cold.1": "0xfffffe000ada6878",
+  "__ZN11IOPCIDevice17setTunnelL1EnableEP9IOServiceb": "0xfffffe000ad81730",
+  "__ZN11IOPCIDevice17waitForPauseReadyEPv": "0xfffffe000ad84584",
+  "__ZN11IOPCIDevice18ClientCrashed_ImplEP9IOServicey": "0xfffffe000ad8cf48",
+  "__ZN11IOPCIDevice18RestoreDeviceStateEjPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada5bcc",
+  "__ZN11IOPCIDevice18SetProperties_ImplEP12OSDictionary": "0xfffffe000ad8c470",
+  "__ZN11IOPCIDevice18_MemoryAccess_ImplEyyyPyP9IOServicej": "0xfffffe000ad8d8c4",
+  "__ZN11IOPCIDevice18__CopyDeviceMemoryEyPP18IOMemoryDescriptorP9IOServiceb": "0xfffffe000ad8e078",
+  "__ZN11IOPCIDevice18configWrite8FilterEyh": "0xfffffe000ad85d2c",
+  "__ZN11IOPCIDevice18deviceMemoryRead16EhyPt": "0xfffffe000ad8b33c",
+  "__ZN11IOPCIDevice18deviceMemoryRead16EhyPtj": "0xfffffe000ad8aaac",
+  "__ZN11IOPCIDevice18deviceMemoryRead32EhyPj": "0xfffffe000ad8b330",
+  "__ZN11IOPCIDevice18deviceMemoryRead32EhyPjj": "0xfffffe000ad8a668",
+  "__ZN11IOPCIDevice18deviceMemoryRead64EhyPy": "0xfffffe000ad8b324",
+  "__ZN11IOPCIDevice18deviceMemoryRead64EhyPyj": "0xfffffe000ad8a224",
+  "__ZN11IOPCIDevice18deviceMemoryWrite8Ehyh": "0xfffffe000ad8bb30",
+  "__ZN11IOPCIDevice18deviceMemoryWrite8Ehyhj": "0xfffffe000ad8b93c",
+  "__ZN11IOPCIDevice18isDownstreamFacingEv": "0xfffffe000ad88790",
+  "__ZN11IOPCIDevice18kernelRequestProbeEj": "0xfffffe000ad897f4",
+  "__ZN11IOPCIDevice18matchPropertyTableEP12OSDictionary": "0xfffffe000ad8387c",
+  "__ZN11IOPCIDevice18matchPropertyTableEP12OSDictionaryPi": "0xfffffe000ad83ee4",
+  "__ZN11IOPCIDevice18restoreDeviceStateEj": "0xfffffe000ad83860",
+  "__ZN11IOPCIDevice18setBusMasterEnableEb": "0xfffffe000ad86f50",
+  "__ZN11IOPCIDevice18setPowerStateGatedEPmP9IOService": "0xfffffe000ad83714",
+  "__ZN11IOPCIDevice19ConfigureInterruptsEjjjjPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada60b0",
+  "__ZN11IOPCIDevice19GetLinkSpeed_InvokeE5IORPCP15OSMetaClassBasePFiS2_P14IOPCILinkSpeedE": "0xfffffe000ada4d58",
+  "__ZN11IOPCIDevice19SetASPMState_InvokeE5IORPCP15OSMetaClassBasePFiS2_jE": "0xfffffe000ada4f5c",
+  "__ZN11IOPCIDevice19SetLinkSpeed_InvokeE5IORPCP15OSMetaClassBasePFiS2_14IOPCILinkSpeedbE": "0xfffffe000ada4ca4",
+  "__ZN11IOPCIDevice19_ManageSession_ImplEP9IOServicebj": "0xfffffe000ad8cc80",
+  "__ZN11IOPCIDevice19configWrite16FilterEyt": "0xfffffe000ad85cec",
+  "__ZN11IOPCIDevice19configWrite32FilterEyj": "0xfffffe000ad85cb0",
+  "__ZN11IOPCIDevice19configureInterruptsEjjjj": "0xfffffe000ad88f18",
+  "__ZN11IOPCIDevice19deviceMemoryWrite16Ehyt": "0xfffffe000ad8bb24",
+  "__ZN11IOPCIDevice19deviceMemoryWrite16Ehytj": "0xfffffe000ad8b764",
+  "__ZN11IOPCIDevice19deviceMemoryWrite32Ehyj": "0xfffffe000ad8bb18",
+  "__ZN11IOPCIDevice19deviceMemoryWrite32Ehyjj": "0xfffffe000ad8b58c",
+  "__ZN11IOPCIDevice19deviceMemoryWrite64Ehyy": "0xfffffe000ad8bb0c",
+  "__ZN11IOPCIDevice19deviceMemoryWrite64Ehyyj": "0xfffffe000ad8b3b4",
+  "__ZN11IOPCIDevice19extendedConfigRead8Ey": "0xfffffe000ad8662c",
+  "__ZN11IOPCIDevice19getCloseCommandMaskEj": "0xfffffe000ad89964",
+  "__ZN11IOPCIDevice19launchReprobeThreadEv": "0xfffffe000ad8bbac",
+  "__ZN11IOPCIDevice19serializeLinkStatusEPvP11OSSerialize": "0xfffffe000ad887b0",
+  "__ZN11IOPCIDevice19setLatencyToleranceEjy": "0xfffffe000ad87ba8",
+  "__ZN11IOPCIDevice20GetBusDeviceFunctionEPhS0_S0_PFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada572c",
+  "__ZN11IOPCIDevice20SaveDeviceState_ImplEj": "0xfffffe000ad8e970",
+  "__ZN11IOPCIDevice20_MemoryAccess_InvokeE5IORPCP15OSMetaClassBasePFiS2_yyyPyP9IOServicejE": "0xfffffe000ada46ec",
+  "__ZN11IOPCIDevice20callPlatformFunctionEPK8OSSymbolbPvS3_S3_S3_": "0xfffffe000ad879b0",
+  "__ZN11IOPCIDevice20callPlatformFunctionEPKcbPvS2_S2_S2_": "0xfffffe000ad87ae8",
+  "__ZN11IOPCIDevice20extendedConfigRead16Ey": "0xfffffe000ad81228",
+  "__ZN11IOPCIDevice20extendedConfigRead32Ey": "0xfffffe000ad864b4",
+  "__ZN11IOPCIDevice20extendedConfigWrite8Eyh": "0xfffffe000ad866c8",
+  "__ZN11IOPCIDevice20isFunctionAccessibleEPS_": "0xfffffe000ad87f00",
+  "__ZN11IOPCIDevice21HasPCIPowerManagementEyPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada5890",
+  "__ZN11IOPCIDevice21_ManageSession_InvokeE5IORPCP15OSMetaClassBasePFiS2_P9IOServicebjE": "0xfffffe000ada43f8",
+  "__ZN11IOPCIDevice21_RESERVEDIOPCIDevice6Ev": "0xfffffe000ad80970",
+  "__ZN11IOPCIDevice21_RESERVEDIOPCIDevice7Ev": "0xfffffe000ad80984",
+  "__ZN11IOPCIDevice21_RESERVEDIOPCIDevice8Ev": "0xfffffe000ad80998",
+  "__ZN11IOPCIDevice21_RESERVEDIOPCIDevice9Ev": "0xfffffe000ad809ac",
+  "__ZN11IOPCIDevice21extendedConfigWrite16Eyt": "0xfffffe000ad812c4",
+  "__ZN11IOPCIDevice21extendedConfigWrite32Eyj": "0xfffffe000ad86550",
+  "__ZN11IOPCIDevice21hasPCIPowerManagementEj": "0xfffffe000ad872d8",
+  "__ZN11IOPCIDevice21republishTimerHandlerEP18IOTimerEventSource": "0xfffffe000ad84114",
+  "__ZN11IOPCIDevice22FindPCICapability_ImplEjyPy": "0xfffffe000ad8e798",
+  "__ZN11IOPCIDevice22SaveDeviceState_InvokeE5IORPCP15OSMetaClassBasePFiS2_jE": "0xfffffe000ada4a9c",
+  "__ZN11IOPCIDevice22_RESERVEDIOPCIDevice10Ev": "0xfffffe000ad809c0",
+  "__ZN11IOPCIDevice22_RESERVEDIOPCIDevice11Ev": "0xfffffe000ad809d4",
+  "__ZN11IOPCIDevice22_RESERVEDIOPCIDevice12Ev": "0xfffffe000ad809e8",
+  "__ZN11IOPCIDevice22_RESERVEDIOPCIDevice13Ev": "0xfffffe000ad809fc",
+  "__ZN11IOPCIDevice22_RESERVEDIOPCIDevice14Ev": "0xfffffe000ad80a10",
+  "__ZN11IOPCIDevice22_RESERVEDIOPCIDevice15Ev": "0xfffffe000ad80a24",
+  "__ZN11IOPCIDevice22powerStateWillChangeToEmmP9IOService": "0xfffffe000ad81eb8",
+  "__ZN11IOPCIDevice23RestoreDeviceState_ImplEj": "0xfffffe000ad8e9a4",
+  "__ZN11IOPCIDevice24ConfigureInterrupts_ImplEjjjj": "0xfffffe000ad8f0fc",
+  "__ZN11IOPCIDevice24EnablePCIPowerManagementEyPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada59a4",
+  "__ZN11IOPCIDevice24FindPCICapability_InvokeE5IORPCP15OSMetaClassBasePFiS2_jyPyE": "0xfffffe000ada47e4",
+  "__ZN11IOPCIDevice24enablePCIPowerManagementEj": "0xfffffe000ad87638",
+  "__ZN11IOPCIDevice24getDeviceMemoryWithIndexEj": "0xfffffe000ad8707c",
+  "__ZN11IOPCIDevice24powerStateForDomainStateEm": "0xfffffe000ad80a90",
+  "__ZN11IOPCIDevice25GetBusDeviceFunction_ImplEPhS0_S0_": "0xfffffe000ad8e808",
+  "__ZN11IOPCIDevice25RestoreDeviceState_InvokeE5IORPCP15OSMetaClassBasePFiS2_jE": "0xfffffe000ada4b44",
+  "__ZN11IOPCIDevice25extendedFindPCICapabilityEjPy": "0xfffffe000ad86dac",
+  "__ZN11IOPCIDevice25registerCrashNotificationEPF14IOPCIResetTypePvPS_ES1_": "0xfffffe000ad8f148",
+  "__ZN11IOPCIDevice26ConfigureInterrupts_InvokeE5IORPCP15OSMetaClassBasePFiS2_jjjjE": "0xfffffe000ada4e00",
+  "__ZN11IOPCIDevice26HasPCIPowerManagement_ImplEy": "0xfffffe000ad8e8f0",
+  "__ZN11IOPCIDevice26_CopyDeviceMemoryWithIndexEyPP18IOMemoryDescriptorP9IOServicePFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada5304",
+  "__ZN11IOPCIDevice27GetBusDeviceFunction_InvokeE5IORPCP15OSMetaClassBasePFiS2_PhS3_S3_E": "0xfffffe000ada4898",
+  "__ZN11IOPCIDevice27getDeviceMemoryWithRegisterEh": "0xfffffe000ad870f4",
+  "__ZN11IOPCIDevice27mapDeviceMemoryWithRegisterEhj": "0xfffffe000ad87200",
+  "__ZN11IOPCIDevice27maxCapabilityForDomainStateEm": "0xfffffe000ad80a38",
+  "__ZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOService": "0xfffffe000ad82020",
+  "__ZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOService_vfpthunk_": "0xfffffe000ad81fec",
+  "__ZN11IOPCIDevice27unregisterCrashNotificationEv": "0xfffffe000ad8f158",
+  "__ZN11IOPCIDevice28HasPCIPowerManagement_InvokeE5IORPCP15OSMetaClassBasePFiS2_yE": "0xfffffe000ada494c",
+  "__ZN11IOPCIDevice28_CopyWCDeviceMemoryWithIndexEyPP18IOMemoryDescriptorP9IOServicePFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada515c",
+  "__ZN11IOPCIDevice29EnablePCIPowerManagement_ImplEy": "0xfffffe000ad8e93c",
+  "__ZN11IOPCIDevice29copyAERErrorDescriptionForBitEbjPcm": "0xfffffe000ad8a0b8",
+  "__ZN11IOPCIDevice31EnablePCIPowerManagement_InvokeE5IORPCP15OSMetaClassBasePFiS2_yE": "0xfffffe000ada49f4",
+  "__ZN11IOPCIDevice31_CopyDeviceMemoryWithIndex_ImplEyPP18IOMemoryDescriptorP9IOService": "0xfffffe000ad8e780",
+  "__ZN11IOPCIDevice31initialPowerStateForDomainStateEm": "0xfffffe000ad80a60",
+  "__ZN11IOPCIDevice33_CopyDeviceMemoryWithIndex_InvokeE5IORPCP15OSMetaClassBasePFiS2_yPP18IOMemoryDescriptorP9IOServiceE": "0xfffffe000ada45ec",
+  "__ZN11IOPCIDevice33_CopyWCDeviceMemoryWithIndex_ImplEyPP18IOMemoryDescriptorP9IOService": "0xfffffe000ad8e78c",
+  "__ZN11IOPCIDevice35_CopyWCDeviceMemoryWithIndex_InvokeE5IORPCP15OSMetaClassBasePFiS2_yPP18IOMemoryDescriptorP9IOServiceE": "0xfffffe000ada44ec",
+  "__ZN11IOPCIDevice3flrEv": "0xfffffe000ad8c1a8",
+  "__ZN11IOPCIDevice4freeEv": "0xfffffe000ad81c2c",
+  "__ZN11IOPCIDevice4initEP12OSDictionary": "0xfffffe000ad81b64",
+  "__ZN11IOPCIDevice4initEP15IORegistryEntryPK15IORegistryPlane": "0xfffffe000ad81bc8",
+  "__ZN11IOPCIDevice5ResetEjjPFiP15OSMetaClassBase5IORPCE": "0xfffffe000ada61c8",
+  "__ZN11IOPCIDevice5resetE22tIOPCIDeviceResetTypes24tIOPCIDeviceResetOptions": "0xfffffe000ad85aa8",
+  "__ZN11IOPCIDevice6attachEP9IOService": "0xfffffe000ad80c60",
+  "__ZN11IOPCIDevice6detachEP9IOService": "0xfffffe000ad81458",
+  "__ZN11IOPCIDevice7ioRead8EtP11IOMemoryMap": "0xfffffe000ada0270",
+  "__ZN11IOPCIDevice8DispatchE5IORPC": "0xfffffe000ada3e18",
+  "__ZN11IOPCIDevice8ioRead16EtP11IOMemoryMap": "0xfffffe000ada0204",
+  "__ZN11IOPCIDevice8ioRead32EtP11IOMemoryMap": "0xfffffe000ada0198",
+  "__ZN11IOPCIDevice8ioWrite8EthP11IOMemoryMap": "0xfffffe000ada03d4",
+  "__ZN11IOPCIDevice8relocateEj": "0xfffffe000ad89868",
+  "__ZN11IOPCIDevice9MetaClass8DispatchE5IORPC": "0xfffffe000ada5004",
+  "__ZN11IOPCIDevice9MetaClassC1Ev": "0xfffffe000ad806a8",
+  "__ZN11IOPCIDevice9MetaClassC2Ev": "0xfffffe000ad807ec",
+  "__ZN11IOPCIDevice9MetaClassD0Ev": "0xfffffe000ad8f798",
+  "__ZN11IOPCIDevice9MetaClassD1Ev": "0xfffffe000ad806f4",
+  "__ZN11IOPCIDevice9_DispatchEPS_5IORPC": "0xfffffe000ada3e48",
+  "__ZN11IOPCIDevice9checkLinkEj": "0xfffffe000ad827d4",
+  "__ZN11IOPCIDevice9enableACSEPS_b": "0xfffffe000ad87de4",
+  "__ZN11IOPCIDevice9enableLTREPS_b": "0xfffffe000ad87b08",
+  "__ZN11IOPCIDevice9ioWrite16EttP11IOMemoryMap": "0xfffffe000ada0358",
+  "__ZN11IOPCIDevice9ioWrite32EtjP11IOMemoryMap": "0xfffffe000ada02dc",
+  "__ZN11IOPCIDevice9metaClassE": "0xfffffe00088cfe98",
+  "__ZN11IOPCIDeviceC1EPK11OSMetaClass": "0xfffffe000ad80734",
+  "__ZN11IOPCIDeviceC1Ev": "0xfffffe000ad808b8",
+  "__ZN11IOPCIDeviceC2EPK11OSMetaClass": "0xfffffe000ad806fc",
+  "__ZN11IOPCIDeviceC2Ev": "0xfffffe000ad80914",
+  "__ZN11IOPCIDeviceD0Ev": "0xfffffe000ad8077c",
+  "__ZN11IOPCIDeviceD1Ev": "0xfffffe000ad80774",
+  "__ZN11IOPCIDeviceD2Ev": "0xfffffe000ad8076c",
+  "__ZN11IOPCIDevicedlEPvm": "0xfffffe000ad807c4",
+  "__ZN11IOPCIDevicenwEm": "0xfffffe000ad808a4",
+  "__ZN15IOPCI2PCIBridge10gMetaClassE": "0xfffffe000cc680e0",
+  "__ZN15IOPCI2PCIBridge10lastBusNumEv": "0xfffffe000ad7aaf0",
+  "__ZN15IOPCI2PCIBridge10publishNubEP11IOPCIDevicej": "0xfffffe000ad7acb0",
+  "__ZN15IOPCI2PCIBridge10superClassE": "0xfffffe00088cef08",
+  "__ZN15IOPCI2PCIBridge10timerProbeEP18IOTimerEventSource": "0xfffffe000ad77438",
+  "__ZN15IOPCI2PCIBridge11configRead8E17IOPCIAddressSpaceh": "0xfffffe000ad7ac00",
+  "__ZN15IOPCI2PCIBridge11firstBusNumEv": "0xfffffe000ad7aae0",
+  "__ZN15IOPCI2PCIBridge12configRead16E17IOPCIAddressSpaceh": "0xfffffe000ad7ab88",
+  "__ZN15IOPCI2PCIBridge12configRead32E17IOPCIAddressSpaceh": "0xfffffe000ad7ab10",
+  "__ZN15IOPCI2PCIBridge12configWrite8E17IOPCIAddressSpacehh": "0xfffffe000ad7ac3c",
+  "__ZN15IOPCI2PCIBridge12getLinkSpeedEP15tIOPCILinkSpeed": "0xfffffe000ad7ede8",
+  "__ZN15IOPCI2PCIBridge12requestProbeEj": "0xfffffe000ad78ef4",
+  "__ZN15IOPCI2PCIBridge12setLinkSpeedE15tIOPCILinkSpeedb": "0xfffffe000ad7ec84",
+  "__ZN15IOPCI2PCIBridge13addPowerChildEP9IOService": "0xfffffe000ad65b74",
+  "__ZN15IOPCI2PCIBridge13configWrite16E17IOPCIAddressSpaceht": "0xfffffe000ad7abc4",
+  "__ZN15IOPCI2PCIBridge13configWrite32E17IOPCIAddressSpacehj": "0xfffffe000ad7ab4c",
+  "__ZN15IOPCI2PCIBridge13setPowerStateEmP9IOService": "0xfffffe000ad79a4c",
+  "__ZN15IOPCI2PCIBridge14getBridgeSpaceEv": "0xfffffe000ad7ab00",
+  "__ZN15IOPCI2PCIBridge14handleAEREventEb": "0xfffffe000ad74c68",
+  "__ZN15IOPCI2PCIBridge14ioDeviceMemoryEv": "0xfffffe000ad7ac78",
+  "__ZN15IOPCI2PCIBridge14startBootDeferEP9IOService": "0xfffffe000ad6fb34",
+  "__ZN15IOPCI2PCIBridge15attnButtonTimerEP18IOTimerEventSource": "0xfffffe000ad77480",
+  "__ZN15IOPCI2PCIBridge15dllscEventTimerEP18IOTimerEventSource": "0xfffffe000ad77c34",
+  "__ZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourcei": "0xfffffe000ad7529c",
+  "__ZN15IOPCI2PCIBridge15saveBridgeStateEv": "0xfffffe000ad7aad0",
+  "__ZN15IOPCI2PCIBridge15saveDeviceStateEP11IOPCIDevicej": "0xfffffe000ad7a584",
+  "__ZN15IOPCI2PCIBridge16adjustPowerStateEm": "0xfffffe000ad7a3bc",
+  "__ZN15IOPCI2PCIBridge16removePowerChildEP17IOPowerConnection": "0xfffffe000ad65bc0",
+  "__ZN15IOPCI2PCIBridge17createEventSourceEP11IOPCIDeviceP8OSObjectPFvS3_P16IOPCIEventSourcePK10IOPCIEventEj": "0xfffffe000ad7b3d4",
+  "__ZN15IOPCI2PCIBridge17detectLinkPartnerEv": "0xfffffe000ad78efc",
+  "__ZN15IOPCI2PCIBridge17enqueueIOPCIEventEP11IOPCIDevicejP10IOPCIEventb": "0xfffffe000ad74ac4",
+  "__ZN15IOPCI2PCIBridge17setTunnelL1EnableEP11IOPCIDeviceP9IOServiceb": "0xfffffe000ad693e0",
+  "__ZN15IOPCI2PCIBridge18restoreBridgeStateEv": "0xfffffe000ad7aad8",
+  "__ZN15IOPCI2PCIBridge18setDeviceASPMStateEP11IOPCIDeviceP9IOServicej": "0xfffffe000ad69178",
+  "__ZN15IOPCI2PCIBridge18setPowerStateGatedEPmP9IOService": "0xfffffe000ad79c0c",
+  "__ZN15IOPCI2PCIBridge18systemWillShutdownEj": "0xfffffe000ad67b5c",
+  "__ZN15IOPCI2PCIBridge20enqueueAERIOPCIEventEP11IOPCIDevicejjbP10IOPCIEventb": "0xfffffe000ad74c44",
+  "__ZN15IOPCI2PCIBridge21powerStateDidChangeToEmmP9IOService": "0xfffffe000ad79f24",
+  "__ZN15IOPCI2PCIBridge21startBridgeInterruptsEP9IOService": "0xfffffe000ad78644",
+  "__ZN15IOPCI2PCIBridge22constructAERIOPCIEventEP11IOPCIDevicebP10IOPCIEventPjS4_S4_": "0xfffffe000ad74834",
+  "__ZN15IOPCI2PCIBridge22enableBridgeInterruptsEv": "0xfffffe000ad787ec",
+  "__ZN15IOPCI2PCIBridge23attnButtonHandlerFinishEP11thread_call": "0xfffffe000ad77a24",
+  "__ZN15IOPCI2PCIBridge23disableBridgeInterruptsEv": "0xfffffe000ad67bc8",
+  "__ZN15IOPCI2PCIBridge24allocateBridgeInterruptsEP9IOService": "0xfffffe000ad78588",
+  "__ZN15IOPCI2PCIBridge25_RESERVEDIOPCI2PCIBridge1Ev": "0xfffffe000ad7420c",
+  "__ZN15IOPCI2PCIBridge25_RESERVEDIOPCI2PCIBridge2Ev": "0xfffffe000ad74220",
+  "__ZN15IOPCI2PCIBridge25_RESERVEDIOPCI2PCIBridge3Ev": "0xfffffe000ad74234",
+  "__ZN15IOPCI2PCIBridge25_RESERVEDIOPCI2PCIBridge4Ev": "0xfffffe000ad74248",
+  "__ZN15IOPCI2PCIBridge25_RESERVEDIOPCI2PCIBridge5Ev": "0xfffffe000ad7425c",
+  "__ZN15IOPCI2PCIBridge25_RESERVEDIOPCI2PCIBridge6Ev": "0xfffffe000ad74270",
+  "__ZN15IOPCI2PCIBridge25_RESERVEDIOPCI2PCIBridge7Ev": "0xfffffe000ad74284",
+  "__ZN15IOPCI2PCIBridge25_RESERVEDIOPCI2PCIBridge8Ev": "0xfffffe000ad74298",
+  "__ZN15IOPCI2PCIBridge4freeEv": "0xfffffe000ad7aac8",
+  "__ZN15IOPCI2PCIBridge4stopEP9IOService": "0xfffffe000ad7a6fc",
+  "__ZN15IOPCI2PCIBridge5probeEP9IOServicePi": "0xfffffe000ad742ac",
+  "__ZN15IOPCI2PCIBridge5startEP9IOService": "0xfffffe000ad77d5c",
+  "__ZN15IOPCI2PCIBridge8busProbeEP11IOPCIDevicej": "0xfffffe000ad76a88",
+  "__ZN15IOPCI2PCIBridge8probeBusEP9IOServiceh": "0xfffffe000ad78ba8",
+  "__ZN15IOPCI2PCIBridge9MetaClassC1Ev": "0xfffffe000ad73f44",
+  "__ZN15IOPCI2PCIBridge9MetaClassC2Ev": "0xfffffe000ad74088",
+  "__ZN15IOPCI2PCIBridge9MetaClassD0Ev": "0xfffffe000ad804c8",
+  "__ZN15IOPCI2PCIBridge9MetaClassD1Ev": "0xfffffe000ad73f90",
+  "__ZN15IOPCI2PCIBridge9checkLinkEj": "0xfffffe000ad74320",
+  "__ZN15IOPCI2PCIBridge9configureEP9IOService": "0xfffffe000ad780a0",
+  "__ZN15IOPCI2PCIBridge9configureEP9IOService.cold.1": "0xfffffe000ada67b8",
+  "__ZN15IOPCI2PCIBridge9configureEP9IOService.cold.2": "0xfffffe000ada67e8",
+  "__ZN15IOPCI2PCIBridge9enableLTREP11IOPCIDeviceb": "0xfffffe000ad69384",
+  "__ZN15IOPCI2PCIBridge9metaClassE": "0xfffffe00088ceec0",
+  "__ZN15IOPCI2PCIBridgeC1EPK11OSMetaClass": "0xfffffe000ad73fd0",
+  "__ZN15IOPCI2PCIBridgeC1Ev": "0xfffffe000ad74154",
+  "__ZN15IOPCI2PCIBridgeC2EPK11OSMetaClass": "0xfffffe000ad73f98",
+  "__ZN15IOPCI2PCIBridgeC2Ev": "0xfffffe000ad741b0",
+  "__ZN15IOPCI2PCIBridgeD0Ev": "0xfffffe000ad74018",
+  "__ZN15IOPCI2PCIBridgeD1Ev": "0xfffffe000ad74010",
+  "__ZN15IOPCI2PCIBridgeD2Ev": "0xfffffe000ad74008",
+  "__ZN15IOPCI2PCIBridgedlEPvm": "0xfffffe000ad74060",
+  "__ZN15IOPCI2PCIBridgenwEm": "0xfffffe000ad74140",
+  "__ZN15IOPCIHostBridge10gMetaClassE": "0xfffffe000cc68090",
+  "__ZN15IOPCIHostBridge10superClassE": "0xfffffe00088cd6b0",
+  "__ZN15IOPCIHostBridge12getLinkSpeedEP15tIOPCILinkSpeed": "0xfffffe000ad804b0",
+  "__ZN15IOPCIHostBridge12setLinkSpeedE15tIOPCILinkSpeedb": "0xfffffe000ad804a0",
+  "__ZN15IOPCIHostBridge13probeRootPortE17IOPCIAddressSpace": "0xfffffe000ad65ccc",
+  "__ZN15IOPCIHostBridge14childPublishedEPvP9IOServiceP10IONotifier": "0xfffffe000ad65640",
+  "__ZN15IOPCIHostBridge20allChildrenPoweredOnEv": "0xfffffe000ad65c0c",
+  "__ZN15IOPCIHostBridge4freeEv": "0xfffffe000ad65aa0",
+  "__ZN15IOPCIHostBridge5probeEP9IOServicePi": "0xfffffe000ad65448",
+  "__ZN15IOPCIHostBridge5probeEP9IOServicePi.cold.1": "0xfffffe000ada65c0",
+  "__ZN15IOPCIHostBridge5startEP9IOService": "0xfffffe000ad65558",
+  "__ZN15IOPCIHostBridge9MetaClassC1Ev": "0xfffffe000ad652e0",
+  "__ZN15IOPCIHostBridge9MetaClassC2Ev": "0xfffffe000ad653c4",
+  "__ZN15IOPCIHostBridge9MetaClassD0Ev": "0xfffffe000ad80498",
+  "__ZN15IOPCIHostBridge9MetaClassD1Ev": "0xfffffe000ad6532c",
+  "__ZN15IOPCIHostBridge9configureEP9IOService": "0xfffffe000ad65b30",
+  "__ZN15IOPCIHostBridge9metaClassE": "0xfffffe00088cd6a8",
+  "__ZN15IOPCIHostBridgeC2EPK11OSMetaClass": "0xfffffe000ad65334",
+  "__ZN15IOPCIHostBridgeD0Ev": "0xfffffe000ada64b0",
+  "__ZN15IOPCIHostBridgeD1Ev": "0xfffffe000ada64a8",
+  "__ZN15IOPCIHostBridgeD2Ev": "0xfffffe000ad653a4",
+  "__ZN15IOPCIHostBridgedlEPvm": "0xfffffe000ad65430",
+  "__ZN15IOPCIHostBridgenwEm": "0xfffffe000ad6541c",
+  "__ZN16IOPCIEventSource10gMetaClassE": "0xfffffe000cc68108",
+  "__ZN16IOPCIEventSource10superClassE": "0xfffffe00088cfb98",
+  "__ZN16IOPCIEventSource12checkForWorkEv": "0xfffffe000ad7bad0",
+  "__ZN16IOPCIEventSource17getHostBridgeDataEv": "0xfffffe000ad7b7a0",
+  "__ZN16IOPCIEventSource17getHostBridgeDataEv.cold.1": "0xfffffe000ada6818",
+  "__ZN16IOPCIEventSource4freeEv": "0xfffffe000ad7b818",
+  "__ZN16IOPCIEventSource6enableEv": "0xfffffe000ad7b948",
+  "__ZN16IOPCIEventSource7disableEv": "0xfffffe000ad7b9f8",
+  "__ZN16IOPCIEventSource9MetaClassC1Ev": "0xfffffe000ad7b4d8",
+  "__ZN16IOPCIEventSource9MetaClassC2Ev": "0xfffffe000ad7b61c",
+  "__ZN16IOPCIEventSource9MetaClassD0Ev": "0xfffffe000ad804d0",
+  "__ZN16IOPCIEventSource9MetaClassD1Ev": "0xfffffe000ad7b524",
+  "__ZN16IOPCIEventSource9metaClassE": "0xfffffe00088cfb90",
+  "__ZN16IOPCIEventSourceC1EPK11OSMetaClass": "0xfffffe000ad7b564",
+  "__ZN16IOPCIEventSourceC1Ev": "0xfffffe000ad7b6e8",
+  "__ZN16IOPCIEventSourceC2EPK11OSMetaClass": "0xfffffe000ad7b52c",
+  "__ZN16IOPCIEventSourceC2Ev": "0xfffffe000ad7b744",
+  "__ZN16IOPCIEventSourceD0Ev": "0xfffffe000ad7b5ac",
+  "__ZN16IOPCIEventSourceD1Ev": "0xfffffe000ad7b5a4",
+  "__ZN16IOPCIEventSourceD2Ev": "0xfffffe000ad7b59c",
+  "__ZN16IOPCIEventSourcedlEPvm": "0xfffffe000ad7b5f4",
+  "__ZN16IOPCIEventSourcenwEm": "0xfffffe000ad7b6d4",
+  "__ZN17IOPCIConfigurator10createRootEv": "0xfffffe000ad8fb38",
+  "__ZN17IOPCIConfigurator10gMetaClassE": "0xfffffe000cc68180",
+  "__ZN17IOPCIConfigurator10superClassE": "0xfffffe00088d18a8",
+  "__ZN17IOPCIConfigurator11configRead8EP16IOPCIConfigEntryjP17IOPCIAddressSpace": "0xfffffe000ad97e30",
+  "__ZN17IOPCIConfigurator11doConfigureEj": "0xfffffe000ad9c794",
+  "__ZN17IOPCIConfigurator11markChangedEP16IOPCIConfigEntry": "0xfffffe000ad93d38",
+  "__ZN17IOPCIConfigurator11retrainLinkEP16IOPCIConfigEntry": "0xfffffe000ad95894",
+  "__ZN17IOPCIConfigurator11treeInStateEP16IOPCIConfigEntryjj": "0xfffffe000ad9d654",
+  "__ZN17IOPCIConfigurator12allocateProcEPvP16IOPCIConfigEntry": "0xfffffe000ad9c590",
+  "__ZN17IOPCIConfigurator12configAccessEP16IOPCIConfigEntryb": "0xfffffe000ad9fef0",
+  "__ZN17IOPCIConfigurator12configAccessEP16IOPCIConfigEntryjjPv": "0xfffffe000ada00b8",
+  "__ZN17IOPCIConfigurator12configRead16EP16IOPCIConfigEntryjP17IOPCIAddressSpace": "0xfffffe000ad9212c",
+  "__ZN17IOPCIConfigurator12configRead32EP16IOPCIConfigEntryjP17IOPCIAddressSpace": "0xfffffe000ad922b0",
+  "__ZN17IOPCIConfigurator12configWrite8EP16IOPCIConfigEntryjhP17IOPCIAddressSpace": "0xfffffe000ad9fe2c",
+  "__ZN17IOPCIConfigurator12matchDTEntryEP15IORegistryEntryPv": "0xfffffe000ad9331c",
+  "__ZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridge": "0xfffffe000ad912cc",
+  "__ZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridge.cold.1": "0xfffffe000ada68b4",
+  "__ZN17IOPCIConfigurator13bootResetProcEPvP16IOPCIConfigEntry": "0xfffffe000ad9c348",
+  "__ZN17IOPCIConfigurator13bridgeScanBusEP16IOPCIConfigEntryh": "0xfffffe000ad95978",
+  "__ZN17IOPCIConfigurator13configWrite16EP16IOPCIConfigEntryjtP17IOPCIAddressSpace": "0xfffffe000ad921ec",
+  "__ZN17IOPCIConfigurator13configWrite32EP16IOPCIConfigEntryjjP17IOPCIAddressSpace": "0xfffffe000ad95420",
+  "__ZN17IOPCIConfigurator13disableAccessEP16IOPCIConfigEntryb": "0xfffffe000ad99750",
+  "__ZN17IOPCIConfigurator13restoreAccessEP16IOPCIConfigEntryt": "0xfffffe000ad997b4",
+  "__ZN17IOPCIConfigurator13waitForLinkUpEP16IOPCIConfigEntry": "0xfffffe000ad95570",
+  "__ZN17IOPCIConfigurator14bridgeAddChildEP16IOPCIConfigEntryS1_": "0xfffffe000ad92370",
+  "__ZN17IOPCIConfigurator14bridgeGetRangeEP16IOPCIConfigEntryj": "0xfffffe000ad97284",
+  "__ZN17IOPCIConfigurator15bridgeDeadChildEP16IOPCIConfigEntryS1_": "0xfffffe000ad9609c",
+  "__ZN17IOPCIConfigurator15endpointPresentEP16IOPCIConfigEntry": "0xfffffe000ad954e4",
+  "__ZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpace": "0xfffffe000ad96244",
+  "__ZN17IOPCIConfigurator17bridgeFinishProbeEP16IOPCIConfigEntry": "0xfffffe000ad93df4",
+  "__ZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryj": "0xfffffe000ad98904",
+  "__ZN17IOPCIConfigurator17bridgeRemoveChildEP16IOPCIConfigEntryS1_": "0xfffffe000ad91d34",
+  "__ZN17IOPCIConfigurator17bridgeRemoveChildEP16IOPCIConfigEntryS1_.cold.1": "0xfffffe000ada68e4",
+  "__ZN17IOPCIConfigurator17bridgeRetrainMaskEP16IOPCIConfigEntry": "0xfffffe000ad9985c",
+  "__ZN17IOPCIConfigurator17deleteConfigEntryEP16IOPCIConfigEntry": "0xfffffe000ad972e4",
+  "__ZN17IOPCIConfigurator17deviceProbeRangesEP16IOPCIConfigEntryj": "0xfffffe000ad9874c",
+  "__ZN17IOPCIConfigurator17findPCICapabilityEP15IORegistryEntry17IOPCIAddressSpacejPj": "0xfffffe000ad991a8",
+  "__ZN17IOPCIConfigurator17findPCICapabilityEP16IOPCIConfigEntryjPj": "0xfffffe000ad97ef0",
+  "__ZN17IOPCIConfigurator17logAllocatorRangeEP16IOPCIConfigEntryP10IOPCIRangec": "0xfffffe000ad9d21c",
+  "__ZN17IOPCIConfigurator17rangeListContainsEP10IOPCIRangey": "0xfffffe000ad8fd60",
+  "__ZN17IOPCIConfigurator17safeProbeCallbackEPv": "0xfffffe000ad99204",
+  "__ZN17IOPCIConfigurator17writeLatencyTimerEP16IOPCIConfigEntry": "0xfffffe000ad9fb94",
+  "__ZN17IOPCIConfigurator18IOPCIIsHotplugPortEP16IOPCIConfigEntry": "0xfffffe000ad932a8",
+  "__ZN17IOPCIConfigurator18applyConfigurationEP16IOPCIConfigEntryjb": "0xfffffe000ad9d754",
+  "__ZN17IOPCIConfigurator18bridgeMoveChildrenEP16IOPCIConfigEntryS1_j": "0xfffffe000ad979f0",
+  "__ZN17IOPCIConfigurator18bridgeMoveChildrenEP16IOPCIConfigEntryS1_j.cold.1": "0xfffffe000ada6990",
+  "__ZN17IOPCIConfigurator18bridgeMoveChildrenEP16IOPCIConfigEntryS1_j.cold.2": "0xfffffe000ada69c0",
+  "__ZN17IOPCIConfigurator18bridgeMoveChildrenEP16IOPCIConfigEntryS1_j.cold.3": "0xfffffe000ada69f0",
+  "__ZN17IOPCIConfigurator18cardbusProbeRangesEP16IOPCIConfigEntryj": "0xfffffe000ad990fc",
+  "__ZN17IOPCIConfigurator18checkCacheLineSizeEP16IOPCIConfigEntry": "0xfffffe000ad980c0",
+  "__ZN17IOPCIConfigurator18findEntryByAddressEP15IORegistryEntryy": "0xfffffe000ad8fee8",
+  "__ZN17IOPCIConfigurator19bridgeMarkChildDeadEP16IOPCIConfigEntryS1_": "0xfffffe000ad97628",
+  "__ZN17IOPCIConfigurator19bridgeProbeBusRangeEP16IOPCIConfigEntryj": "0xfffffe000ad997c8",
+  "__ZN17IOPCIConfigurator19constructPropertiesEP16IOPCIConfigEntry": "0xfffffe000ad92958",
+  "__ZN17IOPCIConfigurator20bridgeTotalResourcesEP16IOPCIConfigEntryj": "0xfffffe000ad99fcc",
+  "__ZN17IOPCIConfigurator20calculateTopologyMPSEP16IOPCIConfigEntry": "0xfffffe000ad93900",
+  "__ZN17IOPCIConfigurator22bridgeProbeChildRangesEP16IOPCIConfigEntryj": "0xfffffe000ad98354",
+  "__ZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryj": "0xfffffe000ad9a900",
+  "__ZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryj.cold.1": "0xfffffe000ada6a0c",
+  "__ZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryj.cold.2": "0xfffffe000ada6a28",
+  "__ZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryj.cold.3": "0xfffffe000ada6a44",
+  "__ZN17IOPCIConfigurator23bridgeConnectDeviceTreeEP16IOPCIConfigEntry": "0xfffffe000ad937f8",
+  "__ZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjb": "0xfffffe000ad9dfa8",
+  "__ZN17IOPCIConfigurator24bridgeFinalizeConfigProcEPvP16IOPCIConfigEntry": "0xfffffe000ad9cd90",
+  "__ZN17IOPCIConfigurator24deviceApplyConfigurationEP16IOPCIConfigEntryjb": "0xfffffe000ad9d868",
+  "__ZN17IOPCIConfigurator24domainFinalizeConfigProcEPvP16IOPCIConfigEntry": "0xfffffe000ad9d1ec",
+  "__ZN17IOPCIConfigurator24probeBaseAddressRegisterEP16IOPCIConfigEntryjj": "0xfffffe000ad99218",
+  "__ZN17IOPCIConfigurator25bridgeConstructDeviceTreeEPvP16IOPCIConfigEntry": "0xfffffe000ad946b4",
+  "__ZN17IOPCIConfigurator27bridgeDeallocateChildRangesEP16IOPCIConfigEntryS1_": "0xfffffe000ad97138",
+  "__ZN17IOPCIConfigurator27bridgeDeallocateChildRangesEP16IOPCIConfigEntryS1_.cold.1": "0xfffffe000ada6914",
+  "__ZN17IOPCIConfigurator27bridgeDeallocateChildRangesEP16IOPCIConfigEntryS1_.cold.2": "0xfffffe000ada6944",
+  "__ZN17IOPCIConfigurator27bridgeDeallocateChildRangesEP16IOPCIConfigEntryS1_.cold.3": "0xfffffe000ada6974",
+  "__ZN17IOPCIConfigurator28safeProbeBaseAddressRegisterEP16IOPCIConfigEntryjjb": "0xfffffe000ad99654",
+  "__ZN17IOPCIConfigurator29constructAddressingPropertiesEP16IOPCIConfigEntryP12OSDictionary": "0xfffffe000ad923f4",
+  "__ZN17IOPCIConfigurator4freeEv": "0xfffffe000ad923d8",
+  "__ZN17IOPCIConfigurator4initEP10IOWorkLoopjj": "0xfffffe000ad8fa70",
+  "__ZN17IOPCIConfigurator6maskUREP16IOPCIConfigEntryb": "0xfffffe000ad952b0",
+  "__ZN17IOPCIConfigurator7iterateEPKcMS_FiPvP16IOPCIConfigEntryES6_S2_": "0xfffffe000ad9c8c8",
+  "__ZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_": "0xfffffe000ad904c4",
+  "__ZN17IOPCIConfigurator8scanProcEPvP16IOPCIConfigEntry": "0xfffffe000ad99a00",
+  "__ZN17IOPCIConfigurator9MetaClassC1Ev": "0xfffffe000ad8f87c",
+  "__ZN17IOPCIConfigurator9MetaClassC2Ev": "0xfffffe000ad8f87c",
+  "__ZN17IOPCIConfigurator9MetaClassD0Ev": "0xfffffe000ada00e4",
+  "__ZN17IOPCIConfigurator9MetaClassD1Ev": "0xfffffe000ad8f8c8",
+  "__ZN17IOPCIConfigurator9configureEj": "0xfffffe000ad92040",
+  "__ZN17IOPCIConfigurator9findEntryEP15IORegistryEntry17IOPCIAddressSpace": "0xfffffe000ad8fc24",
+  "__ZN17IOPCIConfigurator9metaClassE": "0xfffffe00088d18a0",
+  "__ZN17IOPCIConfigurator9totalProcEPvP16IOPCIConfigEntry": "0xfffffe000ad9c528",
+  "__ZN17IOPCIConfiguratorC1EPK11OSMetaClass": "0xfffffe000ad8f8d0",
+  "__ZN17IOPCIConfiguratorC1Ev": "0xfffffe000ad8fa10",
+  "__ZN17IOPCIConfiguratorC2EPK11OSMetaClass": "0xfffffe000ad8f8d0",
+  "__ZN17IOPCIConfiguratorC2Ev": "0xfffffe000ad8fa10",
+  "__ZN17IOPCIConfiguratorD0Ev": "0xfffffe000ad8f91c",
+  "__ZN17IOPCIConfiguratorD1Ev": "0xfffffe000ad8f914",
+  "__ZN17IOPCIConfiguratorD2Ev": "0xfffffe000ad8f90c",
+  "__ZN17IOPCIConfiguratordlEPvm": "0xfffffe000ad8f964",
+  "__ZN17IOPCIConfiguratornwEm": "0xfffffe000ad8f9fc",
+  "__ZN19IOPCIHostBridgeData10gMetaClassE": "0xfffffe000cc68068",
+  "__ZN19IOPCIHostBridgeData10superClassE": "0xfffffe00088cccd8",
+  "__ZN19IOPCIHostBridgeData11tunnelsWaitEP11IOPCIDevice": "0xfffffe000ad63c1c",
+  "__ZN19IOPCIHostBridgeData12systemActiveEv": "0xfffffe000ad677d4",
+  "__ZN19IOPCIHostBridgeData12systemWakingEv": "0xfffffe000ad677e8",
+  "__ZN19IOPCIHostBridgeData17addPCIEPowerChildEP9IOService": "0xfffffe000ad63f24",
+  "__ZN19IOPCIHostBridgeData17systemPowerChangeEPvS0_jP9IOServiceS0_m": "0xfffffe000ad63488",
+  "__ZN19IOPCIHostBridgeData18finishMachineStateEj": "0xfffffe000ad677fc",
+  "__ZN19IOPCIHostBridgeData18initWithParametersEj": "0xfffffe000ad630a8",
+  "__ZN19IOPCIHostBridgeData18lockWakeReasonLockEv": "0xfffffe000ad639dc",
+  "__ZN19IOPCIHostBridgeData20removePCIEPowerChildEP17IOPowerConnection": "0xfffffe000ad64568",
+  "__ZN19IOPCIHostBridgeData20tunnelSleepIncrementEPKcb": "0xfffffe000ad639f4",
+  "__ZN19IOPCIHostBridgeData20unlockWakeReasonLockEv": "0xfffffe000ad639e8",
+  "__ZN19IOPCIHostBridgeData21disablePowerAssertionEv": "0xfffffe000ad65118",
+  "__ZN19IOPCIHostBridgeData21powerAssertionTimeoutEP18IOTimerEventSource": "0xfffffe000ad63594",
+  "__ZN19IOPCIHostBridgeData21powerStateDidChangeToEmmP9IOService": "0xfffffe000ad6496c",
+  "__ZN19IOPCIHostBridgeData26restartPowerAssertionTimerEv": "0xfffffe000ad64d78",
+  "__ZN19IOPCIHostBridgeData4freeEv": "0xfffffe000ad6373c",
+  "__ZN19IOPCIHostBridgeData4initEv": "0xfffffe000ad630d8",
+  "__ZN19IOPCIHostBridgeData4initEv.cold.1": "0xfffffe000ada6500",
+  "__ZN19IOPCIHostBridgeData4initEv.cold.2": "0xfffffe000ada6530",
+  "__ZN19IOPCIHostBridgeData4initEv.cold.3": "0xfffffe000ada6560",
+  "__ZN19IOPCIHostBridgeData4initEv.cold.4": "0xfffffe000ada6590",
+  "__ZN19IOPCIHostBridgeData9MetaClassC1Ev": "0xfffffe000ad62d60",
+  "__ZN19IOPCIHostBridgeData9MetaClassC2Ev": "0xfffffe000ad62fa4",
+  "__ZN19IOPCIHostBridgeData9MetaClassD0Ev": "0xfffffe000ad80490",
+  "__ZN19IOPCIHostBridgeData9MetaClassD1Ev": "0xfffffe000ad62dac",
+  "__ZN19IOPCIHostBridgeData9metaClassE": "0xfffffe00088cccd0",
+  "__ZN19IOPCIHostBridgeDataC1EPK11OSMetaClass": "0xfffffe000ad62e04",
+  "__ZN19IOPCIHostBridgeDataC1Ev": "0xfffffe000ad6303c",
+  "__ZN19IOPCIHostBridgeDataC2EPK11OSMetaClass": "0xfffffe000ad62db4",
+  "__ZN19IOPCIHostBridgeDataC2Ev": "0xfffffe000ad63044",
+  "__ZN19IOPCIHostBridgeDataD0Ev": "0xfffffe000ad62f0c",
+  "__ZN19IOPCIHostBridgeDataD1Ev": "0xfffffe000ad62eb0",
+  "__ZN19IOPCIHostBridgeDataD2Ev": "0xfffffe000ad62e54",
+  "__ZN19IOPCIHostBridgeDatadlEPvm": "0xfffffe000ad62f7c",
+  "__ZN19IOPCIHostBridgeDatanwEm": "0xfffffe000ad63028",
+  "__ZN21IOInterruptController15handleInterruptEPvP9IOServicei_vfpthunk_": "0xfffffe000ada32fc",
+  "__ZN21IOPCITraceEventBuffer14availableSpaceEv": "0xfffffe000ada1168",
+  "__ZN21IOPCITraceEventBuffer16logPCITraceEventEtPvmb": "0xfffffe000ada0f08",
+  "__ZN21IOPCITraceEventBuffer16logPCITraceEventEtPvmb.cold.1": "0xfffffe000ada6c68",
+  "__ZN21IOPCITraceEventBuffer16logPCITraceEventEtPvmb.cold.2": "0xfffffe000ada6c94",
+  "__ZN21IOPCITraceEventBuffer16logPCITraceEventEtPvmb.cold.3": "0xfffffe000ada6cc0",
+  "__ZN21IOPCITraceEventBuffer17readPCITraceEventEPh": "0xfffffe000ada1188",
+  "__ZN21IOPCITraceEventBuffer18writePCITraceEventEPvm": "0xfffffe000ada1038",
+  "__ZN21IOPCITraceEventBufferC1Ev": "0xfffffe000ada0e68",
+  "__ZN21IOPCITraceEventBufferC2Ev": "0xfffffe000ada0dcc",
+  "__ZN21IOPCITraceEventBufferC2Ev.cold.1": "0xfffffe000ada6c10",
+  "__ZN21IOPCITraceEventBufferC2Ev.cold.2": "0xfffffe000ada6c3c",
+  "__ZN21IOPCITraceEventBufferD1Ev": "0xfffffe000ada0ebc",
+  "__ZN21IOPCITraceEventBufferD2Ev": "0xfffffe000ada0e70",
+  "__ZN32IOPCIMessagedInterruptController10gMetaClassE": "0xfffffe000cc681a8",
+  "__ZN32IOPCIMessagedInterruptController10initDeviceEP11IOPCIDeviceP12IOPCIMSISave": "0xfffffe000ada3330",
+  "__ZN32IOPCIMessagedInterruptController10initVectorEiP17IOInterruptVector": "0xfffffe000ada3bd0",
+  "__ZN32IOPCIMessagedInterruptController10superClassE": "0xfffffe00088d22d8",
+  "__ZN32IOPCIMessagedInterruptController12allocVectorsEj": "0xfffffe000ada20f4",
+  "__ZN32IOPCIMessagedInterruptController12enableVectorEiP17IOInterruptVector": "0xfffffe000ada3cec",
+  "__ZN32IOPCIMessagedInterruptController13getVectorTypeEiP17IOInterruptVector": "0xfffffe000ada3bd8",
+  "__ZN32IOPCIMessagedInterruptController14reserveVectorsEjj": "0xfffffe000ada34c4",
+  "__ZN32IOPCIMessagedInterruptController15enableDeviceMSIEP11IOPCIDevice": "0xfffffe000ada1738",
+  "__ZN32IOPCIMessagedInterruptController15enableInterruptEP9IOServicei": "0xfffffe000ada1ea4",
+  "__ZN32IOPCIMessagedInterruptController15handleInterruptEPvP9IOServicei": "0xfffffe000ada3a54",
+  "__ZN32IOPCIMessagedInterruptController15saveDeviceStateEP11IOPCIDeviceP12IOPCIMSISave": "0xfffffe000ada34a4",
+  "__ZN32IOPCIMessagedInterruptController16disableDeviceMSIEP11IOPCIDevice": "0xfffffe000ada1b9c",
+  "__ZN32IOPCIMessagedInterruptController16disableInterruptEP9IOServicei": "0xfffffe000ada1ff0",
+  "__ZN32IOPCIMessagedInterruptController16getInterruptTypeEP9IOServiceiPi": "0xfffffe000ada1e24",
+  "__ZN32IOPCIMessagedInterruptController17disableVectorHardEiP17IOInterruptVector": "0xfffffe000ada3c54",
+  "__ZN32IOPCIMessagedInterruptController17getDeviceMSILimitEP11IOPCIDevicej": "0xfffffe000ada29a8",
+  "__ZN32IOPCIMessagedInterruptController17registerInterruptEP9IOServiceiPvPFvS2_S2_S2_iES2_": "0xfffffe000ada1598",
+  "__ZN32IOPCIMessagedInterruptController17vectorCanBeSharedEiP17IOInterruptVector": "0xfffffe000ada3bc4",
+  "__ZN32IOPCIMessagedInterruptController18restoreDeviceStateEP11IOPCIDeviceP12IOPCIMSISave": "0xfffffe000ada34ac",
+  "__ZN32IOPCIMessagedInterruptController19deallocateInterruptEj": "0xfffffe000ada392c",
+  "__ZN32IOPCIMessagedInterruptController19unregisterInterruptEP9IOServicei": "0xfffffe000ada19e8",
+  "__ZN32IOPCIMessagedInterruptController24allocateDeviceInterruptsEP9IOServicejjPyPjjj": "0xfffffe000ada29b4",
+  "__ZN32IOPCIMessagedInterruptController24allocateInterruptVectorsEP9IOServicejPy": "0xfffffe000ada3598",
+  "__ZN32IOPCIMessagedInterruptController26deallocateDeviceInterruptsEP9IOService": "0xfffffe000ada3670",
+  "__ZN32IOPCIMessagedInterruptController28addDeviceInterruptPropertiesEP15IORegistryEntryjjPi": "0xfffffe000ada25a0",
+  "__ZN32IOPCIMessagedInterruptController4initEj": "0xfffffe000ada2590",
+  "__ZN32IOPCIMessagedInterruptController4initEjjj": "0xfffffe000ada21f0",
+  "__ZN32IOPCIMessagedInterruptController9MetaClassC1Ev": "0xfffffe000ada12d0",
+  "__ZN32IOPCIMessagedInterruptController9MetaClassC2Ev": "0xfffffe000ada1414",
+  "__ZN32IOPCIMessagedInterruptController9MetaClassD0Ev": "0xfffffe000ada3dac",
+  "__ZN32IOPCIMessagedInterruptController9MetaClassD1Ev": "0xfffffe000ada131c",
+  "__ZN32IOPCIMessagedInterruptController9metaClassE": "0xfffffe00088d22d0",
+  "__ZN32IOPCIMessagedInterruptControllerC1EPK11OSMetaClass": "0xfffffe000ada135c",
+  "__ZN32IOPCIMessagedInterruptControllerC1Ev": "0xfffffe000ada14e0",
+  "__ZN32IOPCIMessagedInterruptControllerC2EPK11OSMetaClass": "0xfffffe000ada1324",
+  "__ZN32IOPCIMessagedInterruptControllerC2Ev": "0xfffffe000ada153c",
+  "__ZN32IOPCIMessagedInterruptControllerD0Ev": "0xfffffe000ada13a4",
+  "__ZN32IOPCIMessagedInterruptControllerD1Ev": "0xfffffe000ada139c",
+  "__ZN32IOPCIMessagedInterruptControllerD2Ev": "0xfffffe000ada1394",
+  "__ZN32IOPCIMessagedInterruptControllerdlEPvm": "0xfffffe000ada13ec",
+  "__ZN32IOPCIMessagedInterruptControllernwEm": "0xfffffe000ada14cc",
+  "__ZNK11IOAGPDevice12getMetaClassEv": "0xfffffe000ad8f29c",
+  "__ZNK11IOAGPDevice9MetaClass5allocEv": "0xfffffe000ad8f2f8",
+  "__ZNK11IOPCIBridge11getWorkLoopEv": "0xfffffe000ad68c6c",
+  "__ZNK11IOPCIBridge12getMetaClassEv": "0xfffffe000ad66da0",
+  "__ZNK11IOPCIBridge14compareNubNameEPK9IOServiceP8OSStringPS4_": "0xfffffe000ad73ab8",
+  "__ZNK11IOPCIBridge23getConfiguratorWorkLoopEv": "0xfffffe000ad67788",
+  "__ZNK11IOPCIBridge9MetaClass5allocEv": "0xfffffe000ad675e8",
+  "__ZNK11IOPCIDevice11compareNameEP8OSStringPS1_": "0xfffffe000ad83fc8",
+  "__ZNK11IOPCIDevice11getPropertyEPK8OSSymbol": "0xfffffe000ad88c38",
+  "__ZNK11IOPCIDevice11getWorkLoopEv": "0xfffffe000ad81af4",
+  "__ZNK11IOPCIDevice12getMetaClassEv": "0xfffffe000ad807dc",
+  "__ZNK11IOPCIDevice9MetaClass5allocEv": "0xfffffe000ad80838",
+  "__ZNK15IOPCI2PCIBridge12getMetaClassEv": "0xfffffe000ad74078",
+  "__ZNK15IOPCI2PCIBridge19serializePropertiesEP11OSSerialize": "0xfffffe000ad7430c",
+  "__ZNK15IOPCI2PCIBridge9MetaClass5allocEv": "0xfffffe000ad740d4",
+  "__ZNK15IOPCIHostBridge12getMetaClassEv": "0xfffffe000ad653b4",
+  "__ZNK15IOPCIHostBridge9MetaClass5allocEv": "0xfffffe000ad65410",
+  "__ZNK16IOPCIEventSource12getMetaClassEv": "0xfffffe000ad7b60c",
+  "__ZNK16IOPCIEventSource9MetaClass5allocEv": "0xfffffe000ad7b668",
+  "__ZNK17IOPCIConfigurator11getWorkLoopEv": "0xfffffe000ad8fc18",
+  "__ZNK17IOPCIConfigurator12getMetaClassEv": "0xfffffe000ad8f97c",
+  "__ZNK17IOPCIConfigurator9MetaClass5allocEv": "0xfffffe000ad8f98c",
+  "__ZNK19IOPCIHostBridgeData12getMetaClassEv": "0xfffffe000ad62f94",
+  "__ZNK19IOPCIHostBridgeData9MetaClass5allocEv": "0xfffffe000ad62ff0",
+  "__ZNK32IOPCIMessagedInterruptController12getMetaClassEv": "0xfffffe000ada1404",
+  "__ZNK32IOPCIMessagedInterruptController9MetaClass5allocEv": "0xfffffe000ada1460",
+  "__ZTV11IOAGPDevice": "0xfffffe00088d0a58",
+  "__ZTV11IOPCIBridge": "0xfffffe00088ce2a8",
+  "__ZTV11IOPCIDevice": "0xfffffe00088cfea8",
+  "__ZTV15IOPCI2PCIBridge": "0xfffffe00088cef10",
+  "__ZTV15IOPCIHostBridge": "0xfffffe00088cd6b8",
+  "__ZTV16IOPCIEventSource": "0xfffffe00088cfba0",
+  "__ZTV17IOPCIConfigurator": "0xfffffe00088d18b0",
+  "__ZTV19IOPCIHostBridgeData": "0xfffffe00088ccce0",
+  "__ZTV32IOPCIMessagedInterruptController": "0xfffffe00088d22e0",
+  "__ZTVN11IOAGPDevice9MetaClassE": "0xfffffe00088d1538",
+  "__ZTVN11IOPCIBridge9MetaClassE": "0xfffffe00088ced98",
+  "__ZTVN11IOPCIDevice9MetaClassE": "0xfffffe00088d08c0",
+  "__ZTVN15IOPCI2PCIBridge9MetaClassE": "0xfffffe00088cfa48",
+  "__ZTVN15IOPCIHostBridge9MetaClassE": "0xfffffe00088ce1a0",
+  "__ZTVN16IOPCIEventSource9MetaClassE": "0xfffffe00088cfd90",
+  "__ZTVN17IOPCIConfigurator9MetaClassE": "0xfffffe00088d2148",
+  "__ZTVN19IOPCIHostBridgeData9MetaClassE": "0xfffffe00088cd578",
+  "__ZTVN32IOPCIMessagedInterruptController9MetaClassE": "0xfffffe00088d2c50",
+  "__ZZ14IOPCIRangeFreeP10IOPCIRangeE19kalloc_type_view_68": "0xfffffe00088d32d8",
+  "__ZZ15IOPCIRangeAllocvE19kalloc_type_view_58": "0xfffffe00088d3298",
+  "__ZZL14IOPCILogDevicePKcP11IOPCIDevicejbE11_os_log_fmt": "0xfffffe0007b11a24",
+  "__ZZN11IOPCIBridge10publishNubEP11IOPCIDevicejE11_os_log_fmt": "0xfffffe0007b106cf",
+  "__ZZN11IOPCIBridge10publishNubEP11IOPCIDevicejE11_os_log_fmt_0": "0xfffffe0007b10704",
+  "__ZZN11IOPCIBridge10publishNubEP11IOPCIDevicejE11_os_log_fmt_1": "0xfffffe0007b1073d",
+  "__ZZN11IOPCIBridge10publishNubEP11IOPCIDevicejE21kalloc_type_view_3263": "0xfffffe00088d2e98",
+  "__ZZN11IOPCIBridge11linkRetrainEP11IOPCIDevicebE11_os_log_fmt": "0xfffffe0007b1171d",
+  "__ZZN11IOPCIBridge11pciMatchNubEP11IOPCIDeviceP12OSDictionaryPiE11_os_log_fmt": "0xfffffe0007b109af",
+  "__ZZN11IOPCIBridge11pciMatchNubEP11IOPCIDeviceP12OSDictionaryPiE8matching": "0xfffffe00088ceec8",
+  "__ZZN11IOPCIBridge11resetDeviceE22tIOPCIDeviceResetTypes24tIOPCIDeviceResetOptionsE11_os_log_fmt": "0xfffffe0007b119fa",
+  "__ZZN11IOPCIBridge13deferredProbeEP11IOPCIDeviceE11_os_log_fmt": "0xfffffe0007b10181",
+  "__ZZN11IOPCIBridge13deferredProbeEP11IOPCIDeviceE11_os_log_fmt_0": "0xfffffe0007b101b0",
+  "__ZZN11IOPCIBridge13probeBusGatedEP14probeBusParamsE11_os_log_fmt": "0xfffffe0007b10873",
+  "__ZZN11IOPCIBridge13probeBusGatedEP14probeBusParamsE11_os_log_fmt_0": "0xfffffe0007b1088e",
+  "__ZZN11IOPCIBridge13protectDeviceEP11IOPCIDevicejjE11_os_log_fmt": "0xfffffe0007b107c2",
+  "__ZZN11IOPCIBridge13restoreQEnterEP11IOPCIDeviceE11_os_log_fmt": "0xfffffe0007b1054b",
+  "__ZZN11IOPCIBridge14constructRangeEP17IOPCIAddressSpaceyyP7OSArrayE11_os_log_fmt": "0xfffffe0007b108ca",
+  "__ZZN11IOPCIBridge15getNubResourcesEP9IOServiceE11_os_log_fmt": "0xfffffe0007b10913",
+  "__ZZN11IOPCIBridge15saveDeviceStateEP11IOPCIDevicejE11_os_log_fmt": "0xfffffe0007b102a9",
+  "__ZZN11IOPCIBridge15saveDeviceStateEP11IOPCIDevicejE11_os_log_fmt_0": "0xfffffe0007b102d6",
+  "__ZZN11IOPCIBridge15saveDeviceStateEP11IOPCIDevicejE11_os_log_fmt_1": "0xfffffe0007b10321",
+  "__ZZN11IOPCIBridge15saveDeviceStateEP11IOPCIDevicejE11_os_log_fmt_2": "0xfffffe0007b1036d",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt": "0xfffffe0007b1175d",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_0": "0xfffffe0007b117a3",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_1": "0xfffffe0007b117e9",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_2": "0xfffffe0007b1182f",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_3": "0xfffffe0007b11875",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_4": "0xfffffe0007b118ba",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_5": "0xfffffe0007b118ea",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_6": "0xfffffe0007b1191e",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_7": "0xfffffe0007b1194b",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_8": "0xfffffe0007b11980",
+  "__ZZN11IOPCIBridge17createEventSourceEP8OSObjectPFvS1_P16IOPCIEventSourcePK10IOPCIEventEjE21kalloc_type_view_6410": "0xfffffe00088d3358",
+  "__ZZN11IOPCIBridge18compareAddressCellEjPjS0_E8spacesEq": "0xfffffe0007b07b30",
+  "__ZZN11IOPCIBridge18kernelRequestProbeEP11IOPCIDevicejE11_os_log_fmt": "0xfffffe0007b1078c",
+  "__ZZN11IOPCIBridge18restoreTunnelStateEP11IOPCIDevicejPbE11_os_log_fmt": "0xfffffe0007b1056f",
+  "__ZZN11IOPCIBridge18waitForDeviceReadyEP11IOPCIDeviceE11_os_log_fmt": "0xfffffe0007b11485",
+  "__ZZN11IOPCIBridge18waitForDeviceReadyEP11IOPCIDeviceE11_os_log_fmt_0": "0xfffffe0007b114ab",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt": "0xfffffe0007b1039f",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt_0": "0xfffffe0007b103e9",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt_1": "0xfffffe0007b1042e",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt_2": "0xfffffe0007b10463",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt_3": "0xfffffe0007b104b4",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt_4": "0xfffffe0007b10500",
+  "__ZZN11IOPCIBridge19restoreMachineStateEjP11IOPCIDeviceE11_os_log_fmt": "0xfffffe0007b10600",
+  "__ZZN11IOPCIBridge19restoreMachineStateEjP11IOPCIDeviceE11_os_log_fmt_0": "0xfffffe0007b1062b",
+  "__ZZN11IOPCIBridge19restoreMachineStateEjP11IOPCIDeviceE11_os_log_fmt_1": "0xfffffe0007b10649",
+  "__ZZN11IOPCIBridge19setDevicePowerStateEP11IOPCIDevicejmmE11_os_log_fmt": "0xfffffe0007b1026c",
+  "__ZZN11IOPCIBridge23calculateL1PMParametersEP11IOPCIDeviceS1_E11_os_log_fmt": "0xfffffe0007b107ef",
+  "__ZZN11IOPCIBridge23calculateL1PMParametersEP11IOPCIDeviceS1_E11_os_log_fmt_0": "0xfffffe0007b1083f",
+  "__ZZN11IOPCIBridge23resolveLegacyInterruptsEP9IOServiceP11IOPCIDeviceE11_os_log_fmt": "0xfffffe0007b1144c",
+  "__ZZN11IOPCIBridge24_restoreDeviceDependentsEP11IOPCIDevicejS1_E11_os_log_fmt": "0xfffffe0007b10678",
+  "__ZZN11IOPCIBridge24_restoreDeviceDependentsEP11IOPCIDevicejS1_E11_os_log_fmt_0": "0xfffffe0007b106a2",
+  "__ZZN11IOPCIBridge26waitForTerminateThreadCallEP11thread_callE11_os_log_fmt": "0xfffffe0007b119af",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt": "0xfffffe0007b114d1",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_0": "0xfffffe0007b1150c",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_1": "0xfffffe0007b1154a",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_2": "0xfffffe0007b1157a",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_3": "0xfffffe0007b115a6",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_4": "0xfffffe0007b115f2",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_5": "0xfffffe0007b1163e",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_6": "0xfffffe0007b1167b",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_7": "0xfffffe0007b116b1",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_8": "0xfffffe0007b116ec",
+  "__ZZN11IOPCIBridge4freeEvE21kalloc_type_view_1446": "0xfffffe00088d2e58",
+  "__ZZN11IOPCIBridge4initEP12OSDictionaryE21kalloc_type_view_1432": "0xfffffe00088d2e18",
+  "__ZZN11IOPCIBridge5startEP9IOServiceE11_os_log_fmt": "0xfffffe0007b101e9",
+  "__ZZN11IOPCIBridge8configOpEP14configOpParamsE11_os_log_fmt": "0xfffffe0007b10040",
+  "__ZZN11IOPCIBridge8configOpEP14configOpParamsE11_os_log_fmt_0": "0xfffffe0007b1006f",
+  "__ZZN11IOPCIBridge8configOpEP14configOpParamsE11_os_log_fmt_1": "0xfffffe0007b100a3",
+  "__ZZN11IOPCIBridge8configOpEP14configOpParamsE11_os_log_fmt_2": "0xfffffe0007b10109",
+  "__ZZN11IOPCIBridge8configOpEP14configOpParamsE11_os_log_fmt_3": "0xfffffe0007b1013f",
+  "__ZZN11IOPCIBridge9matchKeysEP11IOPCIDevicePKcjhE11_os_log_fmt": "0xfffffe0007b10949",
+  "__ZZN11IOPCIDevice11handleCloseEP9IOServicejE11_os_log_fmt": "0xfffffe0007b124d6",
+  "__ZZN11IOPCIDevice11handleCloseEP9IOServicejE11_os_log_fmt_0": "0xfffffe0007b12521",
+  "__ZZN11IOPCIDevice12getResourcesEvE11_os_log_fmt": "0xfffffe0007b12106",
+  "__ZZN11IOPCIDevice12getResourcesEvE11_os_log_fmt_0": "0xfffffe0007b12151",
+  "__ZZN11IOPCIDevice12getResourcesEvE11_os_log_fmt_1": "0xfffffe0007b12183",
+  "__ZZN11IOPCIDevice12initReservedEvE20kalloc_type_view_472": "0xfffffe00088d3018",
+  "__ZZN11IOPCIDevice13initiatePauseEvE11_os_log_fmt": "0xfffffe0007b120a7",
+  "__ZZN11IOPCIDevice13resetFunctionE24tIOPCIDeviceResetOptionsE11_os_log_fmt": "0xfffffe0007b12a95",
+  "__ZZN11IOPCIDevice15GetBARInfo_ImplEhPhPyS0_E11_os_log_fmt": "0xfffffe0007b12f3f",
+  "__ZZN11IOPCIDevice15GetBARInfo_ImplEhPhPyS0_E11_os_log_fmt_0": "0xfffffe0007b12f7a",
+  "__ZZN11IOPCIDevice15GetBARInfo_ImplEhPhPyS0_E11_os_log_fmt_1": "0xfffffe0007b12fbf",
+  "__ZZN11IOPCIDevice15GetBARInfo_ImplEhPhPyS0_E12barRegisters": "0xfffffe0007b07b60",
+  "__ZZN11IOPCIDevice15detachFromChildEP15IORegistryEntryPK15IORegistryPlaneE11_os_log_fmt": "0xfffffe0007b11a39",
+  "__ZZN11IOPCIDevice16lookupCapabilityEjPjPtE11_os_log_fmt": "0xfffffe0007b121bf",
+  "__ZZN11IOPCIDevice16lookupCapabilityEjPjPtE11_os_log_fmt_0": "0xfffffe0007b121ed",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt": "0xfffffe0007b11bda",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt_0": "0xfffffe0007b11c11",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt_1": "0xfffffe0007b11c6b",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt_2": "0xfffffe0007b11cb3",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt_3": "0xfffffe0007b11d02",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt_4": "0xfffffe0007b11d4b",
+  "__ZZN11IOPCIDevice17deviceMemoryRead8EhyPhjE11_os_log_fmt": "0xfffffe0007b12851",
+  "__ZZN11IOPCIDevice17deviceMemoryRead8EhyPhjE11_os_log_fmt_0": "0xfffffe0007b128a3",
+  "__ZZN11IOPCIDevice17deviceMemoryRead8EhyPhjE11_os_log_fmt_1": "0xfffffe0007b128f8",
+  "__ZZN11IOPCIDevice17reprobeThreadCallEP11thread_callE11_os_log_fmt": "0xfffffe0007b12b00",
+  "__ZZN11IOPCIDevice17reprobeThreadCallEP11thread_callE11_os_log_fmt_0": "0xfffffe0007b12b4b",
+  "__ZZN11IOPCIDevice17waitForPauseReadyEPvE11_os_log_fmt": "0xfffffe0007b11f6b",
+  "__ZZN11IOPCIDevice17waitForPauseReadyEPvE11_os_log_fmt_0": "0xfffffe0007b11fb9",
+  "__ZZN11IOPCIDevice17waitForPauseReadyEPvE11_os_log_fmt_1": "0xfffffe0007b12039",
+  "__ZZN11IOPCIDevice17waitForPauseReadyEPvE11_os_log_fmt_2": "0xfffffe0007b12069",
+  "__ZZN11IOPCIDevice18ClientCrashed_ImplEP9IOServiceyE11_os_log_fmt": "0xfffffe0007b12c69",
+  "__ZZN11IOPCIDevice18ClientCrashed_ImplEP9IOServiceyE11_os_log_fmt_0": "0xfffffe0007b12cac",
+  "__ZZN11IOPCIDevice18ClientCrashed_ImplEP9IOServiceyE11_os_log_fmt_1": "0xfffffe0007b12d13",
+  "__ZZN11IOPCIDevice18ClientCrashed_ImplEP9IOServiceyE11_os_log_fmt_2": "0xfffffe0007b12d88",
+  "__ZZN11IOPCIDevice18SetProperties_ImplEP12OSDictionaryE11_os_log_fmt": "0xfffffe0007b12b6f",
+  "__ZZN11IOPCIDevice18SetProperties_ImplEP12OSDictionaryE11_os_log_fmt_0": "0xfffffe0007b12bac",
+  "__ZZN11IOPCIDevice18SetProperties_ImplEP12OSDictionaryE11_os_log_fmt_1": "0xfffffe0007b12be9",
+  "__ZZN11IOPCIDevice18_MemoryAccess_ImplEyyyPyP9IOServicejE11_os_log_fmt": "0xfffffe0007b12dd0",
+  "__ZZN11IOPCIDevice18_MemoryAccess_ImplEyyyPyP9IOServicejE11_os_log_fmt_0": "0xfffffe0007b12e12",
+  "__ZZN11IOPCIDevice18__CopyDeviceMemoryEyPP18IOMemoryDescriptorP9IOServicebE11_os_log_fmt": "0xfffffe0007b12e55",
+  "__ZZN11IOPCIDevice18__CopyDeviceMemoryEyPP18IOMemoryDescriptorP9IOServicebE11_os_log_fmt_0": "0xfffffe0007b12e97",
+  "__ZZN11IOPCIDevice18__CopyDeviceMemoryEyPP18IOMemoryDescriptorP9IOServicebE11_os_log_fmt_1": "0xfffffe0007b12edc",
+  "__ZZN11IOPCIDevice18deviceMemoryRead16EhyPtjE11_os_log_fmt": "0xfffffe0007b12759",
+  "__ZZN11IOPCIDevice18deviceMemoryRead16EhyPtjE11_os_log_fmt_0": "0xfffffe0007b127ac",
+  "__ZZN11IOPCIDevice18deviceMemoryRead16EhyPtjE11_os_log_fmt_1": "0xfffffe0007b12802",
+  "__ZZN11IOPCIDevice18deviceMemoryRead32EhyPjjE11_os_log_fmt": "0xfffffe0007b12661",
+  "__ZZN11IOPCIDevice18deviceMemoryRead32EhyPjjE11_os_log_fmt_0": "0xfffffe0007b126b4",
+  "__ZZN11IOPCIDevice18deviceMemoryRead32EhyPjjE11_os_log_fmt_1": "0xfffffe0007b1270a",
+  "__ZZN11IOPCIDevice18deviceMemoryRead64EhyPyjE11_os_log_fmt": "0xfffffe0007b12569",
+  "__ZZN11IOPCIDevice18deviceMemoryRead64EhyPyjE11_os_log_fmt_0": "0xfffffe0007b125bc",
+  "__ZZN11IOPCIDevice18deviceMemoryRead64EhyPyjE11_os_log_fmt_1": "0xfffffe0007b12612",
+  "__ZZN11IOPCIDevice18deviceMemoryWrite8EhyhjE11_os_log_fmt": "0xfffffe0007b12a42",
+  "__ZZN11IOPCIDevice18matchPropertyTableEP12OSDictionaryE11_os_log_fmt": "0xfffffe0007b11d98",
+  "__ZZN11IOPCIDevice18matchPropertyTableEP12OSDictionaryE11_os_log_fmt_0": "0xfffffe0007b11dde",
+  "__ZZN11IOPCIDevice18matchPropertyTableEP12OSDictionaryE11_os_log_fmt_1": "0xfffffe0007b11e35",
+  "__ZZN11IOPCIDevice18matchPropertyTableEP12OSDictionaryE11_os_log_fmt_2": "0xfffffe0007b11e9d",
+  "__ZZN11IOPCIDevice19_ManageSession_ImplEP9IOServicebjE11_os_log_fmt": "0xfffffe0007b12c26",
+  "__ZZN11IOPCIDevice19deviceMemoryWrite16EhytjE11_os_log_fmt": "0xfffffe0007b129ee",
+  "__ZZN11IOPCIDevice19deviceMemoryWrite32EhyjjE11_os_log_fmt": "0xfffffe0007b1299a",
+  "__ZZN11IOPCIDevice19deviceMemoryWrite64EhyyjE11_os_log_fmt": "0xfffffe0007b12946",
+  "__ZZN11IOPCIDevice19serializeLinkStatusEPvP11OSSerializeE11_os_log_fmt": "0xfffffe0007b1244f",
+  "__ZZN11IOPCIDevice19serializeLinkStatusEPvP11OSSerializeE11_os_log_fmt_0": "0xfffffe0007b1248b",
+  "__ZZN11IOPCIDevice19setLatencyToleranceEjyE9ltrScales": "0xfffffe0007b07b48",
+  "__ZZN11IOPCIDevice20isFunctionAccessibleEPS_E11_os_log_fmt": "0xfffffe0007b12343",
+  "__ZZN11IOPCIDevice20isFunctionAccessibleEPS_E11_os_log_fmt_0": "0xfffffe0007b1238f",
+  "__ZZN11IOPCIDevice20isFunctionAccessibleEPS_E11_os_log_fmt_1": "0xfffffe0007b123df",
+  "__ZZN11IOPCIDevice20isFunctionAccessibleEPS_E11_os_log_fmt_2": "0xfffffe0007b12419",
+  "__ZZN11IOPCIDevice21hasPCIPowerManagementEjE11_os_log_fmt": "0xfffffe0007b1226d",
+  "__ZZN11IOPCIDevice21republishTimerHandlerEP18IOTimerEventSourceE11_os_log_fmt": "0xfffffe0007b11eda",
+  "__ZZN11IOPCIDevice21republishTimerHandlerEP18IOTimerEventSourceE11_os_log_fmt_0": "0xfffffe0007b11f20",
+  "__ZZN11IOPCIDevice24enablePCIPowerManagementEjE11_os_log_fmt": "0xfffffe0007b122b8",
+  "__ZZN11IOPCIDevice24enablePCIPowerManagementEjE11_os_log_fmt_0": "0xfffffe0007b1230c",
+  "__ZZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOServiceE11_os_log_fmt": "0xfffffe0007b11a78",
+  "__ZZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOServiceE11_os_log_fmt_0": "0xfffffe0007b11ad3",
+  "__ZZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOServiceE11_os_log_fmt_1": "0xfffffe0007b11b1e",
+  "__ZZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOServiceE11_os_log_fmt_2": "0xfffffe0007b11b7f",
+  "__ZZN11IOPCIDevice4freeEvE20kalloc_type_view_505": "0xfffffe00088d3058",
+  "__ZZN11IOPCIDevice4freeEvE20kalloc_type_view_543": "0xfffffe00088d3098",
+  "__ZZN11IOPCIDevice5resetE22tIOPCIDeviceResetTypes24tIOPCIDeviceResetOptionsE11_os_log_fmt": "0xfffffe0007b12ad6",
+  "__ZZN15IOPCI2PCIBridge14handleAEREventEbE11_os_log_fmt": "0xfffffe0007b10a9e",
+  "__ZZN15IOPCI2PCIBridge14handleAEREventEbE11_os_log_fmt_0": "0xfffffe0007b10ac8",
+  "__ZZN15IOPCI2PCIBridge14startBootDeferEP9IOServiceE11_os_log_fmt": "0xfffffe0007b11211",
+  "__ZZN15IOPCI2PCIBridge15attnButtonTimerEP18IOTimerEventSourceE11_os_log_fmt": "0xfffffe0007b11018",
+  "__ZZN15IOPCI2PCIBridge15attnButtonTimerEP18IOTimerEventSourceE11_os_log_fmt_0": "0xfffffe0007b11063",
+  "__ZZN15IOPCI2PCIBridge15attnButtonTimerEP18IOTimerEventSourceE11_os_log_fmt_1": "0xfffffe0007b11092",
+  "__ZZN15IOPCI2PCIBridge15dllscEventTimerEP18IOTimerEventSourceE11_os_log_fmt": "0xfffffe0007b110d7",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt": "0xfffffe0007b10b04",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_0": "0xfffffe0007b10b34",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_1": "0xfffffe0007b10b54",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_2": "0xfffffe0007b10b81",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_3": "0xfffffe0007b10bc6",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_4": "0xfffffe0007b10c27",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_5": "0xfffffe0007b10c5b",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_6": "0xfffffe0007b10c79",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_7": "0xfffffe0007b10c9e",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_8": "0xfffffe0007b10cbd",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_9": "0xfffffe0007b10ce3",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__10_": "0xfffffe0007b10d21",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__11_": "0xfffffe0007b10d62",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__12_": "0xfffffe0007b10d9d",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__13_": "0xfffffe0007b10dde",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__14_": "0xfffffe0007b10e1f",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__15_": "0xfffffe0007b10e60",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__16_": "0xfffffe0007b10e99",
+  "__ZZN15IOPCI2PCIBridge16adjustPowerStateEmE11_os_log_fmt": "0xfffffe0007b1141f",
+  "__ZZN15IOPCI2PCIBridge17detectLinkPartnerEvE11_os_log_fmt": "0xfffffe0007b11267",
+  "__ZZN15IOPCI2PCIBridge17detectLinkPartnerEvE11_os_log_fmt_0": "0xfffffe0007b112b8",
+  "__ZZN15IOPCI2PCIBridge17detectLinkPartnerEvE11_os_log_fmt_1": "0xfffffe0007b1130a",
+  "__ZZN15IOPCI2PCIBridge17detectLinkPartnerEvE11_os_log_fmt_2": "0xfffffe0007b11342",
+  "__ZZN15IOPCI2PCIBridge17detectLinkPartnerEvE11_os_log_fmt_3": "0xfffffe0007b11369",
+  "__ZZN15IOPCI2PCIBridge17setTunnelL1EnableEP11IOPCIDeviceP9IOServicebE11_os_log_fmt": "0xfffffe0007b1020c",
+  "__ZZN15IOPCI2PCIBridge17setTunnelL1EnableEP11IOPCIDeviceP9IOServicebE11_os_log_fmt_0": "0xfffffe0007b10240",
+  "__ZZN15IOPCI2PCIBridge18setPowerStateGatedEPmP9IOServiceE11_os_log_fmt": "0xfffffe0007b113b8",
+  "__ZZN15IOPCI2PCIBridge21startBridgeInterruptsEP9IOServiceE21kalloc_type_view_5775": "0xfffffe00088d2f18",
+  "__ZZN15IOPCI2PCIBridge22constructAERIOPCIEventEP11IOPCIDevicebP10IOPCIEventPjS4_S4_E11_os_log_fmt": "0xfffffe0007b10a3d",
+  "__ZZN15IOPCI2PCIBridge22enableBridgeInterruptsEvE11_os_log_fmt": "0xfffffe0007b11187",
+  "__ZZN15IOPCI2PCIBridge22enableBridgeInterruptsEvE11_os_log_fmt_0": "0xfffffe0007b111a8",
+  "__ZZN15IOPCI2PCIBridge23attnButtonHandlerFinishEP11thread_callE11_os_log_fmt": "0xfffffe0007b11100",
+  "__ZZN15IOPCI2PCIBridge23disableBridgeInterruptsEvE11_os_log_fmt": "0xfffffe0007b111e3",
+  "__ZZN15IOPCI2PCIBridge4stopEP9IOServiceE21kalloc_type_view_6205": "0xfffffe00088d2f58",
+  "__ZZN15IOPCI2PCIBridge5startEP9IOServiceE11_os_log_fmt": "0xfffffe0007b1112e",
+  "__ZZN15IOPCI2PCIBridge8probeBusEP9IOServicehE11_os_log_fmt": "0xfffffe0007b1123c",
+  "__ZZN15IOPCI2PCIBridge9checkLinkEjE11_os_log_fmt": "0xfffffe0007b109d8",
+  "__ZZN15IOPCI2PCIBridge9checkLinkEjE11_os_log_fmt_0": "0xfffffe0007b10a12",
+  "__ZZN15IOPCIHostBridge14childPublishedEPvP9IOServiceP10IONotifierE11_os_log_fmt": "0xfffffe0007b0ffcd",
+  "__ZZN15IOPCIHostBridge14childPublishedEPvP9IOServiceP10IONotifierE11_os_log_fmt_0": "0xfffffe0007b1000c",
+  "__ZZN16IOPCIEventSource4freeEvE21kalloc_type_view_6547": "0xfffffe00088d33a8",
+  "__ZZN17IOPCIConfigurator10createRootEvE20kalloc_type_view_588": "0xfffffe00088d3158",
+  "__ZZN17IOPCIConfigurator12allocateProcEPvP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b14182",
+  "__ZZN17IOPCIConfigurator12configAccessEP16IOPCIConfigEntrybE11_os_log_fmt": "0xfffffe0007b14cd0",
+  "__ZZN17IOPCIConfigurator12matchDTEntryEP15IORegistryEntryPvE11_os_log_fmt": "0xfffffe0007b134cf",
+  "__ZZN17IOPCIConfigurator12matchDTEntryEP15IORegistryEntryPvE11_os_log_fmt_0": "0xfffffe0007b1351e",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt": "0xfffffe0007b13369",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt_0": "0xfffffe0007b1338f",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt_1": "0xfffffe0007b133bb",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt_2": "0xfffffe0007b133fb",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt_3": "0xfffffe0007b13442",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt_4": "0xfffffe0007b13488",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE20kalloc_type_view_675": "0xfffffe00088d3198",
+  "__ZZN17IOPCIConfigurator13bootResetProcEPvP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b1414f",
+  "__ZZN17IOPCIConfigurator13bridgeScanBusEP16IOPCIConfigEntryhE11_os_log_fmt": "0xfffffe0007b13819",
+  "__ZZN17IOPCIConfigurator13bridgeScanBusEP16IOPCIConfigEntryhE11_os_log_fmt_0": "0xfffffe0007b1385f",
+  "__ZZN17IOPCIConfigurator13waitForLinkUpEP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b137ae",
+  "__ZZN17IOPCIConfigurator15bridgeDeadChildEP16IOPCIConfigEntryS1_E11_os_log_fmt": "0xfffffe0007b13ae6",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt": "0xfffffe0007b13b2a",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_0": "0xfffffe0007b13b82",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_1": "0xfffffe0007b13bdb",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_2": "0xfffffe0007b13c35",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_3": "0xfffffe0007b13ca3",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_4": "0xfffffe0007b13cd1",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_5": "0xfffffe0007b13d27",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_6": "0xfffffe0007b13d6c",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_7": "0xfffffe0007b13da4",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE21kalloc_type_view_2443": "0xfffffe00088d3218",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE21kalloc_type_view_2490": "0xfffffe00088d3258",
+  "__ZZN17IOPCIConfigurator17bridgeFinishProbeEP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b135f4",
+  "__ZZN17IOPCIConfigurator17bridgeFinishProbeEP16IOPCIConfigEntryE11_os_log_fmt_0": "0xfffffe0007b13632",
+  "__ZZN17IOPCIConfigurator17bridgeFinishProbeEP16IOPCIConfigEntryE11_os_log_fmt_1": "0xfffffe0007b13665",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt": "0xfffffe0007b13ee9",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt_0": "0xfffffe0007b13f35",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt_1": "0xfffffe0007b13f81",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt_2": "0xfffffe0007b13fc5",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt_3": "0xfffffe0007b14009",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt_4": "0xfffffe0007b1404d",
+  "__ZZN17IOPCIConfigurator17bridgeRemoveChildEP16IOPCIConfigEntryS1_E11_os_log_fmt": "0xfffffe0007b139fb",
+  "__ZZN17IOPCIConfigurator17deleteConfigEntryEP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b138b8",
+  "__ZZN17IOPCIConfigurator17deleteConfigEntryEP16IOPCIConfigEntryE11_os_log_fmt_0": "0xfffffe0007b13908",
+  "__ZZN17IOPCIConfigurator17deleteConfigEntryEP16IOPCIConfigEntryE21kalloc_type_view_2210": "0xfffffe00088d31d8",
+  "__ZZN17IOPCIConfigurator17deviceProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt": "0xfffffe0007b13ebc",
+  "__ZZN17IOPCIConfigurator17logAllocatorRangeEP16IOPCIConfigEntryP10IOPCIRangecE11_os_log_fmt": "0xfffffe0007b14242",
+  "__ZZN17IOPCIConfigurator17rangeListContainsEP10IOPCIRangeyE11_os_log_fmt": "0xfffffe0007b12ff7",
+  "__ZZN17IOPCIConfigurator17writeLatencyTimerEP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b14bb4",
+  "__ZZN17IOPCIConfigurator17writeLatencyTimerEP16IOPCIConfigEntryE11_os_log_fmt_0": "0xfffffe0007b14be6",
+  "__ZZN17IOPCIConfigurator18bridgeMoveChildrenEP16IOPCIConfigEntryS1_jE11_os_log_fmt": "0xfffffe0007b13a55",
+  "__ZZN17IOPCIConfigurator18bridgeMoveChildrenEP16IOPCIConfigEntryS1_jE11_os_log_fmt_0": "0xfffffe0007b13aaf",
+  "__ZZN17IOPCIConfigurator18checkCacheLineSizeEP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b14b42",
+  "__ZZN17IOPCIConfigurator18checkCacheLineSizeEP16IOPCIConfigEntryE11_os_log_fmt_0": "0xfffffe0007b14b7e",
+  "__ZZN17IOPCIConfigurator18findEntryByAddressEP15IORegistryEntryyE11_os_log_fmt": "0xfffffe0007b13033",
+  "__ZZN17IOPCIConfigurator18findEntryByAddressEP15IORegistryEntryyE11_os_log_fmt_0": "0xfffffe0007b1306f",
+  "__ZZN17IOPCIConfigurator18findEntryByAddressEP15IORegistryEntryyE11_os_log_fmt_1": "0xfffffe0007b130a1",
+  "__ZZN17IOPCIConfigurator18findEntryByAddressEP15IORegistryEntryyE11_os_log_fmt_2": "0xfffffe0007b130e7",
+  "__ZZN17IOPCIConfigurator19bridgeMarkChildDeadEP16IOPCIConfigEntryS1_E11_os_log_fmt": "0xfffffe0007b1393d",
+  "__ZZN17IOPCIConfigurator19bridgeMarkChildDeadEP16IOPCIConfigEntryS1_E11_os_log_fmt_0": "0xfffffe0007b1399b",
+  "__ZZN17IOPCIConfigurator19constructPropertiesEP16IOPCIConfigEntryE12genericNames": "0xfffffe00088d2270",
+  "__ZZN17IOPCIConfigurator20bridgeTotalResourcesEP16IOPCIConfigEntryjE11_os_log_fmt": "0xfffffe0007b142b1",
+  "__ZZN17IOPCIConfigurator20bridgeTotalResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_0": "0xfffffe0007b14318",
+  "__ZZN17IOPCIConfigurator20bridgeTotalResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_1": "0xfffffe0007b1436f",
+  "__ZZN17IOPCIConfigurator20bridgeTotalResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_2": "0xfffffe0007b143ad",
+  "__ZZN17IOPCIConfigurator20calculateTopologyMPSEP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b13572",
+  "__ZZN17IOPCIConfigurator20calculateTopologyMPSEP16IOPCIConfigEntryE11_os_log_fmt_0": "0xfffffe0007b135b4",
+  "__ZZN17IOPCIConfigurator22bridgeProbeChildRangesEP16IOPCIConfigEntryjE11_os_log_fmt": "0xfffffe0007b13ddb",
+  "__ZZN17IOPCIConfigurator22bridgeProbeChildRangesEP16IOPCIConfigEntryjE11_os_log_fmt_0": "0xfffffe0007b13e24",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt": "0xfffffe0007b143f8",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_0": "0xfffffe0007b14457",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_1": "0xfffffe0007b14487",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_2": "0xfffffe0007b144a8",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_3": "0xfffffe0007b144fb",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_4": "0xfffffe0007b1451f",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_5": "0xfffffe0007b1454c",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_6": "0xfffffe0007b14573",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_7": "0xfffffe0007b14595",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_8": "0xfffffe0007b145d0",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_9": "0xfffffe0007b145f2",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt__10_": "0xfffffe0007b14636",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt__11_": "0xfffffe0007b1468c",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt": "0xfffffe0007b14794",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_0": "0xfffffe0007b147e5",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_1": "0xfffffe0007b14816",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_2": "0xfffffe0007b14847",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_3": "0xfffffe0007b1488b",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_4": "0xfffffe0007b148c9",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_5": "0xfffffe0007b14907",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_6": "0xfffffe0007b1493e",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_7": "0xfffffe0007b14982",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_8": "0xfffffe0007b149b2",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_9": "0xfffffe0007b149f6",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt__10_": "0xfffffe0007b14a26",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt__11_": "0xfffffe0007b14a6a",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt__12_": "0xfffffe0007b14aaa",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt__13_": "0xfffffe0007b14ae2",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt__14_": "0xfffffe0007b14b12",
+  "__ZZN17IOPCIConfigurator24bridgeFinalizeConfigProcEPvP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b14c1c",
+  "__ZZN17IOPCIConfigurator24bridgeFinalizeConfigProcEPvP16IOPCIConfigEntryE11_os_log_fmt_0": "0xfffffe0007b14c71",
+  "__ZZN17IOPCIConfigurator24deviceApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt": "0xfffffe0007b146ab",
+  "__ZZN17IOPCIConfigurator24deviceApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_0": "0xfffffe0007b14705",
+  "__ZZN17IOPCIConfigurator24deviceApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_1": "0xfffffe0007b14736",
+  "__ZZN17IOPCIConfigurator24deviceApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_2": "0xfffffe0007b14767",
+  "__ZZN17IOPCIConfigurator24probeBaseAddressRegisterEP16IOPCIConfigEntryjjE11_os_log_fmt": "0xfffffe0007b13e94",
+  "__ZZN17IOPCIConfigurator25bridgeConstructDeviceTreeEPvP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b136be",
+  "__ZZN17IOPCIConfigurator25bridgeConstructDeviceTreeEPvP16IOPCIConfigEntryE11_os_log_fmt_0": "0xfffffe0007b13707",
+  "__ZZN17IOPCIConfigurator25bridgeConstructDeviceTreeEPvP16IOPCIConfigEntryE11_os_log_fmt_1": "0xfffffe0007b1374c",
+  "__ZZN17IOPCIConfigurator25bridgeConstructDeviceTreeEPvP16IOPCIConfigEntryE11_os_log_fmt_2": "0xfffffe0007b13764",
+  "__ZZN17IOPCIConfigurator29constructAddressingPropertiesEP16IOPCIConfigEntryP12OSDictionaryE12barRegisters": "0xfffffe0007b07b68",
+  "__ZZN17IOPCIConfigurator7iterateEPKcMS_FiPvP16IOPCIConfigEntryES6_S2_E11_os_log_fmt": "0xfffffe0007b141d1",
+  "__ZZN17IOPCIConfigurator7iterateEPKcMS_FiPvP16IOPCIConfigEntryES6_S2_E11_os_log_fmt_0": "0xfffffe0007b141f6",
+  "__ZZN17IOPCIConfigurator7iterateEPKcMS_FiPvP16IOPCIConfigEntryES6_S2_E11_os_log_fmt_1": "0xfffffe0007b1421b",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt": "0xfffffe0007b13130",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_0": "0xfffffe0007b13173",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_1": "0xfffffe0007b131b6",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_2": "0xfffffe0007b13213",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_3": "0xfffffe0007b13254",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_4": "0xfffffe0007b13295",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_5": "0xfffffe0007b132c4",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_6": "0xfffffe0007b13321",
+  "__ZZN17IOPCIConfigurator8scanProcEPvP16IOPCIConfigEntryE11_os_log_fmt": "0xfffffe0007b14091",
+  "__ZZN17IOPCIConfigurator8scanProcEPvP16IOPCIConfigEntryE11_os_log_fmt_0": "0xfffffe0007b140c0",
+  "__ZZN17IOPCIConfigurator8scanProcEPvP16IOPCIConfigEntryE11_os_log_fmt_1": "0xfffffe0007b140fc",
+  "__ZZN19IOPCIHostBridgeData11tunnelsWaitEP11IOPCIDeviceE11_os_log_fmt": "0xfffffe0007b0fd42",
+  "__ZZN19IOPCIHostBridgeData11tunnelsWaitEP11IOPCIDeviceE11_os_log_fmt_0": "0xfffffe0007b0fd6e",
+  "__ZZN19IOPCIHostBridgeData17addPCIEPowerChildEP9IOServiceE11_os_log_fmt": "0xfffffe0007b0fd92",
+  "__ZZN19IOPCIHostBridgeData17addPCIEPowerChildEP9IOServiceE11_os_log_fmt_0": "0xfffffe0007b0fdd9",
+  "__ZZN19IOPCIHostBridgeData18finishMachineStateEjE11_os_log_fmt": "0xfffffe0007b1059d",
+  "__ZZN19IOPCIHostBridgeData18finishMachineStateEjE11_os_log_fmt_0": "0xfffffe0007b105dd",
+  "__ZZN19IOPCIHostBridgeData20removePCIEPowerChildEP17IOPowerConnectionE11_os_log_fmt": "0xfffffe0007b0fe34",
+  "__ZZN19IOPCIHostBridgeData20tunnelSleepIncrementEPKcbE11_os_log_fmt": "0xfffffe0007b0fcf5",
+  "__ZZN19IOPCIHostBridgeData20tunnelSleepIncrementEPKcbE11_os_log_fmt_0": "0xfffffe0007b0fd1c",
+  "__ZZN19IOPCIHostBridgeData21disablePowerAssertionEvE11_os_log_fmt": "0xfffffe0007b0ff44",
+  "__ZZN19IOPCIHostBridgeData21powerAssertionTimeoutEP18IOTimerEventSourceE11_os_log_fmt": "0xfffffe0007b0ff87",
+  "__ZZN19IOPCIHostBridgeData21powerStateDidChangeToEmmP9IOServiceE11_os_log_fmt": "0xfffffe0007b0fe6d",
+  "__ZZN32IOPCIMessagedInterruptController12allocVectorsEjE20kalloc_type_view_239": "0xfffffe00088d33f8",
+  "__ZZN32IOPCIMessagedInterruptController12allocVectorsEjE20kalloc_type_view_264": "0xfffffe00088d3448",
+  "__ZZN32IOPCIMessagedInterruptController15enableDeviceMSIEP11IOPCIDeviceE11_os_log_fmt": "0xfffffe0007b14d1e",
+  "__ZZN32IOPCIMessagedInterruptController16disableDeviceMSIEP11IOPCIDeviceE11_os_log_fmt": "0xfffffe0007b14d4c",
+  "__ZZN32IOPCIMessagedInterruptController19deallocateInterruptEjE20kalloc_type_view_799": "0xfffffe00088d3498",
+  "__ZZZN11IOPCIBridge8configOpEP14configOpParamsEUb0_E11_os_log_fmt": "0xfffffe0007b100d8",
+  "__ZZZN11IOPCIDevice16lookupCapabilityEjPjPtEUb0_E11_os_log_fmt": "0xfffffe0007b12224",
+  "__ZZZN11IOPCIDevice17waitForPauseReadyEPvEUb_E11_os_log_fmt": "0xfffffe0007b11ff8",
+  "__ZZZN15IOPCI2PCIBridge21powerStateDidChangeToEmmP9IOServiceEUb2_E11_os_log_fmt": "0xfffffe0007b113e8",
+  "__ZZZN15IOPCI2PCIBridge8busProbeEP11IOPCIDevicejEUb1_E11_os_log_fmt": "0xfffffe0007b10ebf",
+  "__ZZZN15IOPCI2PCIBridge8busProbeEP11IOPCIDevicejEUb1_E11_os_log_fmt_0": "0xfffffe0007b10f5b",
+  "__ZZZN15IOPCI2PCIBridge8busProbeEP11IOPCIDevicejEUb1_E11_os_log_fmt_1": "0xfffffe0007b10fae",
+  "__ZZZN15IOPCI2PCIBridge8busProbeEP11IOPCIDevicejEUb1_E11_os_log_fmt_2": "0xfffffe0007b10ffb",
+  "__ZZZN19IOPCIHostBridgeData26restartPowerAssertionTimerEvEUb_E11_os_log_fmt": "0xfffffe0007b0feb3",
+  "__ZZZN19IOPCIHostBridgeData26restartPowerAssertionTimerEvEUb_E11_os_log_fmt_0": "0xfffffe0007b0ff02",
+  "____ZN11IOPCIBridge8configOpEP14configOpParams_block_invoke": "0xfffffe000ad67de0",
+  "____ZN11IOPCIDevice16lookupCapabilityEjPjPt_block_invoke": "0xfffffe000ad86a90",
+  "____ZN11IOPCIDevice17waitForPauseReadyEPv_block_invoke": "0xfffffe000ad84d44",
+  "____ZN11IOPCIDevice18SetProperties_ImplEP12OSDictionary_block_invoke": "0xfffffe000ad8cc20",
+  "____ZN15IOPCI2PCIBridge21powerStateDidChangeToEmmP9IOService_block_invoke": "0xfffffe000ad7a004",
+  "____ZN15IOPCI2PCIBridge8busProbeEP11IOPCIDevicej_block_invoke": "0xfffffe000ad76b18",
+  "____ZN19IOPCIHostBridgeData26restartPowerAssertionTimerEv_block_invoke": "0xfffffe000ad64e00",
+  "___block_descriptor_tmp": "0xfffffe00088d09c8",
+  "___block_descriptor_tmp.145": "0xfffffe00088ceea0",
+  "___block_descriptor_tmp.151": "0xfffffe00088d0a28",
+  "___block_descriptor_tmp.318": "0xfffffe00088cfb50",
+  "___block_descriptor_tmp.360": "0xfffffe00088cfb70",
+  "___block_descriptor_tmp.65": "0xfffffe00088d09f8",
+  "___chkstk_darwin": "0xfffffe000ada6474",
+  "___chkstk_darwin_probe": "0xfffffe000ada647c",
+  "___copy_helper_block_8_32r": "0xfffffe000ad86cc8",
+  "___copy_helper_block_8_32r40r": "0xfffffe000ad851c0",
+  "___destroy_helper_block_8_32r": "0xfffffe000ad86cdc",
+  "___destroy_helper_block_8_32r40r": "0xfffffe000ad85214",
+  "__antimain": "0xfffffe000cc67da8",
+  "__kext_apple_cc": "0xfffffe000cc67d94",
+  "__realmain": "0xfffffe000cc67da0",
+  "__start": "0xfffffe000ada63f0",
+  "__stop": "0xfffffe000ada6450",
+  "_gIOPCICapabilityIDAFSym": "0xfffffe000cc67ef0",
+  "_gIOPCICapabilityIDAGP8Sym": "0xfffffe000cc67ec8",
+  "_gIOPCICapabilityIDAGPSym": "0xfffffe000cc67e70",
+  "_gIOPCICapabilityIDCPCIHotswapSym": "0xfffffe000cc67e90",
+  "_gIOPCICapabilityIDCPCIResourceControlSym": "0xfffffe000cc67eb8",
+  "_gIOPCICapabilityIDDebugPortSym": "0xfffffe000cc67eb0",
+  "_gIOPCICapabilityIDEnhancedAllocationSym": "0xfffffe000cc67ef8",
+  "_gIOPCICapabilityIDFPBSym": "0xfffffe000cc67f00",
+  "_gIOPCICapabilityIDHotplugSym": "0xfffffe000cc67ec0",
+  "_gIOPCICapabilityIDLDTSym": "0xfffffe000cc67ea0",
+  "_gIOPCICapabilityIDMSISym": "0xfffffe000cc67e88",
+  "_gIOPCICapabilityIDMSIXSym": "0xfffffe000cc67ee0",
+  "_gIOPCICapabilityIDPCIExpressSym": "0xfffffe000cc67ed8",
+  "_gIOPCICapabilityIDPCIXSym": "0xfffffe000cc67e98",
+  "_gIOPCICapabilityIDPowerManagementSym": "0xfffffe000cc67e68",
+  "_gIOPCICapabilityIDSATAConfigurationSym": "0xfffffe000cc67ee8",
+  "_gIOPCICapabilityIDSecureSym": "0xfffffe000cc67ed0",
+  "_gIOPCICapabilityIDSlotIDSym": "0xfffffe000cc67e80",
+  "_gIOPCICapabilityIDVendorSpecificSym": "0xfffffe000cc67ea8",
+  "_gIOPCICapabilityIDVitalProductDataSym": "0xfffffe000cc67e78",
+  "_gIOPCIDARTErrorData": "0xfffffe000cc67e50",
+  "_gIOPCIDeviceChangedKey": "0xfffffe000cc67e40",
+  "_gIOPCIDeviceHiddenKey": "0xfffffe000cc67e38",
+  "_gIOPCIExpressCapabilityIDAMDSym": "0xfffffe000cc67fa0",
+  "_gIOPCIExpressCapabilityIDATSSym": "0xfffffe000cc67f78",
+  "_gIOPCIExpressCapabilityIDAccessControlServicesSym": "0xfffffe000cc67f68",
+  "_gIOPCIExpressCapabilityIDAlternateProtocolSym": "0xfffffe000cc68058",
+  "_gIOPCIExpressCapabilityIDAlternativeRoutingIDSym": "0xfffffe000cc67f70",
+  "_gIOPCIExpressCapabilityIDCACSym": "0xfffffe000cc67f60",
+  "_gIOPCIExpressCapabilityIDDPASym": "0xfffffe000cc67fb0",
+  "_gIOPCIExpressCapabilityIDDPCSym": "0xfffffe000cc67fe8",
+  "_gIOPCIExpressCapabilityIDDVSECSym": "0xfffffe000cc68018",
+  "_gIOPCIExpressCapabilityIDDataLinkFeatureSym": "0xfffffe000cc68028",
+  "_gIOPCIExpressCapabilityIDDeviceSerialNumberSym": "0xfffffe000cc67f18",
+  "_gIOPCIExpressCapabilityIDErrorReportingSym": "0xfffffe000cc67f08",
+  "_gIOPCIExpressCapabilityIDFRSQueueingSym": "0xfffffe000cc68008",
+  "_gIOPCIExpressCapabilityIDHierarchyIDSym": "0xfffffe000cc68040",
+  "_gIOPCIExpressCapabilityIDL1PMSubstatesSym": "0xfffffe000cc67ff0",
+  "_gIOPCIExpressCapabilityIDLNRSym": "0xfffffe000cc67fe0",
+  "_gIOPCIExpressCapabilityIDLaneMarginingRxSym": "0xfffffe000cc68038",
+  "_gIOPCIExpressCapabilityIDLatencyTolerenceReportingSym": "0xfffffe000cc67fc0",
+  "_gIOPCIExpressCapabilityIDMFVCSym": "0xfffffe000cc67f40",
+  "_gIOPCIExpressCapabilityIDMPCIeSym": "0xfffffe000cc68000",
+  "_gIOPCIExpressCapabilityIDMRIOVSym": "0xfffffe000cc67f88",
+  "_gIOPCIExpressCapabilityIDMulticastSym": "0xfffffe000cc67f90",
+  "_gIOPCIExpressCapabilityIDNPEMSym": "0xfffffe000cc68048",
+  "_gIOPCIExpressCapabilityIDPASIDSym": "0xfffffe000cc67fd8",
+  "_gIOPCIExpressCapabilityIDPL16GTsSym": "0xfffffe000cc68030",
+  "_gIOPCIExpressCapabilityIDPL32GTsSym": "0xfffffe000cc68050",
+  "_gIOPCIExpressCapabilityIDPMUXSym": "0xfffffe000cc67fd0",
+  "_gIOPCIExpressCapabilityIDPRISym": "0xfffffe000cc67f98",
+  "_gIOPCIExpressCapabilityIDPowerBudgetSym": "0xfffffe000cc67f20",
+  "_gIOPCIExpressCapabilityIDPrecisionTimeManagementSym": "0xfffffe000cc67ff8",
+  "_gIOPCIExpressCapabilityIDRCECEndpointAssociationSym": "0xfffffe000cc67f38",
+  "_gIOPCIExpressCapabilityIDRCInternalLinkCtrlSym": "0xfffffe000cc67f30",
+  "_gIOPCIExpressCapabilityIDRCLinkDeclarationSym": "0xfffffe000cc67f28",
+  "_gIOPCIExpressCapabilityIDReadinessTimeReportingSym": "0xfffffe000cc68010",
+  "_gIOPCIExpressCapabilityIDResizableBARSym": "0xfffffe000cc67fa8",
+  "_gIOPCIExpressCapabilityIDRootComplexRegBlockSym": "0xfffffe000cc67f50",
+  "_gIOPCIExpressCapabilityIDSFISym": "0xfffffe000cc68060",
+  "_gIOPCIExpressCapabilityIDSPCIeSym": "0xfffffe000cc67fc8",
+  "_gIOPCIExpressCapabilityIDSRIOVSym": "0xfffffe000cc67f80",
+  "_gIOPCIExpressCapabilityIDTPHRequesterSym": "0xfffffe000cc67fb8",
+  "_gIOPCIExpressCapabilityIDVC_MFVCPresentSym": "0xfffffe000cc67f48",
+  "_gIOPCIExpressCapabilityIDVFResizableBARSym": "0xfffffe000cc68020",
+  "_gIOPCIExpressCapabilityIDVSECSym": "0xfffffe000cc67f58",
+  "_gIOPCIExpressCapabilityIDVirtualChannelSym": "0xfffffe000cc67f10",
+  "_gIOPCIExpressLinkStatusKey": "0xfffffe000cc67de8",
+  "_gIOPCIFlags": "0xfffffe000cc67d98",
+  "_gIOPCIHPTypeKey": "0xfffffe000cc67dc8",
+  "_gIOPCIHotplugCapableKey": "0xfffffe000cc67dd8",
+  "_gIOPCILinkUpTimeoutKey": "0xfffffe000cc67e48",
+  "_gIOPCILogDomains": "0xfffffe000cc67e60",
+  "_gIOPCILogFlags": "0xfffffe000cc67e5c",
+  "_gIOPCILogModeFlags": "0xfffffe000cc67e58",
+  "_gIOPCIThunderboltKey": "0xfffffe000cc67dd0",
+  "_gIOPCITunnelControllerKey": "0xfffffe000cc67db8",
+  "_gIOPCITunnelIDKey": "0xfffffe000cc67db0",
+  "_gIOPCITunnelL1EnableKey": "0xfffffe000cc67de0",
+  "_gIOPCITunnelledKey": "0xfffffe000cc67dc0",
+  "_gIOPlatformDeviceASPMEnableKey": "0xfffffe000cc67df8",
+  "_gIOPlatformDeviceMessageKey": "0xfffffe000cc67df0",
+  "_gIOPlatformDeviceRelocatedKey": "0xfffffe000cc67e28",
+  "_gIOPlatformFreeDeviceResourcesKey": "0xfffffe000cc67e10",
+  "_gIOPlatformGetMessagedInterruptAddressKey": "0xfffffe000cc67e20",
+  "_gIOPlatformGetMessagedInterruptControllerKey": "0xfffffe000cc67e18",
+  "_gIOPlatformResolvePCIInterruptKey": "0xfffffe000cc67e08",
+  "_gIOPlatformSetDeviceInterruptsKey": "0xfffffe000cc67e00",
+  "_gIOPolledInterfaceActiveKey": "0xfffffe000cc67e30",
+  "_kmod_info": "0xfffffe000cc67cd0"
+ },
+ "data": [
+  "__ZL15IOAGPDevice_ktv",
+  "__ZL15IOPCIBridge_ktv",
+  "__ZL15IOPCIDevice_ktv",
+  "__ZL17gIOPCIPowerStates",
+  "__ZL19IOPCI2PCIBridge_ktv",
+  "__ZL19IOPCIHostBridge_ktv",
+  "__ZL19gIOPCIPowerStatesV1",
+  "__ZL19minBridgeAlignments",
+  "__ZL20IOPCIEventSource_ktv",
+  "__ZL20gPCIResourceTypeName",
+  "__ZL20minBARAddressDefault",
+  "__ZL21IOPCIConfigurator_ktv",
+  "__ZL21gIOPCIHostPowerStates",
+  "__ZL23IOPCIHostBridgeData_ktv",
+  "__ZL23maxBridgeAddressDefault",
+  "__ZL36IOPCIMessagedInterruptController_ktv",
+  "__ZN11IOAGPDevice10gMetaClassE",
+  "__ZN11IOAGPDevice10superClassE",
+  "__ZN11IOAGPDevice9metaClassE",
+  "__ZN11IOPCIBridge10gMetaClassE",
+  "__ZN11IOPCIBridge10superClassE",
+  "__ZN11IOPCIBridge9metaClassE",
+  "__ZN11IOPCIDevice10gMetaClassE",
+  "__ZN11IOPCIDevice10superClassE",
+  "__ZN11IOPCIDevice9metaClassE",
+  "__ZN15IOPCI2PCIBridge10gMetaClassE",
+  "__ZN15IOPCI2PCIBridge10superClassE",
+  "__ZN15IOPCI2PCIBridge9metaClassE",
+  "__ZN15IOPCIHostBridge10gMetaClassE",
+  "__ZN15IOPCIHostBridge10superClassE",
+  "__ZN15IOPCIHostBridge9metaClassE",
+  "__ZN16IOPCIEventSource10gMetaClassE",
+  "__ZN16IOPCIEventSource10superClassE",
+  "__ZN16IOPCIEventSource9metaClassE",
+  "__ZN17IOPCIConfigurator10gMetaClassE",
+  "__ZN17IOPCIConfigurator10superClassE",
+  "__ZN17IOPCIConfigurator9metaClassE",
+  "__ZN19IOPCIHostBridgeData10gMetaClassE",
+  "__ZN19IOPCIHostBridgeData10superClassE",
+  "__ZN19IOPCIHostBridgeData9metaClassE",
+  "__ZN32IOPCIMessagedInterruptController10gMetaClassE",
+  "__ZN32IOPCIMessagedInterruptController10superClassE",
+  "__ZN32IOPCIMessagedInterruptController9metaClassE",
+  "__ZTV11IOAGPDevice",
+  "__ZTV11IOPCIBridge",
+  "__ZTV11IOPCIDevice",
+  "__ZTV15IOPCI2PCIBridge",
+  "__ZTV15IOPCIHostBridge",
+  "__ZTV16IOPCIEventSource",
+  "__ZTV17IOPCIConfigurator",
+  "__ZTV19IOPCIHostBridgeData",
+  "__ZTV32IOPCIMessagedInterruptController",
+  "__ZTVN11IOAGPDevice9MetaClassE",
+  "__ZTVN11IOPCIBridge9MetaClassE",
+  "__ZTVN11IOPCIDevice9MetaClassE",
+  "__ZTVN15IOPCI2PCIBridge9MetaClassE",
+  "__ZTVN15IOPCIHostBridge9MetaClassE",
+  "__ZTVN16IOPCIEventSource9MetaClassE",
+  "__ZTVN17IOPCIConfigurator9MetaClassE",
+  "__ZTVN19IOPCIHostBridgeData9MetaClassE",
+  "__ZTVN32IOPCIMessagedInterruptController9MetaClassE",
+  "__ZZ14IOPCIRangeFreeP10IOPCIRangeE19kalloc_type_view_68",
+  "__ZZ15IOPCIRangeAllocvE19kalloc_type_view_58",
+  "__ZZL14IOPCILogDevicePKcP11IOPCIDevicejbE11_os_log_fmt",
+  "__ZZN11IOPCIBridge10publishNubEP11IOPCIDevicejE11_os_log_fmt",
+  "__ZZN11IOPCIBridge10publishNubEP11IOPCIDevicejE11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge10publishNubEP11IOPCIDevicejE11_os_log_fmt_1",
+  "__ZZN11IOPCIBridge10publishNubEP11IOPCIDevicejE21kalloc_type_view_3263",
+  "__ZZN11IOPCIBridge11linkRetrainEP11IOPCIDevicebE11_os_log_fmt",
+  "__ZZN11IOPCIBridge11pciMatchNubEP11IOPCIDeviceP12OSDictionaryPiE11_os_log_fmt",
+  "__ZZN11IOPCIBridge11pciMatchNubEP11IOPCIDeviceP12OSDictionaryPiE8matching",
+  "__ZZN11IOPCIBridge11resetDeviceE22tIOPCIDeviceResetTypes24tIOPCIDeviceResetOptionsE11_os_log_fmt",
+  "__ZZN11IOPCIBridge13deferredProbeEP11IOPCIDeviceE11_os_log_fmt",
+  "__ZZN11IOPCIBridge13deferredProbeEP11IOPCIDeviceE11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge13probeBusGatedEP14probeBusParamsE11_os_log_fmt",
+  "__ZZN11IOPCIBridge13probeBusGatedEP14probeBusParamsE11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge13protectDeviceEP11IOPCIDevicejjE11_os_log_fmt",
+  "__ZZN11IOPCIBridge13restoreQEnterEP11IOPCIDeviceE11_os_log_fmt",
+  "__ZZN11IOPCIBridge14constructRangeEP17IOPCIAddressSpaceyyP7OSArrayE11_os_log_fmt",
+  "__ZZN11IOPCIBridge15getNubResourcesEP9IOServiceE11_os_log_fmt",
+  "__ZZN11IOPCIBridge15saveDeviceStateEP11IOPCIDevicejE11_os_log_fmt",
+  "__ZZN11IOPCIBridge15saveDeviceStateEP11IOPCIDevicejE11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge15saveDeviceStateEP11IOPCIDevicejE11_os_log_fmt_1",
+  "__ZZN11IOPCIBridge15saveDeviceStateEP11IOPCIDevicejE11_os_log_fmt_2",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_1",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_2",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_3",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_4",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_5",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_6",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_7",
+  "__ZZN11IOPCIBridge16resetDeviceGatedEP22tIOPCIDeviceResetTypesP24tIOPCIDeviceResetOptionsE11_os_log_fmt_8",
+  "__ZZN11IOPCIBridge17createEventSourceEP8OSObjectPFvS1_P16IOPCIEventSourcePK10IOPCIEventEjE21kalloc_type_view_6410",
+  "__ZZN11IOPCIBridge18compareAddressCellEjPjS0_E8spacesEq",
+  "__ZZN11IOPCIBridge18kernelRequestProbeEP11IOPCIDevicejE11_os_log_fmt",
+  "__ZZN11IOPCIBridge18restoreTunnelStateEP11IOPCIDevicejPbE11_os_log_fmt",
+  "__ZZN11IOPCIBridge18waitForDeviceReadyEP11IOPCIDeviceE11_os_log_fmt",
+  "__ZZN11IOPCIBridge18waitForDeviceReadyEP11IOPCIDeviceE11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt_1",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt_2",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt_3",
+  "__ZZN11IOPCIBridge19_restoreDeviceStateEP11IOPCIDevicejE11_os_log_fmt_4",
+  "__ZZN11IOPCIBridge19restoreMachineStateEjP11IOPCIDeviceE11_os_log_fmt",
+  "__ZZN11IOPCIBridge19restoreMachineStateEjP11IOPCIDeviceE11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge19restoreMachineStateEjP11IOPCIDeviceE11_os_log_fmt_1",
+  "__ZZN11IOPCIBridge19setDevicePowerStateEP11IOPCIDevicejmmE11_os_log_fmt",
+  "__ZZN11IOPCIBridge23calculateL1PMParametersEP11IOPCIDeviceS1_E11_os_log_fmt",
+  "__ZZN11IOPCIBridge23calculateL1PMParametersEP11IOPCIDeviceS1_E11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge23resolveLegacyInterruptsEP9IOServiceP11IOPCIDeviceE11_os_log_fmt",
+  "__ZZN11IOPCIBridge24_restoreDeviceDependentsEP11IOPCIDevicejS1_E11_os_log_fmt",
+  "__ZZN11IOPCIBridge24_restoreDeviceDependentsEP11IOPCIDevicejS1_E11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge26waitForTerminateThreadCallEP11thread_callE11_os_log_fmt",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_1",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_2",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_3",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_4",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_5",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_6",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_7",
+  "__ZZN11IOPCIBridge29childClientCrashRecoveryGatedEP11IOPCIDeviceE11_os_log_fmt_8",
+  "__ZZN11IOPCIBridge4freeEvE21kalloc_type_view_1446",
+  "__ZZN11IOPCIBridge4initEP12OSDictionaryE21kalloc_type_view_1432",
+  "__ZZN11IOPCIBridge5startEP9IOServiceE11_os_log_fmt",
+  "__ZZN11IOPCIBridge8configOpEP14configOpParamsE11_os_log_fmt",
+  "__ZZN11IOPCIBridge8configOpEP14configOpParamsE11_os_log_fmt_0",
+  "__ZZN11IOPCIBridge8configOpEP14configOpParamsE11_os_log_fmt_1",
+  "__ZZN11IOPCIBridge8configOpEP14configOpParamsE11_os_log_fmt_2",
+  "__ZZN11IOPCIBridge8configOpEP14configOpParamsE11_os_log_fmt_3",
+  "__ZZN11IOPCIBridge9matchKeysEP11IOPCIDevicePKcjhE11_os_log_fmt",
+  "__ZZN11IOPCIDevice11handleCloseEP9IOServicejE11_os_log_fmt",
+  "__ZZN11IOPCIDevice11handleCloseEP9IOServicejE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice12getResourcesEvE11_os_log_fmt",
+  "__ZZN11IOPCIDevice12getResourcesEvE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice12getResourcesEvE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice12initReservedEvE20kalloc_type_view_472",
+  "__ZZN11IOPCIDevice13initiatePauseEvE11_os_log_fmt",
+  "__ZZN11IOPCIDevice13resetFunctionE24tIOPCIDeviceResetOptionsE11_os_log_fmt",
+  "__ZZN11IOPCIDevice15GetBARInfo_ImplEhPhPyS0_E11_os_log_fmt",
+  "__ZZN11IOPCIDevice15GetBARInfo_ImplEhPhPyS0_E11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice15GetBARInfo_ImplEhPhPyS0_E11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice15GetBARInfo_ImplEhPhPyS0_E12barRegisters",
+  "__ZZN11IOPCIDevice15detachFromChildEP15IORegistryEntryPK15IORegistryPlaneE11_os_log_fmt",
+  "__ZZN11IOPCIDevice16lookupCapabilityEjPjPtE11_os_log_fmt",
+  "__ZZN11IOPCIDevice16lookupCapabilityEjPjPtE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt_2",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt_3",
+  "__ZZN11IOPCIDevice16setPCIPowerStateEhjE11_os_log_fmt_4",
+  "__ZZN11IOPCIDevice17deviceMemoryRead8EhyPhjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice17deviceMemoryRead8EhyPhjE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice17deviceMemoryRead8EhyPhjE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice17reprobeThreadCallEP11thread_callE11_os_log_fmt",
+  "__ZZN11IOPCIDevice17reprobeThreadCallEP11thread_callE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice17waitForPauseReadyEPvE11_os_log_fmt",
+  "__ZZN11IOPCIDevice17waitForPauseReadyEPvE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice17waitForPauseReadyEPvE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice17waitForPauseReadyEPvE11_os_log_fmt_2",
+  "__ZZN11IOPCIDevice18ClientCrashed_ImplEP9IOServiceyE11_os_log_fmt",
+  "__ZZN11IOPCIDevice18ClientCrashed_ImplEP9IOServiceyE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice18ClientCrashed_ImplEP9IOServiceyE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice18ClientCrashed_ImplEP9IOServiceyE11_os_log_fmt_2",
+  "__ZZN11IOPCIDevice18SetProperties_ImplEP12OSDictionaryE11_os_log_fmt",
+  "__ZZN11IOPCIDevice18SetProperties_ImplEP12OSDictionaryE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice18SetProperties_ImplEP12OSDictionaryE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice18_MemoryAccess_ImplEyyyPyP9IOServicejE11_os_log_fmt",
+  "__ZZN11IOPCIDevice18_MemoryAccess_ImplEyyyPyP9IOServicejE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice18__CopyDeviceMemoryEyPP18IOMemoryDescriptorP9IOServicebE11_os_log_fmt",
+  "__ZZN11IOPCIDevice18__CopyDeviceMemoryEyPP18IOMemoryDescriptorP9IOServicebE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice18__CopyDeviceMemoryEyPP18IOMemoryDescriptorP9IOServicebE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice18deviceMemoryRead16EhyPtjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice18deviceMemoryRead16EhyPtjE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice18deviceMemoryRead16EhyPtjE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice18deviceMemoryRead32EhyPjjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice18deviceMemoryRead32EhyPjjE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice18deviceMemoryRead32EhyPjjE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice18deviceMemoryRead64EhyPyjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice18deviceMemoryRead64EhyPyjE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice18deviceMemoryRead64EhyPyjE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice18deviceMemoryWrite8EhyhjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice18matchPropertyTableEP12OSDictionaryE11_os_log_fmt",
+  "__ZZN11IOPCIDevice18matchPropertyTableEP12OSDictionaryE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice18matchPropertyTableEP12OSDictionaryE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice18matchPropertyTableEP12OSDictionaryE11_os_log_fmt_2",
+  "__ZZN11IOPCIDevice19_ManageSession_ImplEP9IOServicebjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice19deviceMemoryWrite16EhytjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice19deviceMemoryWrite32EhyjjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice19deviceMemoryWrite64EhyyjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice19serializeLinkStatusEPvP11OSSerializeE11_os_log_fmt",
+  "__ZZN11IOPCIDevice19serializeLinkStatusEPvP11OSSerializeE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice19setLatencyToleranceEjyE9ltrScales",
+  "__ZZN11IOPCIDevice20isFunctionAccessibleEPS_E11_os_log_fmt",
+  "__ZZN11IOPCIDevice20isFunctionAccessibleEPS_E11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice20isFunctionAccessibleEPS_E11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice20isFunctionAccessibleEPS_E11_os_log_fmt_2",
+  "__ZZN11IOPCIDevice21hasPCIPowerManagementEjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice21republishTimerHandlerEP18IOTimerEventSourceE11_os_log_fmt",
+  "__ZZN11IOPCIDevice21republishTimerHandlerEP18IOTimerEventSourceE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice24enablePCIPowerManagementEjE11_os_log_fmt",
+  "__ZZN11IOPCIDevice24enablePCIPowerManagementEjE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOServiceE11_os_log_fmt",
+  "__ZZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOServiceE11_os_log_fmt_0",
+  "__ZZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOServiceE11_os_log_fmt_1",
+  "__ZZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOServiceE11_os_log_fmt_2",
+  "__ZZN11IOPCIDevice4freeEvE20kalloc_type_view_505",
+  "__ZZN11IOPCIDevice4freeEvE20kalloc_type_view_543",
+  "__ZZN11IOPCIDevice5resetE22tIOPCIDeviceResetTypes24tIOPCIDeviceResetOptionsE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge14handleAEREventEbE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge14handleAEREventEbE11_os_log_fmt_0",
+  "__ZZN15IOPCI2PCIBridge14startBootDeferEP9IOServiceE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge15attnButtonTimerEP18IOTimerEventSourceE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge15attnButtonTimerEP18IOTimerEventSourceE11_os_log_fmt_0",
+  "__ZZN15IOPCI2PCIBridge15attnButtonTimerEP18IOTimerEventSourceE11_os_log_fmt_1",
+  "__ZZN15IOPCI2PCIBridge15dllscEventTimerEP18IOTimerEventSourceE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_0",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_1",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_2",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_3",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_4",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_5",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_6",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_7",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_8",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt_9",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__10_",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__11_",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__12_",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__13_",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__14_",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__15_",
+  "__ZZN15IOPCI2PCIBridge15handleInterruptEP22IOInterruptEventSourceiE11_os_log_fmt__16_",
+  "__ZZN15IOPCI2PCIBridge16adjustPowerStateEmE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge17detectLinkPartnerEvE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge17detectLinkPartnerEvE11_os_log_fmt_0",
+  "__ZZN15IOPCI2PCIBridge17detectLinkPartnerEvE11_os_log_fmt_1",
+  "__ZZN15IOPCI2PCIBridge17detectLinkPartnerEvE11_os_log_fmt_2",
+  "__ZZN15IOPCI2PCIBridge17detectLinkPartnerEvE11_os_log_fmt_3",
+  "__ZZN15IOPCI2PCIBridge17setTunnelL1EnableEP11IOPCIDeviceP9IOServicebE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge17setTunnelL1EnableEP11IOPCIDeviceP9IOServicebE11_os_log_fmt_0",
+  "__ZZN15IOPCI2PCIBridge18setPowerStateGatedEPmP9IOServiceE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge21startBridgeInterruptsEP9IOServiceE21kalloc_type_view_5775",
+  "__ZZN15IOPCI2PCIBridge22constructAERIOPCIEventEP11IOPCIDevicebP10IOPCIEventPjS4_S4_E11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge22enableBridgeInterruptsEvE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge22enableBridgeInterruptsEvE11_os_log_fmt_0",
+  "__ZZN15IOPCI2PCIBridge23attnButtonHandlerFinishEP11thread_callE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge23disableBridgeInterruptsEvE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge4stopEP9IOServiceE21kalloc_type_view_6205",
+  "__ZZN15IOPCI2PCIBridge5startEP9IOServiceE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge8probeBusEP9IOServicehE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge9checkLinkEjE11_os_log_fmt",
+  "__ZZN15IOPCI2PCIBridge9checkLinkEjE11_os_log_fmt_0",
+  "__ZZN15IOPCIHostBridge14childPublishedEPvP9IOServiceP10IONotifierE11_os_log_fmt",
+  "__ZZN15IOPCIHostBridge14childPublishedEPvP9IOServiceP10IONotifierE11_os_log_fmt_0",
+  "__ZZN16IOPCIEventSource4freeEvE21kalloc_type_view_6547",
+  "__ZZN17IOPCIConfigurator10createRootEvE20kalloc_type_view_588",
+  "__ZZN17IOPCIConfigurator12allocateProcEPvP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator12configAccessEP16IOPCIConfigEntrybE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator12matchDTEntryEP15IORegistryEntryPvE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator12matchDTEntryEP15IORegistryEntryPvE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt_2",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt_3",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE11_os_log_fmt_4",
+  "__ZZN17IOPCIConfigurator13addHostBridgeEP15IOPCIHostBridgeE20kalloc_type_view_675",
+  "__ZZN17IOPCIConfigurator13bootResetProcEPvP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator13bridgeScanBusEP16IOPCIConfigEntryhE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator13bridgeScanBusEP16IOPCIConfigEntryhE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator13waitForLinkUpEP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator15bridgeDeadChildEP16IOPCIConfigEntryS1_E11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_2",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_3",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_4",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_5",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_6",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE11_os_log_fmt_7",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE21kalloc_type_view_2443",
+  "__ZZN17IOPCIConfigurator16bridgeProbeChildEP16IOPCIConfigEntry17IOPCIAddressSpaceE21kalloc_type_view_2490",
+  "__ZZN17IOPCIConfigurator17bridgeFinishProbeEP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator17bridgeFinishProbeEP16IOPCIConfigEntryE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator17bridgeFinishProbeEP16IOPCIConfigEntryE11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt_2",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt_3",
+  "__ZZN17IOPCIConfigurator17bridgeProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt_4",
+  "__ZZN17IOPCIConfigurator17bridgeRemoveChildEP16IOPCIConfigEntryS1_E11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator17deleteConfigEntryEP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator17deleteConfigEntryEP16IOPCIConfigEntryE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator17deleteConfigEntryEP16IOPCIConfigEntryE21kalloc_type_view_2210",
+  "__ZZN17IOPCIConfigurator17deviceProbeRangesEP16IOPCIConfigEntryjE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator17logAllocatorRangeEP16IOPCIConfigEntryP10IOPCIRangecE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator17rangeListContainsEP10IOPCIRangeyE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator17writeLatencyTimerEP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator17writeLatencyTimerEP16IOPCIConfigEntryE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator18bridgeMoveChildrenEP16IOPCIConfigEntryS1_jE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator18bridgeMoveChildrenEP16IOPCIConfigEntryS1_jE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator18checkCacheLineSizeEP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator18checkCacheLineSizeEP16IOPCIConfigEntryE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator18findEntryByAddressEP15IORegistryEntryyE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator18findEntryByAddressEP15IORegistryEntryyE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator18findEntryByAddressEP15IORegistryEntryyE11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator18findEntryByAddressEP15IORegistryEntryyE11_os_log_fmt_2",
+  "__ZZN17IOPCIConfigurator19bridgeMarkChildDeadEP16IOPCIConfigEntryS1_E11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator19bridgeMarkChildDeadEP16IOPCIConfigEntryS1_E11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator19constructPropertiesEP16IOPCIConfigEntryE12genericNames",
+  "__ZZN17IOPCIConfigurator20bridgeTotalResourcesEP16IOPCIConfigEntryjE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator20bridgeTotalResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator20bridgeTotalResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator20bridgeTotalResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_2",
+  "__ZZN17IOPCIConfigurator20calculateTopologyMPSEP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator20calculateTopologyMPSEP16IOPCIConfigEntryE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator22bridgeProbeChildRangesEP16IOPCIConfigEntryjE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator22bridgeProbeChildRangesEP16IOPCIConfigEntryjE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_2",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_3",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_4",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_5",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_6",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_7",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_8",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt_9",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt__10_",
+  "__ZZN17IOPCIConfigurator23bridgeAllocateResourcesEP16IOPCIConfigEntryjE11_os_log_fmt__11_",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_2",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_3",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_4",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_5",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_6",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_7",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_8",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_9",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt__10_",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt__11_",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt__12_",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt__13_",
+  "__ZZN17IOPCIConfigurator24bridgeApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt__14_",
+  "__ZZN17IOPCIConfigurator24bridgeFinalizeConfigProcEPvP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator24bridgeFinalizeConfigProcEPvP16IOPCIConfigEntryE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator24deviceApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator24deviceApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator24deviceApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator24deviceApplyConfigurationEP16IOPCIConfigEntryjbE11_os_log_fmt_2",
+  "__ZZN17IOPCIConfigurator24probeBaseAddressRegisterEP16IOPCIConfigEntryjjE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator25bridgeConstructDeviceTreeEPvP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator25bridgeConstructDeviceTreeEPvP16IOPCIConfigEntryE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator25bridgeConstructDeviceTreeEPvP16IOPCIConfigEntryE11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator25bridgeConstructDeviceTreeEPvP16IOPCIConfigEntryE11_os_log_fmt_2",
+  "__ZZN17IOPCIConfigurator29constructAddressingPropertiesEP16IOPCIConfigEntryP12OSDictionaryE12barRegisters",
+  "__ZZN17IOPCIConfigurator7iterateEPKcMS_FiPvP16IOPCIConfigEntryES6_S2_E11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator7iterateEPKcMS_FiPvP16IOPCIConfigEntryES6_S2_E11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator7iterateEPKcMS_FiPvP16IOPCIConfigEntryES6_S2_E11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_1",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_2",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_3",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_4",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_5",
+  "__ZZN17IOPCIConfigurator8configOpEP9IOServicemPvS2_E11_os_log_fmt_6",
+  "__ZZN17IOPCIConfigurator8scanProcEPvP16IOPCIConfigEntryE11_os_log_fmt",
+  "__ZZN17IOPCIConfigurator8scanProcEPvP16IOPCIConfigEntryE11_os_log_fmt_0",
+  "__ZZN17IOPCIConfigurator8scanProcEPvP16IOPCIConfigEntryE11_os_log_fmt_1",
+  "__ZZN19IOPCIHostBridgeData11tunnelsWaitEP11IOPCIDeviceE11_os_log_fmt",
+  "__ZZN19IOPCIHostBridgeData11tunnelsWaitEP11IOPCIDeviceE11_os_log_fmt_0",
+  "__ZZN19IOPCIHostBridgeData17addPCIEPowerChildEP9IOServiceE11_os_log_fmt",
+  "__ZZN19IOPCIHostBridgeData17addPCIEPowerChildEP9IOServiceE11_os_log_fmt_0",
+  "__ZZN19IOPCIHostBridgeData18finishMachineStateEjE11_os_log_fmt",
+  "__ZZN19IOPCIHostBridgeData18finishMachineStateEjE11_os_log_fmt_0",
+  "__ZZN19IOPCIHostBridgeData20removePCIEPowerChildEP17IOPowerConnectionE11_os_log_fmt",
+  "__ZZN19IOPCIHostBridgeData20tunnelSleepIncrementEPKcbE11_os_log_fmt",
+  "__ZZN19IOPCIHostBridgeData20tunnelSleepIncrementEPKcbE11_os_log_fmt_0",
+  "__ZZN19IOPCIHostBridgeData21disablePowerAssertionEvE11_os_log_fmt",
+  "__ZZN19IOPCIHostBridgeData21powerAssertionTimeoutEP18IOTimerEventSourceE11_os_log_fmt",
+  "__ZZN19IOPCIHostBridgeData21powerStateDidChangeToEmmP9IOServiceE11_os_log_fmt",
+  "__ZZN32IOPCIMessagedInterruptController12allocVectorsEjE20kalloc_type_view_239",
+  "__ZZN32IOPCIMessagedInterruptController12allocVectorsEjE20kalloc_type_view_264",
+  "__ZZN32IOPCIMessagedInterruptController15enableDeviceMSIEP11IOPCIDeviceE11_os_log_fmt",
+  "__ZZN32IOPCIMessagedInterruptController16disableDeviceMSIEP11IOPCIDeviceE11_os_log_fmt",
+  "__ZZN32IOPCIMessagedInterruptController19deallocateInterruptEjE20kalloc_type_view_799",
+  "__ZZZN11IOPCIBridge8configOpEP14configOpParamsEUb0_E11_os_log_fmt",
+  "__ZZZN11IOPCIDevice16lookupCapabilityEjPjPtEUb0_E11_os_log_fmt",
+  "__ZZZN11IOPCIDevice17waitForPauseReadyEPvEUb_E11_os_log_fmt",
+  "__ZZZN15IOPCI2PCIBridge21powerStateDidChangeToEmmP9IOServiceEUb2_E11_os_log_fmt",
+  "__ZZZN15IOPCI2PCIBridge8busProbeEP11IOPCIDevicejEUb1_E11_os_log_fmt",
+  "__ZZZN15IOPCI2PCIBridge8busProbeEP11IOPCIDevicejEUb1_E11_os_log_fmt_0",
+  "__ZZZN15IOPCI2PCIBridge8busProbeEP11IOPCIDevicejEUb1_E11_os_log_fmt_1",
+  "__ZZZN15IOPCI2PCIBridge8busProbeEP11IOPCIDevicejEUb1_E11_os_log_fmt_2",
+  "__ZZZN19IOPCIHostBridgeData26restartPowerAssertionTimerEvEUb_E11_os_log_fmt",
+  "__ZZZN19IOPCIHostBridgeData26restartPowerAssertionTimerEvEUb_E11_os_log_fmt_0",
+  "___block_descriptor_tmp",
+  "___block_descriptor_tmp.145",
+  "___block_descriptor_tmp.151",
+  "___block_descriptor_tmp.318",
+  "___block_descriptor_tmp.360",
+  "___block_descriptor_tmp.65",
+  "__antimain",
+  "__kext_apple_cc",
+  "__realmain",
+  "_gIOPCICapabilityIDAFSym",
+  "_gIOPCICapabilityIDAGP8Sym",
+  "_gIOPCICapabilityIDAGPSym",
+  "_gIOPCICapabilityIDCPCIHotswapSym",
+  "_gIOPCICapabilityIDCPCIResourceControlSym",
+  "_gIOPCICapabilityIDDebugPortSym",
+  "_gIOPCICapabilityIDEnhancedAllocationSym",
+  "_gIOPCICapabilityIDFPBSym",
+  "_gIOPCICapabilityIDHotplugSym",
+  "_gIOPCICapabilityIDLDTSym",
+  "_gIOPCICapabilityIDMSISym",
+  "_gIOPCICapabilityIDMSIXSym",
+  "_gIOPCICapabilityIDPCIExpressSym",
+  "_gIOPCICapabilityIDPCIXSym",
+  "_gIOPCICapabilityIDPowerManagementSym",
+  "_gIOPCICapabilityIDSATAConfigurationSym",
+  "_gIOPCICapabilityIDSecureSym",
+  "_gIOPCICapabilityIDSlotIDSym",
+  "_gIOPCICapabilityIDVendorSpecificSym",
+  "_gIOPCICapabilityIDVitalProductDataSym",
+  "_gIOPCIDARTErrorData",
+  "_gIOPCIDeviceChangedKey",
+  "_gIOPCIDeviceHiddenKey",
+  "_gIOPCIExpressCapabilityIDAMDSym",
+  "_gIOPCIExpressCapabilityIDATSSym",
+  "_gIOPCIExpressCapabilityIDAccessControlServicesSym",
+  "_gIOPCIExpressCapabilityIDAlternateProtocolSym",
+  "_gIOPCIExpressCapabilityIDAlternativeRoutingIDSym",
+  "_gIOPCIExpressCapabilityIDCACSym",
+  "_gIOPCIExpressCapabilityIDDPASym",
+  "_gIOPCIExpressCapabilityIDDPCSym",
+  "_gIOPCIExpressCapabilityIDDVSECSym",
+  "_gIOPCIExpressCapabilityIDDataLinkFeatureSym",
+  "_gIOPCIExpressCapabilityIDDeviceSerialNumberSym",
+  "_gIOPCIExpressCapabilityIDErrorReportingSym",
+  "_gIOPCIExpressCapabilityIDFRSQueueingSym",
+  "_gIOPCIExpressCapabilityIDHierarchyIDSym",
+  "_gIOPCIExpressCapabilityIDL1PMSubstatesSym",
+  "_gIOPCIExpressCapabilityIDLNRSym",
+  "_gIOPCIExpressCapabilityIDLaneMarginingRxSym",
+  "_gIOPCIExpressCapabilityIDLatencyTolerenceReportingSym",
+  "_gIOPCIExpressCapabilityIDMFVCSym",
+  "_gIOPCIExpressCapabilityIDMPCIeSym",
+  "_gIOPCIExpressCapabilityIDMRIOVSym",
+  "_gIOPCIExpressCapabilityIDMulticastSym",
+  "_gIOPCIExpressCapabilityIDNPEMSym",
+  "_gIOPCIExpressCapabilityIDPASIDSym",
+  "_gIOPCIExpressCapabilityIDPL16GTsSym",
+  "_gIOPCIExpressCapabilityIDPL32GTsSym",
+  "_gIOPCIExpressCapabilityIDPMUXSym",
+  "_gIOPCIExpressCapabilityIDPRISym",
+  "_gIOPCIExpressCapabilityIDPowerBudgetSym",
+  "_gIOPCIExpressCapabilityIDPrecisionTimeManagementSym",
+  "_gIOPCIExpressCapabilityIDRCECEndpointAssociationSym",
+  "_gIOPCIExpressCapabilityIDRCInternalLinkCtrlSym",
+  "_gIOPCIExpressCapabilityIDRCLinkDeclarationSym",
+  "_gIOPCIExpressCapabilityIDReadinessTimeReportingSym",
+  "_gIOPCIExpressCapabilityIDResizableBARSym",
+  "_gIOPCIExpressCapabilityIDRootComplexRegBlockSym",
+  "_gIOPCIExpressCapabilityIDSFISym",
+  "_gIOPCIExpressCapabilityIDSPCIeSym",
+  "_gIOPCIExpressCapabilityIDSRIOVSym",
+  "_gIOPCIExpressCapabilityIDTPHRequesterSym",
+  "_gIOPCIExpressCapabilityIDVC_MFVCPresentSym",
+  "_gIOPCIExpressCapabilityIDVFResizableBARSym",
+  "_gIOPCIExpressCapabilityIDVSECSym",
+  "_gIOPCIExpressCapabilityIDVirtualChannelSym",
+  "_gIOPCIExpressLinkStatusKey",
+  "_gIOPCIFlags",
+  "_gIOPCIHPTypeKey",
+  "_gIOPCIHotplugCapableKey",
+  "_gIOPCILinkUpTimeoutKey",
+  "_gIOPCILogDomains",
+  "_gIOPCILogFlags",
+  "_gIOPCILogModeFlags",
+  "_gIOPCIThunderboltKey",
+  "_gIOPCITunnelControllerKey",
+  "_gIOPCITunnelIDKey",
+  "_gIOPCITunnelL1EnableKey",
+  "_gIOPCITunnelledKey",
+  "_gIOPlatformDeviceASPMEnableKey",
+  "_gIOPlatformDeviceMessageKey",
+  "_gIOPlatformDeviceRelocatedKey",
+  "_gIOPlatformFreeDeviceResourcesKey",
+  "_gIOPlatformGetMessagedInterruptAddressKey",
+  "_gIOPlatformGetMessagedInterruptControllerKey",
+  "_gIOPlatformResolvePCIInterruptKey",
+  "_gIOPlatformSetDeviceInterruptsKey",
+  "_gIOPolledInterfaceActiveKey",
+  "_kmod_info"
+ ]
+}

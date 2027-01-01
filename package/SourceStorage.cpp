@@ -17,6 +17,10 @@ extern "C" void source_storage_base_init(void) __asm__("__GLOBAL__sub_I_IOBlockS
 extern "C" void source_storage_ufs_init(void) __asm__("__GLOBAL__sub_I_NativeOpenVmmBlock.cpp");
 extern "C" void source_storage_ram_init(void) __asm__("__GLOBAL__sub_I_NativeRamBlock.cpp");
 extern "C" IOService *native_ufs_source_create(void);
+// The kernel's PCIe root bus (drivers/OpenVmmPcie) registers its classes with the storage ones and starts on the
+// platform expert.
+extern "C" void native_openvmm_pcie_register(void) __attribute__((weak_import));
+extern "C" void native_openvmm_pcie_start(IOService *platform) __attribute__((weak_import));
 extern "C" bool native_source_root_policies_load(void);
 // NativeUfs records how far root start got and the last soft-failure reason.
 extern "C" volatile uint32_t native_ufs_root_step;
@@ -322,6 +326,7 @@ extern "C" void native_source_storage_start(void)
     status = OSMetaClass::postModLoad(handle);
     if (status != kOSReturnSuccess)
         panic("SourceStorage: class registration failed %x", status);
+    if (&native_openvmm_pcie_register) native_openvmm_pcie_register();
 
     startup_mark("platform-provider");
     OSDictionary *matching = IOService::serviceMatching("IOPlatformExpertDevice");
@@ -338,6 +343,7 @@ extern "C" void native_source_storage_start(void)
     printf("SourceStorage: UFS started through public IOStorageFamily interface\n");
     startup_mark("data-start");
     start_data_disk(provider);
+    if (&native_openvmm_pcie_start) native_openvmm_pcie_start(provider);
     // The UFS log area exists from here on; the writer only runs with log=1.
     startup_mark("log-start");
     boot_log_tick(0);
