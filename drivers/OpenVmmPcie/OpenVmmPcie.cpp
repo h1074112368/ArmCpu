@@ -401,18 +401,15 @@ IOService *OpenVmmPcie::probe(IOService *provider, SInt32 *score)
         return nullptr;
     }
     // reg of /arm-io/pcie is the ECAM: one 4 KiB page per bus. Only the pages read are mapped.
+    // getDeviceMemoryWithIndex borrows the provider's memory object; it is not retained for us.
     IODeviceMemory *ecam = provider->getDeviceMemoryWithIndex(0);
     if (ecam == nullptr || ecam->getLength() < (kMaxBuses << 20) || (ecam->getPhysicalAddress() & 0xfffff) != 0 ||
         (fMapLock = IOLockAlloc()) == nullptr) {
         IOLog("OpenVmmPcie: %s has no 256 MiB ECAM at a 1 MiB boundary\n", provider->getName());
-        if (ecam != nullptr) {
-            ecam->release();
-        }
         return nullptr;
     }
     fEcamBase = ecam->getPhysicalAddress();
     fEcamBuses = kMaxBuses;
-    ecam->release();
     return this;
 }
 
@@ -1252,13 +1249,12 @@ void native_openvmm_pcie_start(IOService *platform)
         return;
     }
     openvmm_pcie_stage = 5;
-    // The frame is reg of the gic-mbi node.
+    // The frame is reg of the gic-mbi node (the provider's memory object is borrowed, not retained).
     IOPhysicalAddress frame = 0xEFFE8000;
     IODeviceMemory *frameMemory = mbi->getDeviceMemoryWithIndex(0);
     if (frameMemory != nullptr && frameMemory->getLength() == 0x1000) {
         frame = frameMemory->getPhysicalAddress();
     }
-    OSSafeReleaseNULL(frameMemory);
     OpenVmmPcieMSI *msi = OpenVmmPcieMSI::withFrame(gic, frame);
     openvmm_pcie_stage = 6;
     OpenVmmPcie *bridge = OSTypeAlloc(OpenVmmPcie);
