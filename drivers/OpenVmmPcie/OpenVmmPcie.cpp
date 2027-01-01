@@ -967,27 +967,61 @@ extern void native_openvmm_pcie_static_init(void) __asm__("__GLOBAL__sub_I_OpenV
 static IOService *gPcieBridge;
 static OpenVmmReimsProbe *gReimsProbe;
 
-static IOService *childNamed(IOService *parent, const char *name)
+// The service named name at or below parent in the service plane, retained: the nearest first, to a
+// limited depth. (ArmDTPlatform hangs the /arm-io devices' nubs below itself, three entries below
+// IOKit's root nub.)
+static IOService *serviceNamed(IOService *parent, const char *name, unsigned depth)
 {
     OSIterator *iterator = parent->getChildIterator(gIOServicePlane);
-    IOService *found = nullptr;
     if (iterator == nullptr) {
         return nullptr;
     }
+    IOService *found = nullptr;
     OSObject *object;
-    while ((object = iterator->getNextObject()) != nullptr) {
+    while (found == nullptr && (object = iterator->getNextObject()) != nullptr) {
         IOService *service = OSDynamicCast(IOService, object);
         if (service != nullptr && strcmp(service->getName(), name) == 0) {
             found = service;
             service->retain();
-            break;
+        }
+    }
+    if (found == nullptr && depth > 1) {
+        iterator->reset();
+        while (found == nullptr && (object = iterator->getNextObject()) != nullptr) {
+            IOService *service = OSDynamicCast(IOService, object);
+            if (service != nullptr) {
+                found = serviceNamed(service, name, depth - 1);
+            }
         }
     }
     iterator->release();
     return found;
 }
 
-// Every PCI function below the bridge in the service plane, for the serial log.
+// The names of a service's direct children, for the serial log when a node is missing.
+static void logChildren(IOService *parent, const char *what)
+{
+    OSIterator *iterator = parent->getChildIterator(gIOServicePlane);
+    if (iterator == nullptr) {
+        IOLog("OpenVmmPcie: %s %s has no children\n", parent->getMetaClass()->getClassName(), what);
+        return;
+    }
+    char names[512];
+    unsigned count = 0, used = snprintf(names, sizeof(names), "%s %s:", parent->getMetaClass()->getClassName(), what);
+    OSObject *object;
+    while (used < sizeof(names) - 2 && (object = iterator->getNextObject()) != nullptr) {
+        IOService *service = OSDynamicCast(IOService, object);
+        if (service != nullptr) {
+            used += static_cast<unsigned>(snprintf(names + used, sizeof(names) - used, " %s", service->getName()));
+            count++;
+        }
+    }
+    iterator->release();
+    IOLog("OpenVmmPcie: %s (%u)\n", names, count);
+}
+
+// Every PCI function below the bridge in the service plane, for the serial log: identity, driver, and
+// for a bridge its buses and the express link.
 static void logFunctions(IOService *root, unsigned &seen)
 {
     OSIterator *iterator = root->getChildIterator(gIOServicePlane);
@@ -1002,12 +1036,30 @@ static void logFunctions(IOService *root, unsigned &seen)
         }
         IOPCIDevice *device = OSDynamicCast(IOPCIDevice, service);
         if (device != nullptr) {
-            IOLog("OpenVmmPcie: %02x:%02x.%x %04x:%04x class %06x rev %02x, driver %s, command %04x\n", device->getBusNumber(),
-                  device->getDeviceNumber(), device->getFunctionNumber(), device->configRead16(kIOPCIConfigVendorID),
-                  device->configRead16(kIOPCIConfigDeviceID), device->configRead32(kIOPCIConfigRevisionID) >> 8,
-                  device->configRead8(kIOPCIConfigRevisionID),
-                  service->getClient() ? service->getClient()->getName() : "none",
-                  device->configRead16(kIOPCIConfigCommand));
+            const uint8_t header = device->configRead8(kIOPCIConfigHeaderType);
+            IOLog("OpenVmmPcie: %02x:%02x.%x %04x:%04x class %06x rev %02x header %02x, driver %s, command %04x\n",
+                  device->getBusNumber(), device->getDeviceNumber(), device->getFunctionNumber(),
+                  device->configRead16(kIOPCIConfigVendorID), device->configRead16(kIOPCIConfigDeviceID),
+                  device->configRead32(kIOPCIConfigRevisionID) >> 8, device->configRead8(kIOPCIConfigRevisionID), header,
+                  service->getClient() ? service->getClient()->getName() : "none", device->configRead16(kIOPCIConfigCommand));
+            if ((header & 0x7f) == 1) {
+                IOLog("OpenVmmPcie: %02x:%02x.%x bridge bus %02x..%02x, control %04x, io %04x, mem %04x/%04x, pref %04x/%04x\n",
+                      device->getBusNumber(), device->getDeviceNumber(), device->getFunctionNumber(), device->configRead8(0x18),
+                      device->configRead8(0x1a), device->configRead16(0x3e), device->configRead16(0x1c),
+                      device->configRead16(0x20), device->configRead16(0x22), device->configRead16(0x24),
+                      device->configRead16(0x26));
+            }
+            uint8_t capability = device->configRead8(0x34);
+            for (unsigned hops = 0; hops < 48 && capability >= 0x40; hops++) {
+                const uint8_t kind = device->configRead8(capability);
+                if (kind == 0x10) {
+                    IOLog("OpenVmmPcie: %02x:%02x.%x express cap %02x link %04x slot %04x root %u\n", device->getBusNumber(),
+                          device->getDeviceNumber(), device->getFunctionNumber(), capability, device->configRead16(capability + 0x12),
+                          device->configRead16(capability + 0x1a), device->configRead32(capability + 4) >> 16 & 0xf);
+                    break;
+                }
+                capability = device->configRead8(capability + 1);
+            }
             seen++;
         }
         logFunctions(service, seen);
@@ -1098,10 +1150,27 @@ void native_openvmm_pcie_start(IOService *platform)
         return;
     }
     openvmm_pcie_stage = 3;
-    IOService *mbi = childNamed(platform, "gic-mbi");
-    IOService *pcie = childNamed(platform, "pcie");
+    // The nubs of /arm-io's devices are the platform expert's children (ArmDTPlatform::createDeviceNubs);
+    // the service the storage start waited for may be IOKit's root nub, above the expert.
+    IOService *roots[] = {IOService::getPlatform(), platform};
+    IOService *mbi = nullptr, *pcie = nullptr;
+    for (unsigned i = 0; i < 2 && (mbi == nullptr || pcie == nullptr); i++) {
+        if (roots[i] == nullptr) {
+            continue;
+        }
+        if (mbi == nullptr) {
+            mbi = serviceNamed(roots[i], "gic-mbi", 4);
+        }
+        if (pcie == nullptr) {
+            pcie = serviceNamed(roots[i], "pcie", 4);
+        }
+    }
     if (mbi == nullptr || pcie == nullptr) {
         IOLog("OpenVmmPcie: no %s node\n", mbi == nullptr ? "gic-mbi" : "pcie");
+        logChildren(roots[0] != nullptr ? roots[0] : platform, "children");
+        if (roots[0] != nullptr && platform != nullptr && roots[0] != platform) {
+            logChildren(platform, "children");
+        }
         openvmm_pcie_stage = 0x400;
         OSSafeReleaseNULL(mbi);
         OSSafeReleaseNULL(pcie);
