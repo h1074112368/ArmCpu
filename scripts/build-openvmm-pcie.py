@@ -47,6 +47,7 @@ def run(cmd, **kw):
 record = json.loads((ROOT / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/IOPlatformExpert.cpo.json')
                     .read_text().strip().rstrip(','))
 obj, late, archive = (OUT / name for name in ('OpenVmmPcie.o', 'OpenVmmPcie.late.o', 'libOpenVmmPcie.late.a'))
+sdk = run(['xcrun', '--sdk', 'iphoneos', '--show-sdk-path']).strip()
 cmd, args, i = [], record['arguments'], 0
 while i < len(args):
     value = args[i]
@@ -66,7 +67,10 @@ cmd += ['-Os', '-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', '-Wno-unn
         '-Wno-c99-designator', '-Wno-reorder-init-list', '-Wno-deprecated-enum-enum-conversion',
         '-Wno-deprecated-declarations', '-Wno-unavailable-declarations', '-Wno-documentation',
         '-Wno-inconsistent-missing-override', '-Wno-shadow-field',   # Apple's public headers
-        '-I', ROOT / '.cache/xnu-work/osfmk', '-I', SRC / 'abi']
+        '-I', ROOT / '.cache/xnu-work/osfmk', '-I', SRC / 'abi',
+        # The kernel's own headers come first; the SDK's are only what its record (-nostdlibinc) leaves out
+        # (TargetConditionals.h of the public family headers).
+        '-idirafter', f'{sdk}/usr/include']
 (OUT / 'compile-command.json').write_text(json.dumps([str(part) for part in cmd], indent=2) + '\n')
 result = subprocess.run([str(part) for part in cmd], cwd=record['directory'], text=True, capture_output=True, timeout=300)
 (OUT / 'compile.log').write_text(result.stdout + result.stderr)
@@ -162,7 +166,6 @@ require(imports & set(abi['data']) == got & imports, 'GOT references do not matc
         + ', '.join(sorted((imports & set(abi['data'])) ^ (got & imports))))
 (OUT / 'bindings.S').write_text(text)
 (OUT / 'addresses.S').write_text(addresses)
-sdk = run(['xcrun', '--sdk', 'iphoneos', '--show-sdk-path']).strip()
 for stem in ('bindings', 'addresses'):
     run(['xcrun', 'clang', '-target', TRIPLE, '-isysroot', sdk, '-c', OUT / f'{stem}.S', '-o', OUT / f'{stem}.o'])
 llvm = Path(os.environ.get('UNIXNU_LLVM_BIN') or (run(['brew', '--prefix', 'llvm']).strip() + '/bin'))
