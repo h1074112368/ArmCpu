@@ -67,6 +67,7 @@ cmd += ['-Os', '-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', '-Wno-unn
         '-Wno-c99-designator', '-Wno-reorder-init-list', '-Wno-deprecated-enum-enum-conversion',
         '-Wno-deprecated-declarations', '-Wno-unavailable-declarations', '-Wno-documentation',
         '-Wno-inconsistent-missing-override', '-Wno-shadow-field',   # Apple's public headers
+        '-Wno-expansion-to-defined',   # IOPCIBridge.h's macro: only the Linux clang warns under -Wextra
         '-I', ROOT / '.cache/xnu-work/osfmk', '-I', SRC / 'abi',
         # The kernel's own headers come first; the SDK's are only what its record (-nostdlibinc) leaves out
         # (TargetConditionals.h of the public family headers).

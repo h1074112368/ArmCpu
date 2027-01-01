@@ -356,6 +356,7 @@ class OpenVmmPcie : public IOPCIHostBridge {
     OSDeclareDefaultStructors(OpenVmmPcie)
 
     static const unsigned kMaxBuses = 256;
+    static const IOPhysicalLength kEcamBusSpan = 1 << 20;
 
     IOPhysicalAddress fEcamBase = 0;
     unsigned fEcamBuses = 0;
@@ -402,7 +403,7 @@ IOService *OpenVmmPcie::probe(IOService *provider, SInt32 *score)
     if (IOPCIHostBridge::probe(provider, score) == nullptr) {
         return nullptr;
     }
-    // reg of /arm-io/pcie is the ECAM: one 4 KiB page per bus. Only the pages read are mapped.
+    // reg of /arm-io/pcie is the ECAM: 1 MiB per bus. A bus's window is mapped the first time a function on it is read.
     // getDeviceMemoryWithIndex borrows the provider's memory object; it is not retained for us.
     IODeviceMemory *ecam = provider->getDeviceMemoryWithIndex(0);
     if (ecam == nullptr || ecam->getLength() < (kMaxBuses << 20) || (ecam->getPhysicalAddress() & 0xfffff) != 0 ||
@@ -415,7 +416,7 @@ IOService *OpenVmmPcie::probe(IOService *provider, SInt32 *score)
     return this;
 }
 
-// The 4 KiB page of a bus, mapped the first time a function on it is reached.
+// The 1 MiB ECAM window of a bus, mapped the first time a function on it is reached.
 volatile uint8_t *OpenVmmPcie::functionPage(IOPCIAddressSpace space)
 {
     if (space.s.space != 0 || space.s.busNum >= fEcamBuses) {   // 0 is configuration space
@@ -427,13 +428,15 @@ volatile uint8_t *OpenVmmPcie::functionPage(IOPCIAddressSpace space)
         IOLockLock(fMapLock);
         map = fBusPage[bus];
         if (map == nullptr) {
-            IODeviceMemory *page = IODeviceMemory::withRange(fEcamBase + (static_cast<IOPhysicalAddress>(bus) << 20), 0x1000);
-            map = page ? page->map(kIOMapInhibitCache | kIOMapAnywhere) : nullptr;
-            if (page != nullptr) {
-                page->release();
+            // A bus is 1 MiB of ECAM: 32 devices of 32 KiB, 8 functions of 4 KiB each.
+            IODeviceMemory *window = IODeviceMemory::withRange(fEcamBase + (static_cast<IOPhysicalAddress>(bus) << 20),
+                                                                kEcamBusSpan);
+            map = window ? window->map(kIOMapInhibitCache | kIOMapAnywhere) : nullptr;
+            if (window != nullptr) {
+                window->release();
             }
             if (map == nullptr) {
-                IOLog("OpenVmmPcie: cannot map the config page of bus %u\n", bus);
+                IOLog("OpenVmmPcie: cannot map the config window of bus %u\n", bus);
             }
             fBusPage[bus] = map;
         }
