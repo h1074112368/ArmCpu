@@ -1,28 +1,37 @@
-Wait in WFI for a passed timer deadline instead of polling for its interrupt.
+Re-arm a passed timer deadline and wait for it in WFI instead of waiting for a dropped interrupt.
 
 On OpenVMM (Windows Hypervisor Platform) a timer interrupt that fires while the
-vCPU runs with IRQs masked is not kept pending, so cpu_idle's proximate path -
-polling ISR_EL1 with IRQs masked until the interrupt shows - never returned once
-the deadline had passed before the core reached idle. Every thread blocked on that
-timer stayed blocked; the boot stopped at the first polled I/O.
+vCPU runs with IRQs masked is not kept pending. cpu_idle hands a deadline that has
+already passed back to the idle loop, which then waits for an interrupt that never
+comes; every thread blocked on that timer stays blocked and the boot stops.
 
-With armcpu-idle-wfi=1 (the default) the deadline is re-armed and the core waits
-in WFI with IRQs unmasked, so the interrupt is taken as it arrives.
+With armcpu-idle-wfi=1 (the default) such a deadline, and an idle pop that fired
+before the core reached its WFI, are re-armed about 50 us ahead (armcpu-timer-rearm-us)
+and waited for in WFI like any other deadline, with IRQs still masked.
+armcpu-timer-recheck=1 additionally re-arms an expired timer whenever IRQs are
+re-enabled in thread context. Counters: sheng_idle_rearm_proximate,
+sheng_idle_rearm_late, sheng_timer_recheck_hits.
 
---- a/osfmk/arm64/cpu.c	2027-01-01 16:57:16.543644461 +0800
-+++ b/osfmk/arm64/cpu.c	2027-01-01 16:57:16.543997360 +0800
-@@ -537,6 +537,27 @@
-  *	Function:
+--- a/osfmk/arm64/cpu.c
++++ b/osfmk/arm64/cpu.c
+@@ -538,6 +538,59 @@
   */
  extern bool sheng_sigp_recover(cpu_data_t *target_proc);
+ volatile uint32_t sheng_idle_sigp_cleared, sheng_idle_sigp_refused, sheng_idle_enter[8], sheng_idle_disallowed[8];
++volatile uint32_t sheng_idle_rearm_proximate, sheng_idle_rearm_late, sheng_timer_recheck_hits;
++volatile int sheng_timer_recheck;
++uint32_t sheng_idle_rearm_ticks(void);
 +
 +/*
 + * OpenVMM runs the kernel under the Windows hypervisor, which does not keep a timer interrupt pending
-+ * for a core that keeps running with IRQs masked: a deadline that expires in that state is dropped. The
-+ * proximate path of cpu_idle polls ISR_EL1 for exactly such an interrupt, so a core whose deadline had
-+ * passed before it reached idle waited forever and with it every thread blocked on that timer. Re-arm
-+ * the deadline and wait in WFI with IRQs unmasked instead; the interrupt is taken as it arrives.
-+ * armcpu-idle-wfi=0 restores the polling.
++ * for a core that keeps running with IRQs masked: a deadline that expires in that state is dropped and
++ * only a later expiry is signalled. cpu_idle used to hand a deadline that had already passed back to the
++ * idle loop, which then waited for an interrupt that never came, and with it every thread blocked on
++ * that timer. With armcpu-idle-wfi=1 (the default) such a deadline, like an idle pop that fired before
++ * the core reached its WFI, is re-armed a little ahead and waited for in WFI as any other deadline is.
++ * Interrupts stay masked until Idle_load_context(): cpu_idle runs on the interrupt stack, and an
++ * exception taken here overwrites the idle context saved at the top of the idle thread's kernel stack.
++ * armcpu-idle-wfi=0 restores the old behaviour.
 + */
 +static bool
 +sheng_idle_proximate_wfi(void)
@@ -31,27 +40,112 @@ in WFI with IRQs unmasked, so the interrupt is taken as it arrives.
 +
 +	if (cached < 0) {
 +		uint32_t value = 1;
++
 +		PE_parse_boot_argn("armcpu-idle-wfi", &value, sizeof(value));
 +		cached = value != 0;
++		value = 0;
++		PE_parse_boot_argn("armcpu-timer-recheck", &value, sizeof(value));
++		sheng_timer_recheck = value != 0;
 +	}
 +	return cached != 0;
 +}
- volatile uint32_t sheng_idle_sigp_cleared, sheng_idle_sigp_refused, sheng_idle_enter[8], sheng_idle_disallowed[8];
++
++/* Distance to a re-armed expiry: long enough for the core to reach its WFI
++ * (armcpu-timer-rearm-us, 50 by default). */
++uint32_t
++sheng_idle_rearm_ticks(void)
++{
++	static uint32_t cached;
++
++	if (cached == 0) {
++		uint32_t us = 50;
++
++		PE_parse_boot_argn("armcpu-timer-rearm-us", &us, sizeof(us));
++		if (us > 100000) {
++			us = 100000;
++		}
++		cached = (uint32_t)(((uint64_t)us * rtclock_sec_divisor) / 1000000ULL);
++		if (cached < DECREMENTER_MIN) {
++			cached = DECREMENTER_MIN;
++		}
++	}
++	return cached;
++}
  
  void __attribute__((noreturn))
-@@ -618,6 +639,15 @@
+ cpu_idle(void)
+@@ -546,6 +599,7 @@
+ 	processor_t     processor = current_processor();
+ 	uint64_t        new_idle_timeout_ticks = 0x0ULL, lastPop;
+ 	bool idle_disallowed = false;
++	bool proximate_wfi = false;
+ 
+ 	if (__improbable((!idle_enable))) {
+ 		idle_disallowed = true;
+@@ -618,6 +672,7 @@
  	}
  
  	if (__improbable(cpu_proximate_timer())) {
-+		if (sheng_idle_proximate_wfi()) {
-+			cpu_data_ptr->cpu_active_thread = current_thread();
-+			ClearIdlePop(FALSE);
-+			(void)ml_set_interrupts_enabled(TRUE);
-+			__builtin_arm_wfi();
-+			(void)ml_set_interrupts_enabled(FALSE);
-+			/* Back to machine_idle() */
-+			Idle_load_context();
-+		}
++		proximate_wfi = sheng_idle_proximate_wfi();
  		if (idle_proximate_timer_wfe == 1) {
  			/* Poll issuing WFEs until the expected
  			 * timer FIQ arrives.
+@@ -627,8 +682,11 @@
+ 			KDBG(CPUPM_IDLE_TIMER_WFE | DBG_FUNC_END, ipending, cpu_data_ptr->wfe_count, ~0ULL);
+ 			assert(ipending == true);
+ 		}
+-		/* Back to machine_idle() */
+-		Idle_load_context();
++		if (!proximate_wfi) {
++			/* Back to machine_idle() */
++			Idle_load_context();
++		}
++		/* The deadline is re-armed below and waited for in WFI. */
+ 	}
+ 
+ 	lastPop = cpu_data_ptr->rtcPop;
+@@ -679,6 +737,18 @@
+ 		// <rdar://problem/15827409> CPU1 Stuck in WFIWT Because of MMU Prefetch
+ 		typhoon_prepare_for_wfi();
+ #endif
++		if (__improbable(proximate_wfi || (sheng_idle_proximate_wfi() && ml_get_timer_pending()))) {
++			/* An expiry the hypervisor may have dropped while this core ran with IRQs masked:
++			 * signal it anew, so that it arrives once this core has halted. */
++			if (cpu_data_ptr->cpu_idle_pop != 0x0ULL) {
++				/* No early idle pop any more: rtclock_intr must not measure it. */
++				cpu_data_ptr->cpu_idle_pop = 0x0ULL;
++				sheng_idle_rearm_late++;
++			} else {
++				sheng_idle_rearm_proximate++;
++			}
++			ml_set_decrementer(sheng_idle_rearm_ticks());
++		}
+ 		__builtin_arm_dsb(DSB_SY);
+ 		boolean_t idle_handled = FALSE;
+ 		if (arm64_platform_idle_enter_hook != NULL) {
+--- a/osfmk/arm/machine_routines_common.c
++++ b/osfmk/arm/machine_routines_common.c
+@@ -1086,6 +1086,10 @@
+ }
+ #endif /* SCHED_HYGIENE_DEBUG */
+ 
++__mockable extern volatile int sheng_timer_recheck;
++extern volatile uint32_t sheng_timer_recheck_hits;
++extern uint32_t sheng_idle_rearm_ticks(void);
++
+ __mockable boolean_t
+ ml_set_interrupts_enabled_with_debug(boolean_t enable, boolean_t __unused debug)
+ {
+@@ -1102,6 +1106,12 @@
+ 	if (enable && (state & DAIF_STANDARD_DISABLE)) {
+ 		assert3u(state & DAIF_STANDARD_DISABLE, ==, DAIF_STANDARD_DISABLE);
+ 		assert(getCpuDatap()->cpu_int_state == NULL); // Make sure we're not enabling interrupts from primary interrupt context
++		if (__improbable(sheng_timer_recheck != 0) && ((__builtin_arm_rsr64("CNTV_CTL_EL0") & 7) == 5)) {
++			/* OpenVMM / Windows hypervisor (armcpu-timer-recheck=1): an expiry that came while IRQs were
++			 * masked is not kept pending (see cpu_idle); signal it again so that it arrives with IRQs enabled. */
++			ml_set_decrementer(sheng_idle_rearm_ticks());
++			sheng_timer_recheck_hits++;
++		}
+ #if SCHED_HYGIENE_DEBUG
+ 		if (__probable(debug && static_if(sched_debug_interrupt_disable))) {
+ 			// Interrupts are currently masked, we will enable them (after finishing this check)
